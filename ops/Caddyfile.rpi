@@ -1,0 +1,67 @@
+office.altora.id:80 {
+	reverse_proxy 192.168.100.59:3001 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
+
+edyshop.dolannation.my.id:80 {
+	root * /home/pi/sites/eh-syam-medical-store/current
+	encode zstd gzip
+	try_files {path} {path}/ /index.html
+	file_server
+}
+
+:80 {
+	root * /home/pi/altora-landing
+	encode zstd gzip
+
+	route {
+		@ticket_api path /api/tickets
+		handle @ticket_api {
+			reverse_proxy 127.0.0.1:8091
+		}
+
+		# URL versi bahasa lama /id/... -> root (ID sekarang default)
+		redir /id / 301
+		@oldid path_regexp oldid ^/id/(.*?)(?:[.]html)?$
+		redir @oldid /{re.oldid.1} 301
+
+		@legacy_index path /index.html
+		redir @legacy_index / 308
+
+		@legacy_html path_regexp legacy_html ^/(.+)[.]html$
+		redir @legacy_html /{re.legacy_html.1} 308
+
+		try_files {path} {path}.html {path}/index.html
+		file_server
+	}
+
+	# Path yang tidak ada -> 404.html dengan status 404 (bukan beranda)
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}
+
+project.altora.id:80 {
+	request_body {
+		max_size 50MB
+	}
+	header {
+		Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+		Pragma "no-cache"
+		defer
+	}
+	reverse_proxy 192.168.100.59:8091 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

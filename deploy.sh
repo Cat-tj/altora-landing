@@ -4,12 +4,12 @@
 #         HOST=pi@<ip-rpi> ./deploy.sh --go   -> benar-benar upload
 # File internal (leads, outreach, script, catatan) TIDAK ikut dan dihapus dari server.
 set -euo pipefail
-HOST="${HOST:?Set HOST, contoh: HOST=pi@192.168.100.48 ./deploy.sh}"
+HOST="${HOST:?Set HOST, contoh: HOST=pi@192.168.100.57 ./deploy.sh}"
 DEST="${DEST:-/home/pi/altora-landing/}"
 DRY="-n"; [[ "${1:-}" == "--go" ]] && DRY=""
 rsync -avz $DRY --delete --delete-excluded \
   --exclude='.git/' --exclude='.claude/' --exclude='.DS_Store' \
-  --exclude='leads/' --exclude='partials/' --exclude='outreach/' --exclude='scripts/' --exclude='design/' \
+  --exclude='leads/' --exclude='partials/' --exclude='ops/' --exclude='outreach/' --exclude='scripts/' --exclude='design/' \
   --exclude='*.md' --exclude='*.py' --exclude='*.tmp' --exclude='*.sh' --exclude='_redirects' \
   ./ "$HOST:$DEST"
 [[ -n "$DRY" ]] && echo ">> Dry-run selesai. Jalankan './deploy.sh --go' untuk upload."
