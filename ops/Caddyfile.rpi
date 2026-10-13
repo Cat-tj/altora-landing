@@ -19,6 +19,12 @@ edyshop.dolannation.my.id:80 {
 	encode zstd gzip
 
 	route {
+		# Satu alamat resmi: https://altora.id (www & http dialihkan permanen)
+		@www host www.altora.id
+		redir @www https://altora.id{uri} 301
+		@plainhttp header_regexp Cf-Visitor `"scheme":"http"`
+		redir @plainhttp https://altora.id{uri} 301
+
 		@ticket_api path /api/tickets
 		handle @ticket_api {
 			reverse_proxy 127.0.0.1:8091
