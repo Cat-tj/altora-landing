@@ -35,6 +35,18 @@ edyshop.dolannation.my.id:80 {
 		@oldid path_regexp oldid ^/id/(.*?)(?:[.]html)?$
 		redir @oldid /{re.oldid.1} 301
 
+		# Halaman yang dihapus (pisah dari Sentra): alihkan permanen agar tidak 404 & sinyal SEO terjaga
+		@old_portfolio path /portfolio /portfolio/*
+		redir @old_portfolio /services 301
+		@old_produk path /produk /produk/*
+		redir @old_produk /katalog 301
+		@old_blog path /blog/absensi-face-recognition-cctv /blog/absensi-wajah-vs-fingerprint /blog/deteksi-apd-otomatis-dari-cctv
+		redir @old_blog /blog 301
+		@old_services path /services/ai-cctv /services/fleet-management-service /services/iot-command-center /services/private-ai-gis
+		redir @old_services /services 301
+		@old_absensi path_regexp oldabsensi ^/absensi-face-recognition-(.+)$
+		redir @old_absensi /software-house-{re.oldabsensi.1} 301
+
 		@legacy_index path /index.html
 		redir @legacy_index / 308
 
