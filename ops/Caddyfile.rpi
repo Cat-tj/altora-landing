@@ -55,6 +55,10 @@ edyshop.dolannation.my.id:80 {
 		@legacy_html path_regexp legacy_html ^/(.+)[.]html$
 		redir @legacy_html /{re.legacy_html.1} 308
 
+		# Halaman HTML selalu divalidasi ulang (304 bila tidak berubah), aset tetap di-cache
+		@page not path /assets/*
+		header @page Cache-Control "no-cache"
+
 		try_files {path} {path}.html {path}/index.html
 		file_server
 	}
