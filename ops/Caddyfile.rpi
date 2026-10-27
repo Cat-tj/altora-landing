@@ -40,6 +40,7 @@ edyshop.dolannation.my.id:80 {
 		redir @old_portfolio /services 301
 		@old_produk path /produk /produk/*
 		redir @old_produk /aplikasi 301
+		redir /aplikasi/raphael /aplikasi/control-center 301
 		@old_blog path /blog/absensi-face-recognition-cctv /blog/absensi-wajah-vs-fingerprint /blog/deteksi-apd-otomatis-dari-cctv
 		redir @old_blog /blog 301
 		@old_services path /services/ai-cctv /services/fleet-management-service /services/iot-command-center /services/private-ai-gis
