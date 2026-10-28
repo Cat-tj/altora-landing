@@ -50,6 +50,15 @@ edyshop.dolannation.my.id:80 {
 		@old_absensi path_regexp oldabsensi ^/absensi-face-recognition-(.+)$
 		redir @old_absensi /software-house-{re.oldabsensi.1} 301
 
+		# Halaman hub lama yang heronya terhapus saat pisah dari Sentra (tipis & duplikat) -> halaman setara
+		redir /samarinda /software-house-samarinda 301
+		redir /indonesia /area-layanan 301
+		redir /software-house-indonesia /area-layanan 301
+		redir /jasa-pembuatan-aplikasi-indonesia /services/software-custom 301
+		redir /jasa-pembuatan-software-indonesia /services/software-custom 301
+		redir /jasa-pembuatan-website-indonesia /services/website-seo 301
+		redir /blog/faktor-biaya-pembuatan-aplikasi /blog/merencanakan-pembuatan-aplikasi 301
+
 		@legacy_index path /index.html
 		redir @legacy_index / 308
 
