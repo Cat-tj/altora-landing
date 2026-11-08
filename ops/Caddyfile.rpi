@@ -45,7 +45,7 @@ edyshop.dolannation.my.id:80 {
 		redir @old_blog /blog 301
 		@old_services path /services/ai-cctv /services/fleet-management-service /services/iot-command-center /services/private-ai-gis
 		redir @old_services /services 301
-		@old_hw path /katalog /katalog/* /katalog-cctv-vigi /katalog-cctv-vigi/* /jual-* /mesin-kiosk-* /rak-server-* /interactive-flat-panel-* /alat-fiber-optik-* /cctv-tenaga-surya-* /videotron-* /gps-tracker-kendaraan-* /jasa-pasang-cctv-* /it-support-* /jasa-instalasi-jaringan-* /services/pengadaan-* /services/instalasi-* /services/smart-display-kios /services/starlink-*
+		@old_hw path /katalog /katalog/* /katalog-cctv-vigi /katalog-cctv-vigi/* /jual-starlink-* /mesin-kiosk-* /rak-server-* /interactive-flat-panel-* /alat-fiber-optik-* /videotron-* /gps-tracker-kendaraan-* /jasa-instalasi-jaringan-* /services/pengadaan-* /services/instalasi-* /services/smart-display-kios /services/starlink-*
 		redir @old_hw /services 301
 		@old_absensi path_regexp oldabsensi ^/absensi-face-recognition-(.+)$
 		redir @old_absensi /software-house-{re.oldabsensi.1} 301
