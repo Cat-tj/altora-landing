@@ -1296,7 +1296,7 @@ function init() {
         if (now - perfWin >= 3000) {
           const fps = perfN * 1000 / (now - perfWin);
           if (fps < 22 && !/[?&]3d=1/.test(location.search)) {
-            try { localStorage.setItem('gd-lite', '1'); } catch (e) {}
+            try { localStorage.setItem('gd-lite', String(Date.now())); } catch (e) {}   // kunci lite hanya 24 jam (dibaca skrip gd-boot)
             fail(new Error('fps rendah (' + Math.round(fps) + ' fps)')); return;
           }
           perfWin = now; perfN = 0;
