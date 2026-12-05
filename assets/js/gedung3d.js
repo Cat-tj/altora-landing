@@ -19,6 +19,12 @@ function fail(e) {                                                    // apa pun
   document.documentElement.classList.remove('gd-boot', 'gd-boot-night');
   root.classList.remove('gd-live', 'gd-3d', 'gd-3d-on', 'gd-m', 'gd-night');
   root.querySelectorAll('.gd-canvas,.gd-css3d,.gd-floormenu,.gd-floortip').forEach(el => el.remove());
+  navBeranda(true);                                                   // tanpa tower, halaman ini tampil sebagai beranda
+}
+
+// tower = halaman sendiri, bukan Beranda (/beranda): tanda menu aktif Beranda hanya saat tower tidak tampil
+function navBeranda(on) {
+  document.querySelectorAll('a[data-section="/beranda"]').forEach(a => on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
 
 function webglOK() {
@@ -27,6 +33,7 @@ function webglOK() {
 
 function init() {
   root.classList.add('gd-live', 'gd-3d'); document.documentElement.classList.remove('gd-boot', 'gd-boot-night');
+  navBeranda(false);
   const scenes = [...root.querySelectorAll('.gd-scene')];
   const coverEl = root.querySelector('[data-gd-cover]');              // hero beranda = isi layar proyektor
   const mobile = innerWidth < 900;
