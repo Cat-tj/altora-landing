@@ -1337,3 +1337,5 @@ body > header.nav-wrap + main > section:first-child:not(.hero){margin-top:-80px;
 /* Ilustrasi aplikasi di katalog: isi kotak gambar dan potong di tengah jendela aplikasi, bukan bagian atasnya */
 .hwi[data-cat="app"] .hwi-pic-photo{position:relative}
 .hwi[data-cat="app"] .hwi-pic-photo>img:first-child{position:absolute;inset:0}
+/* Jarak atas hero halaman menu diseragamkan dengan Portofolio/Beranda: judul mulai ~40-50px di bawah navbar, tanpa ruang kosong besar */
+.svh-hero,.pgd-hero,.svd-hero,.ab-hero,.sp-hero,.ct-hero,.bl-index-head{padding-top:clamp(36px,4.5vw,60px)!important}
