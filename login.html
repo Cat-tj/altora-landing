@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link as="style" data-perf="font" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="preload"/><link data-perf="font" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/><noscript></noscript>
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/login.css">
-<link rel="stylesheet" href="/assets/css/shared-shell.css?v=20260920-shared-shell"><link rel="stylesheet" href="/assets/css/site-shell.css?v=20261118-nav9"><link rel="stylesheet" href="/assets/css/canonical-page-content.css?v=20260920-content-parity-v1"><link rel="stylesheet" href="/assets/css/unify.css?v=20261017a"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/assets/img/altora-logo-icon-v2.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/site.webmanifest" rel="manifest"/><meta content="#7C5CE8" name="theme-color"/></head>
+<link rel="stylesheet" href="/assets/css/shared-shell.css?v=20260920-shared-shell"><link rel="stylesheet" href="/assets/css/site-shell.css?v=20261208-dd1"><link rel="stylesheet" href="/assets/css/canonical-page-content.css?v=20260920-content-parity-v1"><link rel="stylesheet" href="/assets/css/unify.css?v=20261017a"/><link href="/favicon.ico" rel="icon" sizes="any"/><link href="/assets/img/altora-logo-icon-v2.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/site.webmanifest" rel="manifest"/><meta content="#7C5CE8" name="theme-color"/></head>
 <body class="login-page">
 
 <!-- ══ icon sprite — hanya yang dipakai halaman ini ══ -->
@@ -40,13 +40,19 @@
 <a class="brand" href="/"><img alt="" height="30" src="/assets/img/altora-logo-icon-v2.svg?v=20260919-padded" width="34"/><span>ALTORA</span></a>
 <ul class="nav-links">
 <li><a class="nav-link" data-section="/beranda" href="/beranda">Beranda</a></li>
-<li><a class="nav-link" data-section="/services" href="/services">Layanan</a></li>
-<li><a class="nav-link" data-section="/pengadaan" href="/pengadaan">Pengadaan</a></li>
-<li><a class="nav-link" data-section="/aplikasi" href="/aplikasi">Aplikasi</a></li>
-<li><a class="nav-link" data-section="/portofolio" href="/portofolio">Portofolio</a></li>
-<li><a class="nav-link" data-section="/blog" href="/blog">Artikel</a></li>
-<li><a class="nav-link" data-section="/about" href="/about">Tentang</a></li>
-<li><a class="nav-link" data-section="/careers" href="/careers">Karier</a></li>
+<li class="nav-dd"><a aria-haspopup="true" class="nav-link nav-dd-top" data-group="/services" data-section="/services" href="/services">Layanan<svg aria-hidden="true" class="nav-caret" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></a>
+<div class="nav-dd-menu">
+<a data-section="/services" href="/services"><b>Layanan</b><span>Software, AI, CCTV &amp; IT support</span></a>
+<a data-section="/pengadaan" href="/pengadaan"><b>Pengadaan</b><span>Perangkat resmi &amp; jasa instalasi</span></a>
+<a data-section="/aplikasi" href="/aplikasi"><b>Aplikasi</b><span>Aplikasi buatan Altora</span></a>
+</div></li>
+<li class="nav-dd"><a aria-haspopup="true" class="nav-link nav-dd-top" data-group="/about" data-section="/about" href="/about">Tentang<svg aria-hidden="true" class="nav-caret" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg></a>
+<div class="nav-dd-menu">
+<a data-section="/about" href="/about"><b>Tentang Altora</b><span>Profil &amp; kantor kami</span></a>
+<a data-section="/portofolio" href="/portofolio"><b>Portofolio</b><span>Proyek yang sudah berjalan</span></a>
+<a data-section="/blog" href="/blog"><b>Artikel</b><span>Panduan &amp; wawasan teknologi</span></a>
+<a data-section="/careers" href="/careers"><b>Karier</b><span>Gabung tim Altora</span></a>
+</div></li>
 <li><a class="nav-link" data-section="/support" href="/support">Support</a></li>
 </ul>
 <div class="nav-cta"><a class="btn btn-green" href="/contact">Konsultasi <span aria-hidden="true">→</span></a></div>
@@ -54,13 +60,8 @@
 </nav>
 <div class="mobile-menu" id="mobileMenu">
 <a data-section="/beranda" href="/beranda">Beranda</a>
-<a data-section="/services" href="/services">Layanan</a>
-<a data-section="/pengadaan" href="/pengadaan">Pengadaan</a>
-<a data-section="/aplikasi" href="/aplikasi">Aplikasi</a>
-<a data-section="/portofolio" href="/portofolio">Portofolio</a>
-<a data-section="/blog" href="/blog">Artikel</a>
-<a data-section="/about" href="/about">Tentang</a>
-<a data-section="/careers" href="/careers">Karier</a>
+<div class="mm-group"><a data-section="/services" href="/services">Layanan</a><a class="mm-sub" data-section="/pengadaan" href="/pengadaan">Pengadaan</a><a class="mm-sub" data-section="/aplikasi" href="/aplikasi">Aplikasi</a></div>
+<div class="mm-group"><a data-section="/about" href="/about">Tentang</a><a class="mm-sub" data-section="/portofolio" href="/portofolio">Portofolio</a><a class="mm-sub" data-section="/blog" href="/blog">Artikel</a><a class="mm-sub" data-section="/careers" href="/careers">Karier</a></div>
 <a data-section="/support" href="/support">Support</a>
 <div class="mobile-menu-cta"><a class="btn btn-green" href="/contact">Konsultasi <span aria-hidden="true">→</span></a></div>
 </div>

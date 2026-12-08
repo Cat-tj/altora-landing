@@ -63,8 +63,8 @@ CATS = [
       ['Survei titik &amp; mounting', 'Tiang &amp; grounding anti-petir', 'Wi-Fi repeater / mesh', 'Failover dual-WAN', 'Panel surya &amp; baterai']),
      [('/infrastruktur-hardware-kaltim', 'Starlink untuk lokasi terpencil (Kaltim)'), ('/jual-starlink-samarinda', 'Kit Starlink Samarinda'),
       ('/jual-starlink-balikpapan', 'Kit Starlink Balikpapan'), ('/jual-starlink-berau', 'Kit Starlink Berau')]),
-    ('jaringan', 'Jaringan &amp; infrastruktur', 'Rak server, data center, fiber optik', 'rack', 'HaganeRack · Fasser · mitra resmi',
-     'Rak server, sistem pendingin data center, dan alat ukur fiber optik untuk ruang server, kantor, dan proyek jaringan. '
+    ('jaringan', 'Jaringan &amp; infrastruktur', 'Rak server, PDU, data center, fiber optik', 'rack', 'HaganeRack · Indorack · Fasser · mitra resmi',
+     'Rak server, PDU, sistem pendingin data center, dan alat ukur fiber optik untuk ruang server, kantor, dan proyek jaringan. '
      'Kabel LAN, WiFi, dan listriknya juga kami kerjakan.', 'hr-close-glass.webp',
      ('Instalasi jaringan, fiber &amp; listrik', 'LAN, access point, fiber, rak server, wireless bridge antar gedung, dan kelistrikannya.',
       ['Kabel LAN &amp; switch PoE', 'WiFi merata &amp; wireless bridge', 'Fusion splicing &amp; laporan OTDR', 'Panel, MCB &amp; grounding', 'Dokumentasi jalur']),
@@ -120,7 +120,7 @@ FAQ = [
     ('Apakah bisa beli perangkat saja tanpa pemasangan?', 'Bisa. Perangkat bisa dibeli saja, atau sekaligus dengan pemasangan, konfigurasi, dan perawatan oleh tim kami.'),
     ('Apakah Altora mitra resmi Starlink?', 'Tidak. Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit, survei lokasi, pemasangan, grounding, dan integrasi ke jaringan Anda. Starlink adalah merek dagang SpaceX.'),
     ('Apakah kit Starlink bisa dikirim ke luar Kalimantan Timur?', 'Tidak. Pengadaan dan pemasangan kit Starlink oleh Altora hanya untuk wilayah Kalimantan Timur: Samarinda, Balikpapan, Bontang, Berau, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Paser, Penajam Paser Utara, dan IKN.'),
-    ('Merek apa saja yang tersedia?', 'Perangkat dari mitra resmi: CCTV VIGI by TP-Link dan Dahua, GPS tracker Teltonika, laptop, PC, dan server Lenovo, display HDe, rak server HaganeRack, dan alat fiber optik Fasser. Hikvision dan HiLook juga tersedia, begitu pula merek lain yang bisa dibahas sesuai kebutuhan proyek.'),
+    ('Merek apa saja yang tersedia?', 'Perangkat dari mitra resmi: CCTV VIGI by TP-Link dan Dahua, GPS tracker Teltonika, laptop, PC, dan server Lenovo, display HDe, rak server HaganeRack, rak server, PDU, dan smart plug Indorack, serta alat fiber optik Fasser. Hikvision dan HiLook juga tersedia, begitu pula merek lain yang bisa dibahas sesuai kebutuhan proyek.'),
     ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, dengan penawaran, faktur, dan berita acara serah terima.'),
     ('Wilayah mana yang dilayani untuk pemasangan?', 'Proyek perusahaan dan instansi di Kalimantan Timur: Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya. Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan saat ini hanya Samarinda. Di luar Kalimantan Timur, perangkat selain kit Starlink bisa dikirim; pemasangan di lokasi kami bahas per proyek. Kit Starlink khusus Kalimantan Timur.'),
 ]
@@ -238,7 +238,7 @@ def page():
 <ul class="pgd-channel" aria-label="Jalur pengadaan">{chan}</ul></div>
 <nav aria-label="Kategori perangkat" class="pgd-shelf">{shelf}</nav>
 </div></section>
-<div class="pgd-intro ct-wrap"><p><b>{total} produk dalam {len(CATS)} kategori</b>, dari mitra resmi VIGI by TP-Link, Dahua, Teltonika, Lenovo, HDe, HaganeRack, dan Fasser, ditambah kit Starlink. Tanpa daftar harga: setiap produk punya tombol <b>Minta penawaran</b> yang membuka chat WhatsApp dengan nama produknya.</p></div>
+<div class="pgd-intro ct-wrap"><p><b>{total} produk dalam {len(CATS)} kategori</b>, dari mitra resmi VIGI by TP-Link, Dahua, Teltonika, Lenovo, HDe, HaganeRack, Indorack, dan Fasser, ditambah kit Starlink. Tanpa daftar harga: setiap produk punya tombol <b>Minta penawaran</b> yang membuka chat WhatsApp dengan nama produknya.</p></div>
 {sections}
 <section class="pgd-jasa-sec" id="jasa-instalasi"><div class="ct-wrap">
 <div class="pgd-head"><h2>Jasa instalasi</h2><p>Barang yang kami sediakan juga kami pasang. Tim teknisi datang ke lokasi, dari survei sampai perawatan, dengan alur yang sama untuk setiap proyek.</p></div>

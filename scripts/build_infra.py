@@ -55,7 +55,7 @@ AREAS = [
 
 
 # Perangkat dari mitra resmi (beranda): logo merek + enam kategori dengan foto produk (seperti situs saudara).
-PARTNERS = [('TP-Link', 'tplink.webp'), ('VIGI', 'vigi.webp'), ('Dahua', 'dahua.webp'), ('Teltonika', 'teltonika.webp'), ('Lenovo', 'lenovo.webp'), ('GIDA', 'gida.webp'),
+PARTNERS = [('TP-Link', 'tplink.webp'), ('VIGI', 'vigi.webp'), ('Dahua', 'dahua.webp'), ('Teltonika', 'teltonika.webp'), ('Lenovo', 'lenovo.webp'), ('Indorack', 'indorack.webp'), ('GIDA', 'gida.webp'),
             ('Institut Teknologi Kalimantan', 'itk.webp')]
 KATALOG = [('/assets/img/vigi/s385dps.webp', 'CCTV &amp; keamanan', 'Kamera VIGI dan Dahua, NVR, tenaga surya, jasa pasang', '/pengadaan#cctv'),
            ('/assets/img/hardware/lenovo-thinkpad-t14.webp', 'Pengadaan perangkat', 'Laptop, PC, tablet, server untuk kantor &amp; instansi', '/pengadaan#komputer'),

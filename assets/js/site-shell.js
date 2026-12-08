@@ -9,6 +9,12 @@ if(burger&&menu){
  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
 }
+// dropdown menu atas di perangkat sentuh tanpa hover (tablet): ketukan pertama membuka, ketukan kedua membuka halamannya
+var dds=shell.querySelectorAll('.nav-dd');
+if(dds.length&&!matchMedia('(hover:hover)').matches){
+ dds.forEach(function(dd){var top=dd.querySelector('.nav-dd-top');top.addEventListener('click',function(e){if(!dd.classList.contains('open')){e.preventDefault();dds.forEach(function(o){o.classList.toggle('open',o===dd)})}})});
+ document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd'))dds.forEach(function(o){o.classList.remove('open')})});
+}
 var onScroll=function(){shell.classList.toggle('stuck',window.scrollY>12)};
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();

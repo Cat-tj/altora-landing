@@ -12,3 +12,21 @@
 @media(max-width:540px){.universal-footer.footer:before{inset:8px 8px 0;border-radius:24px 24px 0 0}.universal-footer .footer-grid{grid-template-columns:1fr}.universal-footer .f-brand,.universal-footer .f-contact{grid-column:auto}}
 /* menu atas 9 item (Beranda ... Support): di laptop kecil jarak antar-item dirapatkan supaya tombol Konsultasi tidak terdorong keluar */
 @media(min-width:1001px) and (max-width:1180px){.universal-shell .nav-links{gap:0}.universal-shell .nav-link{padding:10px 7px;font-size:.86rem}.universal-shell .nav-cta .btn{padding-inline:16px}}
+/* dropdown menu atas: Layanan (Layanan, Pengadaan, Aplikasi) & Tentang (Tentang, Portofolio, Artikel, Karier) */
+.universal-shell .nav-dd{position:relative}
+.universal-shell .nav-dd-top{display:inline-flex;align-items:center;gap:4px}
+.universal-shell .nav-caret{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.65;transition:transform .2s}
+.universal-shell .nav-dd-menu{position:absolute;top:calc(100% + 12px);left:50%;min-width:272px;padding:8px;border-radius:18px;background:#fff;box-shadow:0 26px 60px -26px rgba(43,30,110,.4),0 0 0 1px rgba(91,63,196,.09);display:grid;gap:2px;opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:90}
+.universal-shell .nav-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.universal-shell .nav-dd:hover .nav-dd-menu,.universal-shell .nav-dd:focus-within .nav-dd-menu,.universal-shell .nav-dd.open .nav-dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.universal-shell .nav-dd:hover .nav-caret,.universal-shell .nav-dd:focus-within .nav-caret,.universal-shell .nav-dd.open .nav-caret{transform:rotate(180deg)}
+.universal-shell .nav-dd-menu a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;color:#1B1F45;text-decoration:none;background:none!important;box-shadow:none!important;white-space:nowrap}
+.universal-shell .nav-dd-menu a b{font-weight:700;font-size:.94rem}
+.universal-shell .nav-dd-menu a span{font-size:.8rem;font-weight:500;color:#6A6E8A}
+.universal-shell .nav-dd-menu a:hover,.universal-shell .nav-dd-menu a:focus-visible{background:#F6F3FF!important}
+.universal-shell .nav-dd-menu a[aria-current="page"]{background:#F1EDFD!important;color:#5B3FC4!important}
+.universal-shell .nav-dd-menu a[aria-current="page"] b{color:#5B3FC4}
+/* menu HP: sub-halaman menjorok di bawah induknya */
+.universal-shell .mobile-menu .mm-group{display:flex;flex-direction:column}
+.universal-shell .mobile-menu .mm-sub{position:relative;padding-left:32px;font-weight:500}
+.universal-shell .mobile-menu .mm-sub::before{content:"";position:absolute;left:17px;top:50%;width:6px;height:6px;border-radius:50%;background:#C9BDF2;transform:translateY(-50%)}

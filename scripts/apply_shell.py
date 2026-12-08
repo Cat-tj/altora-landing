@@ -7,7 +7,7 @@ header_tpl = (root / 'partials/header.html').read_text(encoding='utf-8').strip()
 footer = (root / 'partials/footer.html').read_text(encoding='utf-8').strip()
 skip = ('id/', 'leads/', 'outreach/', 'design/', 'partials/', 'ops/', 'dist/', 'node_modules/')
 # versi site-shell.css (gaya menu atas & footer) disamakan di semua halaman; naikkan saat site-shell.css berubah
-SHELL_CSS = '/assets/css/site-shell.css?v=20261118-nav9'
+SHELL_CSS = '/assets/css/site-shell.css?v=20261208-dd1'
 
 def section_of(rel):
     route = '/' + rel[:-5]  # buang .html
@@ -22,11 +22,18 @@ def section_of(rel):
             return sec
     return None
 
+# sub-halaman di dropdown menu atas: induknya (Layanan/Tentang) ikut ditandai aktif
+GROUP = {'/services': '/services', '/pengadaan': '/services', '/aplikasi': '/services',
+         '/about': '/about', '/portofolio': '/about', '/blog': '/about', '/careers': '/about'}
+
 def header_for(rel):
     sec = section_of(rel)
     h = header_tpl
     if sec:
         h = h.replace(f'data-section="{sec}" href', f'aria-current="page" data-section="{sec}" href')
+        g = GROUP.get(sec)
+        if g and g != sec:
+            h = h.replace(f'data-group="{g}" data-section', f'aria-current="page" data-group="{g}" data-section')
     return h
 
 changed = 0
