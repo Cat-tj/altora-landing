@@ -33,7 +33,7 @@ def proj_line(p):
 
 PROFILE = f"""# Altora Indonesia
 
-> Altora Indonesia (Altora) adalah software house yang berkantor pusat di Samarinda, Kalimantan Timur, Indonesia, sejak {FACTS['since']}, dengan dua kantor cabang di Balikpapan. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur.
+> Altora Indonesia (Altora) adalah software house yang berdiri di Samarinda, Kalimantan Timur, Indonesia, sejak {FACTS['since']}, dan kini berkantor pusat di Balikpapan, dengan kantor cabang di Samarinda dan Bekasi. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur.
 
 Altora Indonesia (Altora) is a software house headquartered in Samarinda, East Kalimantan (Kalimantan Timur), Indonesia, founded in {FACTS['since']}, with two branch offices in Balikpapan. Not related to other companies named "Altora" outside Indonesia.
 
@@ -48,7 +48,7 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 
 ## Kantor
 {offices}
-- Peta kantor pusat: https://www.google.com/maps?q=-0.5810649,117.2105898 (perkiraan titik Kelurahan Bukuan, Palaran)
+- Peta kantor pusat (Google Business Profile): https://maps.google.com/?cid=7437945514732754993 (Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara)
 
 ## Layanan
 - Software custom, aplikasi web, dan aplikasi mobile (Android/iOS): {SITE}/services/software-custom

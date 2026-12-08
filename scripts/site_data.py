@@ -7,18 +7,24 @@ PHONE_DISPLAY = '+62 851-9091-1170'
 EMAIL = 'hello@altora.id'
 
 OFFICES = [
-    dict(key='samarinda', label='Kantor pusat Samarinda', city='Samarinda', street='Jl. Dayak ASB, Bukuan',
-         district='Kec. Palaran', region='Kalimantan Timur', postal='', hq=True),
-    dict(key='balikpapan-utara', label='Cabang Balikpapan Utara', city='Balikpapan', street='Jl. Soekarno Hatta, Muara Rapak',
-         district='Balikpapan Utara', region='Kalimantan Timur', postal='76125', hq=False),
+    # Kantor pusat pindah ke Balikpapan (dikonfirmasi pemilik 2026-12-08): kantor yang sama dengan cabang Balikpapan Utara
+    # sebelumnya. key tetap 'balikpapan-utara' supaya @id schema & tautan halaman kota tidak berubah.
+    dict(key='balikpapan-utara', label='Kantor pusat Balikpapan', city='Balikpapan', street='Jl. Soekarno Hatta, Muara Rapak',
+         district='Balikpapan Utara', region='Kalimantan Timur', postal='76125', hq=True),
+    # Samarinda (kantor pusat 2019–2026) kini kantor cabang.
+    dict(key='samarinda', label='Cabang Samarinda', city='Samarinda', street='Jl. Dayak ASB, Bukuan',
+         district='Kec. Palaran', region='Kalimantan Timur', postal='', hq=False, geo=(-0.5810649, 117.2105898)),
     # Cabang Bekasi (dikonfirmasi pemilik 2026-11-20). Atas permintaan pemilik alamat sengaja ditampilkan samar
     # (tingkat kelurahan, tanpa nama jalan, RT/RW, atau titik pin). Layanan: software, website, SEO.
     dict(key='bekasi', label='Cabang Bekasi', city='Bekasi', street='Kaliabang Tengah',
          district='Kec. Bekasi Utara', region='Jawa Barat', postal='17125', hq=False),
 ]
 
-# Titik kantor pusat Samarinda (Jl. Dayak ASB, Bukuan, Kec. Palaran).
-# perkiraan, ganti dengan titik Google Maps dari pemilik (sekarang: titik tengah Kelurahan Bukuan dari OpenStreetMap).
+# Titik kantor pusat Balikpapan: pin Google Business Profile "Altora" dari pemilik (2026-12-08).
+OFFICE_HQ_GEO = (-1.2289564, 116.8398595)
+# Profil Google Business "Altora" (kantor pusat Balikpapan); bentuk ?cid= dari ID tempat 0x6738e409a85b1831.
+GBP_HQ = 'https://maps.google.com/?cid=7437945514732754993'
+# Titik cabang Samarinda (Jl. Dayak ASB, Bukuan, Kec. Palaran): titik tengah Kelurahan Bukuan dari OpenStreetMap.
 OFFICE_SAMARINDA_GEO = (-0.5810649, 117.2105898)
 
 # Angka perusahaan, sama dengan situs saudara (dikonfirmasi pemilik, 2026-11-18). Dipakai build_trust.py.
@@ -27,13 +33,13 @@ FACTS = dict(partners='6', since='2019', years='6+', projects='50+', team='13')
 # Profil resmi Altora di luar situs (schema.org sameAs). Ini yang membuat Google & mesin AI yakin "Altora Indonesia"
 # di altora.id adalah entitas yang sama dengan profil-profil ini, bukan Altora/Alterra lain (ada "Altora" di Australia).
 # SENGAJA MASIH KOSONG: isi HANYA URL milik Altora yang sudah aktif, jangan menebak. Urutan yang disarankan:
-#   1. Google Business Profile kantor pusat Samarinda (link "Bagikan" di Google Maps, bentuk https://maps.app.goo.gl/...)
-#   2. Google Business Profile cabang Balikpapan (bila sudah diverifikasi)
+#   1. Google Business Profile kantor pusat Balikpapan (sudah: GBP_HQ)
+#   2. Google Business Profile cabang Samarinda (bila sudah diverifikasi)
 #   3. LinkedIn Company Page  (https://www.linkedin.com/company/...)
 #   4. Instagram resmi        (https://www.instagram.com/...)
 #   5. Profil penyedia Inaproc/LKPP, Clutch, atau direktori bisnis lain yang memuat NAP yang sama
 # Setelah diisi: sh scripts/build_all.sh (sameAs ikut ke semua simpul Organization + llms.txt).
-SAME_AS = []
+SAME_AS = [GBP_HQ]
 
 ORG_ID = SITE + '/#organization'
 LOGO = SITE + '/assets/img/altora-logo-600.png'
@@ -48,7 +54,7 @@ def one_line(o):
 
 
 def label_lc(o):
-    """Label kantor untuk di tengah kalimat: 'kantor pusat Samarinda', 'cabang Balikpapan Utara' (nama kota tetap kapital)."""
+    """Label kantor untuk di tengah kalimat: 'kantor pusat Balikpapan', 'cabang Samarinda' (nama kota tetap kapital)."""
     return o['label'].replace('Kantor pusat', 'kantor pusat').replace('Cabang', 'cabang')
 
 
@@ -69,33 +75,33 @@ def postal_address(o):
 def maps_link(o):
     from urllib.parse import quote
     if o.get('hq'):
-        return 'https://www.google.com/maps?q={},{}'.format(*OFFICE_SAMARINDA_GEO)
+        return GBP_HQ
     if o.get('geo'):
         return 'https://www.google.com/maps?q={},{}'.format(*o['geo'])
     return 'https://www.google.com/maps/search/?api=1&query=' + quote(f"Altora Indonesia {one_line(o)}, {o['region']}")
 
 
 def maps_embed():
-    """URL iframe Google Maps (tanpa API key) dengan pin kantor pusat Samarinda."""
-    return 'https://www.google.com/maps?q={},{}&z=15&output=embed'.format(*OFFICE_SAMARINDA_GEO)
+    """URL iframe Google Maps (tanpa API key) dengan pin kantor pusat Balikpapan."""
+    return 'https://www.google.com/maps?q={},{}&z=16&output=embed'.format(*OFFICE_HQ_GEO)
 
 
 def maps_directions():
-    return 'https://www.google.com/maps/dir/?api=1&destination={},{}'.format(*OFFICE_SAMARINDA_GEO)
+    return 'https://www.google.com/maps/dir/?api=1&destination={},{}'.format(*OFFICE_HQ_GEO)
 
 
 NAME = 'Altora Indonesia'
 ALT_NAMES = ['Altora', 'Altora Indonesia', 'Algora Teknologi Indonesia']
 FOUNDING_DATE = '2019'
 EMPLOYEES = 13
-DESCRIPTION = ('Altora Indonesia adalah software house yang berkantor pusat di Samarinda, Kalimantan Timur, sejak 2019, '
-               'dengan cabang di Balikpapan Utara. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, '
+DESCRIPTION = ('Altora Indonesia adalah software house asal Kalimantan Timur yang berdiri sejak 2019 dan kini berkantor pusat di Balikpapan, '
+               'dengan cabang di Samarinda. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, '
                'serta menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur. '
                'Cabang Bekasi, Jawa Barat, melayani software, website, dan SEO untuk klien di Bekasi dan Jabodetabek.')
 KNOWS_ABOUT = ['Software custom', 'Pembuatan aplikasi web', 'Pembuatan aplikasi mobile', 'Pembuatan website', 'Search engine optimization',
                'Artificial intelligence', 'Computer vision', 'Internet of Things', 'Fleet management', 'HRIS',
                'Pengadaan perangkat IT', 'CCTV', 'Jaringan komputer', 'Sistem informasi pemerintahan']
-AREA_SERVED = [{'@type': 'City', 'name': 'Samarinda'}, {'@type': 'City', 'name': 'Balikpapan'},
+AREA_SERVED = [{'@type': 'City', 'name': 'Balikpapan'}, {'@type': 'City', 'name': 'Samarinda'},
                {'@type': 'AdministrativeArea', 'name': 'Kalimantan Timur'}, {'@type': 'City', 'name': 'Bekasi'},
                {'@type': 'Country', 'name': 'Indonesia'}]
 # halaman kota tiap kantor (dipakai sebagai url simpul kantor)
@@ -138,14 +144,14 @@ def office_node(o):
          'telephone': PHONE, 'email': EMAIL, 'address': postal_address(o),
          'hasMap': maps_link(o), 'parentOrganization': {'@id': ORG_ID},
          'areaServed': [{'@type': 'City', 'name': o['city']}, {'@type': 'AdministrativeArea', 'name': o['region']}]}
-    g = OFFICE_SAMARINDA_GEO if o.get('hq') else o.get('geo')
+    g = OFFICE_HQ_GEO if o.get('hq') else o.get('geo')
     if g:
         n['geo'] = {'@type': 'GeoCoordinates', 'latitude': g[0], 'longitude': g[1]}
     return n
 
 
 def map_html(o=None):
-    """Peta Google Maps (iframe tanpa API key, dimuat malas) + tautan petunjuk arah. Tanpa argumen: pin kantor pusat Samarinda.
+    """Peta Google Maps (iframe tanpa API key, dimuat malas) + tautan petunjuk arah. Tanpa argumen: pin kantor pusat Balikpapan.
     Untuk cabang (belum punya titik pasti) peta dicari dari alamat, jadi yang tampil adalah area jalannya.
     Gaya .ofc-map ada di assets/css/footer.css (dimuat di semua halaman lewat partial footer)."""
     if o is not None and not o.get('hq'):
@@ -155,24 +161,24 @@ def map_html(o=None):
                 f'src="https://www.google.com/maps?q={q}&amp;z=15&amp;output=embed" title="Peta area {label_lc(o)} Altora: {one_line(o)}" width="600"></iframe>'
                 f'<figcaption><span><b>{o["label"]}</b>{with_city(o)}</span></figcaption></figure>')
     return ('<figure class="ofc-map"><iframe allowfullscreen="" height="260" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
-            f'src="{maps_embed()}" title="Peta lokasi kantor pusat Altora di Jl. Dayak ASB, Bukuan, Palaran, Samarinda" width="600"></iframe>'
-            '<figcaption><span><b>Kantor pusat Samarinda</b>Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda</span></figcaption></figure>')
+            f'src="{maps_embed()}" title="Peta lokasi kantor pusat Altora di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara" width="600"></iframe>'
+            '<figcaption><span><b>Kantor pusat Balikpapan</b>Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara</span></figcaption></figure>')
 
 
 # FAQ entitas di beranda (HTML statis + FAQPage). Jawaban ditulis sebagai kalimat lengkap yang bisa dikutip mesin AI.
 HOME_FAQ = [
     ('Apa itu Altora?',
-     'Altora Indonesia (Altora) adalah software house dan penyedia solusi teknologi yang berkantor pusat di Samarinda, Kalimantan Timur, sejak 2019. '
+     'Altora Indonesia (Altora) adalah software house dan penyedia solusi teknologi asal Kalimantan Timur yang berdiri sejak 2019 dan berkantor pusat di Balikpapan. '
      'Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat. '
      'Lebih dari 50 proyek sudah diselesaikan oleh 13 ahli in-house.'),
     ('Di mana kantor Altora?',
-     'Kantor pusat Altora Indonesia di Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. '
-     'Cabang di Balikpapan Utara (Jl. Soekarno Hatta, Muara Rapak) dan di Bekasi (Kaliabang Tengah, Bekasi Utara, Jawa Barat). Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.'),
+     'Kantor pusat Altora Indonesia di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur. '
+     'Cabang di Samarinda (Jl. Dayak ASB, Bukuan, Kec. Palaran) dan di Bekasi (Kaliabang Tengah, Bekasi Utara, Jawa Barat). Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.'),
     ('Apakah Altora software house di Samarinda?',
-     'Ya. Altora Indonesia adalah software house yang berkantor pusat di Samarinda, dengan cabang di Balikpapan dan Bekasi. '
+     'Ya. Altora Indonesia punya kantor cabang di Samarinda (Jl. Dayak ASB, Bukuan, Palaran), dengan kantor pusat di Balikpapan. '
      'Klien kami di Samarinda antara lain Pemerintah Kota Samarinda dan Universitas Mulawarman.'),
     ('Apakah Altora juga melayani Balikpapan dan kota lain di Kalimantan Timur?',
-     'Ya. Balikpapan dilayani dari cabang Balikpapan Utara, dan kabupaten/kota lain di Kalimantan Timur (Bontang, Kutai Kartanegara, Kutai Timur, Berau, Paser, '
+     'Ya. Balikpapan dilayani langsung dari kantor pusat kami di Balikpapan Utara, Samarinda dari cabang Samarinda, dan kabupaten/kota lain di Kalimantan Timur (Bontang, Kutai Kartanegara, Kutai Timur, Berau, Paser, '
      'Penajam Paser Utara, IKN, dan lainnya) dilayani dari kantor terdekat. Software juga dikerjakan jarak jauh untuk klien di seluruh Indonesia.'),
     ('Layanan apa saja yang dikerjakan Altora?',
      'Software custom, aplikasi web dan mobile, website, SEO, AI (analitik CCTV, pengenalan wajah), IoT, tracking armada, serta pengadaan dan pemasangan perangkat '

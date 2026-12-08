@@ -1,6 +1,6 @@
 # Altora Indonesia
 
-> Altora Indonesia (Altora) adalah software house yang berkantor pusat di Samarinda, Kalimantan Timur, Indonesia, sejak 2019, dengan dua kantor cabang di Balikpapan. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur.
+> Altora Indonesia (Altora) adalah software house yang berdiri di Samarinda, Kalimantan Timur, Indonesia, sejak 2019, dan kini berkantor pusat di Balikpapan, dengan kantor cabang di Samarinda dan Bekasi. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur.
 
 Altora Indonesia (Altora) is a software house headquartered in Samarinda, East Kalimantan (Kalimantan Timur), Indonesia, founded in 2019, with two branch offices in Balikpapan. Not related to other companies named "Altora" outside Indonesia.
 
@@ -14,10 +14,10 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 - Email: hello@altora.id
 
 ## Kantor
-- Kantor pusat Samarinda: Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda, Kalimantan Timur, Indonesia
-- Cabang Balikpapan Utara: Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kalimantan Timur, Indonesia
+- Kantor pusat Balikpapan: Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kalimantan Timur, Indonesia
+- Cabang Samarinda: Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda, Kalimantan Timur, Indonesia
 - Cabang Bekasi: Kaliabang Tengah, Kec. Bekasi Utara, Jawa Barat, Indonesia
-- Peta kantor pusat: https://www.google.com/maps?q=-0.5810649,117.2105898 (perkiraan titik Kelurahan Bukuan, Palaran)
+- Peta kantor pusat (Google Business Profile): https://maps.google.com/?cid=7437945514732754993 (Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara)
 
 ## Layanan
 - Software custom, aplikasi web, dan aplikasi mobile (Android/iOS): https://altora.id/services/software-custom
@@ -72,21 +72,21 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 - Altora dalam angka & fakta: https://altora.id/about#fakta
 
 ## Profil resmi di luar situs (sameAs)
-- (belum ada profil eksternal resmi yang dicantumkan)
+- https://maps.google.com/?cid=7437945514732754993
 
 ## Pertanyaan umum
 
 ### Apa itu Altora?
-Altora Indonesia (Altora) adalah software house dan penyedia solusi teknologi yang berkantor pusat di Samarinda, Kalimantan Timur, sejak 2019. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat. Lebih dari 50 proyek sudah diselesaikan oleh 13 ahli in-house.
+Altora Indonesia (Altora) adalah software house dan penyedia solusi teknologi asal Kalimantan Timur yang berdiri sejak 2019 dan berkantor pusat di Balikpapan. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat. Lebih dari 50 proyek sudah diselesaikan oleh 13 ahli in-house.
 
 ### Di mana kantor Altora?
-Kantor pusat Altora Indonesia di Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Cabang di Balikpapan Utara (Jl. Soekarno Hatta, Muara Rapak) dan di Bekasi (Kaliabang Tengah, Bekasi Utara, Jawa Barat). Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.
+Kantor pusat Altora Indonesia di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur. Cabang di Samarinda (Jl. Dayak ASB, Bukuan, Kec. Palaran) dan di Bekasi (Kaliabang Tengah, Bekasi Utara, Jawa Barat). Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.
 
 ### Apakah Altora software house di Samarinda?
-Ya. Altora Indonesia adalah software house yang berkantor pusat di Samarinda, dengan cabang di Balikpapan dan Bekasi. Klien kami di Samarinda antara lain Pemerintah Kota Samarinda dan Universitas Mulawarman.
+Ya. Altora Indonesia punya kantor cabang di Samarinda (Jl. Dayak ASB, Bukuan, Palaran), dengan kantor pusat di Balikpapan. Klien kami di Samarinda antara lain Pemerintah Kota Samarinda dan Universitas Mulawarman.
 
 ### Apakah Altora juga melayani Balikpapan dan kota lain di Kalimantan Timur?
-Ya. Balikpapan dilayani dari cabang Balikpapan Utara, dan kabupaten/kota lain di Kalimantan Timur (Bontang, Kutai Kartanegara, Kutai Timur, Berau, Paser, Penajam Paser Utara, IKN, dan lainnya) dilayani dari kantor terdekat. Software juga dikerjakan jarak jauh untuk klien di seluruh Indonesia.
+Ya. Balikpapan dilayani langsung dari kantor pusat kami di Balikpapan Utara, Samarinda dari cabang Samarinda, dan kabupaten/kota lain di Kalimantan Timur (Bontang, Kutai Kartanegara, Kutai Timur, Berau, Paser, Penajam Paser Utara, IKN, dan lainnya) dilayani dari kantor terdekat. Software juga dikerjakan jarak jauh untuk klien di seluruh Indonesia.
 
 ### Layanan apa saja yang dikerjakan Altora?
 Software custom, aplikasi web dan mobile, website, SEO, AI (analitik CCTV, pengenalan wajah), IoT, tracking armada, serta pengadaan dan pemasangan perangkat seperti CCTV, jaringan, server rack, GPS tracker, dan kit Starlink untuk perusahaan dan instansi di Kalimantan Timur. Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus Samarinda.

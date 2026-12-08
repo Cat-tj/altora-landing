@@ -25,8 +25,8 @@ HERO_SLUG = 'fleet-management-tambang'
 TRUST = ['Diskusi awal gratis', 'Tanpa kewajiban lanjut', 'Tim lokal Kaltim']
 # Proyek yang lokasinya sudah tertulis di situs (nama klien/teks proyek atau FAQ beranda: Universitas Mulawarman = klien di Samarinda)
 # -> halaman kota yang cocok. Proyek tanpa lokasi yang dinyatakan sengaja tidak dipetakan.
-CITY_PAGE = {'samarinda': ('/software-house-samarinda', 'Software house Samarinda', 'Kantor pusat Altora di Palaran, Samarinda'),
-             'balikpapan': ('/software-house-balikpapan', 'Jasa pembuatan aplikasi Balikpapan', 'Dua cabang Altora di Balikpapan'),
+CITY_PAGE = {'samarinda': ('/software-house-samarinda', 'Software house Samarinda', 'Kantor cabang Altora di Palaran, Samarinda'),
+             'balikpapan': ('/software-house-balikpapan', 'Jasa pembuatan aplikasi Balikpapan', 'Kantor pusat Altora di Balikpapan Utara'),
              'kaltim': ('/software-house-kalimantan-timur', 'Software house Kalimantan Timur', 'Samarinda, Balikpapan, dan seluruh Kaltim')}
 PROJECT_CITY = {'cctv-ai-farmasi-unmul': 'samarinda', 'smartlock-farmasi-unmul': 'samarinda', 'smart-attendance-unmul': 'samarinda',
                 'website-feb-unmul': 'samarinda', 'website-farmasi-unmul': 'samarinda', 'antrian-poliklinik': 'samarinda',
@@ -96,7 +96,7 @@ def page():
 <section class="pf-sec" id="proyek"><div class="pf-wrap"><div class="pf-head center"><h2>Eksplorasi proyek lainnya.</h2><p class="pf-lead">Pilih kategori untuk menyaring proyek.</p></div>
 <div aria-label="Filter kategori" class="pf-filters" role="group">{filters}</div>
 <div class="pf-grid">{cards}</div>
-<p class="pf-note">Mencari tim di dekat lokasi Anda? Lihat <a href="/software-house-samarinda">software house Samarinda</a> (kantor pusat), <a href="/software-house-balikpapan">jasa pembuatan aplikasi Balikpapan</a> (cabang Balikpapan Utara), atau <a href="/blog/contoh-aplikasi-instansi-perusahaan-kaltim">contoh aplikasi untuk instansi dan perusahaan di Kaltim</a>.</p></div></section>
+<p class="pf-note">Mencari tim di dekat lokasi Anda? Lihat <a href="/software-house-balikpapan">software house Balikpapan</a> (kantor pusat), <a href="/software-house-samarinda">software house Samarinda</a> (cabang), atau <a href="/blog/contoh-aplikasi-instansi-perusahaan-kaltim">contoh aplikasi untuk instansi dan perusahaan di Kaltim</a>.</p></div></section>
 <section class="pf-sec pf-sec-alt pf-sec-tight"><div class="pf-wrap"><h2 class="pf-logos-h">Dipercaya pemerintahan, kampus, industri, F&amp;B, dan klien internasional</h2>
 <div class="pf-logos">{logos}</div><p class="pf-note">Detail teknis dan data sensitif klien tidak ditampilkan. Untuk kebutuhan serupa, ceritakan lewat WhatsApp.</p></div></section>
 """ + cta_html(msg) + tail_html()

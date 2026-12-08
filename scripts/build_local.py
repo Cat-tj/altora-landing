@@ -78,15 +78,15 @@ def guides_html():
 CITIES = [
     dict(slug='software-house-samarinda', city='Samarinda', area='Samarinda', rich=True, offices=['samarinda'],
          title='Software House Samarinda – Pembuatan Aplikasi & Website | Altora',
-         desc='Software house Samarinda sejak 2019: jasa pembuatan aplikasi, website, SEO, AI, dan IoT. Kantor pusat di Palaran, 50+ proyek, terdaftar Inaproc.',
+         desc='Software house Samarinda sejak 2019: jasa pembuatan aplikasi, website, SEO, AI, dan IoT. Kantor cabang di Palaran, 50+ proyek, terdaftar Inaproc.',
          h1='Software house Samarinda untuk aplikasi, website, dan sistem bisnis',
-         eyebrow='Altora Indonesia · Kantor pusat Samarinda',
-         lead='Altora Indonesia adalah software house yang berkantor pusat di Samarinda sejak 2019. Tim in-house kami membuat aplikasi custom, website, SEO, AI, dan IoT, lalu memasang perangkatnya, untuk instansi, kampus, dan perusahaan di Samarinda.',
-         about=['Altora Indonesia berkantor pusat di Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur, dan beroperasi sejak 2019. '
+         eyebrow='Altora Indonesia · Cabang Samarinda',
+         lead='Altora Indonesia adalah software house yang berdiri di Samarinda pada 2019 dan kini berkantor pusat di Balikpapan, dengan kantor cabang di Samarinda. Tim in-house kami membuat aplikasi custom, website, SEO, AI, dan IoT, lalu memasang perangkatnya, untuk instansi, kampus, dan perusahaan di Samarinda.',
+         about=['Kantor cabang Altora Indonesia di Samarinda ada di Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Altora berdiri di Samarinda dan beroperasi sejak 2019; kantor pusat kini di Balikpapan. '
                 'Lebih dari 50 proyek sudah kami selesaikan bersama 13 ahli in-house, mulai dari aplikasi web dan HP, website instansi, sampai CCTV siap AI dan sistem absensi pengenalan wajah.',
                 'Di Samarinda, klien kami antara lain Pemerintah Kota Samarinda dan Universitas Mulawarman. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, '
                 'sehingga bisa melayani pengadaan instansi dengan penawaran, faktur pajak, dan berita acara serah terima yang lengkap.'],
-         why=[('Kantor pusat di Samarinda', 'Kantor pusat kami di Jl. Dayak ASB, Bukuan, Kec. Palaran. Diskusi, demo, dan pelatihan bisa di kantor kami atau di lokasi Anda.'),
+         why=[('Kantor cabang di Samarinda', 'Kantor cabang kami di Jl. Dayak ASB, Bukuan, Kec. Palaran. Diskusi, demo, dan pelatihan bisa di kantor kami atau di lokasi Anda.'),
               ('Software dan perangkat, satu tim', 'Aplikasi, kamera, sensor, dan jaringan dikerjakan tim in-house yang sama, jadi tidak ada saling lempar tanggung jawab.'),
               ('Terbiasa dengan administrasi instansi', 'PKP dan terdaftar di Inaproc/LKPP. Penawaran, faktur, dan berita acara serah terima kami siapkan.')],
          needs=[('Kelurahan, kecamatan, dan dinas', 'Website resmi, anjungan layanan mandiri, dan aplikasi pelayanan yang mudah dipakai warga dan petugas.'),
@@ -104,13 +104,13 @@ CITIES = [
          visit=('Tim kami datang untuk survei, diskusi kebutuhan, pemasangan, dan pelatihan di seluruh Samarinda: Palaran, Samarinda Ilir, Samarinda Kota, '
                 'Samarinda Seberang, Samarinda Ulu, Samarinda Utara, Sambutan, Sungai Kunjang, Sungai Pinang, dan Loa Janan Ilir, '
                 'juga ke Kutai Kartanegara dan Bontang sesuai jadwal.'),
-         directions=('Kantor pusat berada di Kelurahan Bukuan, Kecamatan Palaran, di sisi selatan Sungai Mahakam. Kabari kami lewat WhatsApp sebelum datang '
+         directions=('Kantor cabang Samarinda berada di Kelurahan Bukuan, Kecamatan Palaran, di sisi selatan Sungai Mahakam. Kabari kami lewat WhatsApp sebelum datang '
                      'supaya tim yang menangani kebutuhan Anda ada di kantor, lalu buka lokasi kantor di Google Maps.'),
          faq=[('Apa software house di Samarinda yang bisa membuat aplikasi custom?',
-               'Altora Indonesia adalah software house yang berkantor pusat di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda, sejak 2019. '
+               'Altora Indonesia adalah software house yang berdiri di Samarinda pada 2019, dengan kantor cabang di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda, dan kantor pusat di Balikpapan. '
                'Kami membuat aplikasi web dan HP, website, SEO, AI, dan IoT, dengan lebih dari 50 proyek dan 13 ahli in-house.'),
               ('Di mana alamat kantor Altora di Samarinda?',
-               'Kantor pusat Altora Indonesia: Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.'),
+               'Kantor cabang Altora Indonesia di Samarinda: Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.'),
               ('Bisakah saya datang ke kantor, atau tim yang datang ke lokasi saya?',
                'Keduanya bisa. Kabari kami lewat WhatsApp untuk mengatur jadwal. Di Samarinda tim kami biasa datang untuk survei, demo, dan pelatihan pengguna di kantor Anda.'),
               PRICE_QA('Samarinda'), TIME_QA,
@@ -128,15 +128,15 @@ CITIES = [
                  ('/blog/cara-memilih-software-house-samarinda-balikpapan', 'Cara memilih software house'), ('/portofolio', 'Semua portofolio')]),
     dict(slug='software-house-balikpapan', city='Balikpapan', area='Balikpapan', rich=True, offices=['balikpapan-utara'],
          title='Software House Balikpapan – Pembuatan Aplikasi & Website | Altora',
-         desc='Software house Balikpapan dengan cabang di Balikpapan Utara (Jl. Soekarno Hatta): jasa pembuatan aplikasi, website, SEO, dan sistem lapangan.',
+         desc='Software house Balikpapan, kantor pusat Altora di Balikpapan Utara (Jl. Soekarno Hatta): jasa pembuatan aplikasi, website, SEO, dan sistem lapangan.',
          h1='Software house Balikpapan untuk aplikasi, website, dan sistem lapangan',
-         eyebrow='Altora Indonesia · 2 cabang di Balikpapan',
-         lead='Altora Indonesia punya cabang di Balikpapan Utara, Jl. Soekarno Hatta, Muara Rapak, dengan kantor pusat di Samarinda. Kami membuat aplikasi custom, website, SEO, dan sistem lapangan untuk perusahaan jasa migas, logistik, kontraktor, dan instansi di Balikpapan.',
-         about=['Altora Indonesia adalah software house dari Kalimantan Timur yang berdiri di Samarinda pada 2019. Cabang Balikpapan kami ada di '
+         eyebrow='Altora Indonesia · Kantor pusat Balikpapan',
+         lead='Kantor pusat Altora Indonesia ada di Balikpapan Utara, Jl. Soekarno Hatta, Muara Rapak, dengan cabang di Samarinda dan Bekasi. Kami membuat aplikasi custom, website, SEO, dan sistem lapangan untuk perusahaan jasa migas, logistik, kontraktor, dan instansi di Balikpapan.',
+         about=['Altora Indonesia adalah software house dari Kalimantan Timur yang berdiri di Samarinda pada 2019. Kantor pusat kami kini ada di '
                 'Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara. Tim in-house kami terdiri dari 13 ahli dan sudah menyelesaikan lebih dari 50 proyek.',
                 'Untuk klien di Balikpapan kami membangun aplikasi pelaporan lapangan, monitoring armada, HRIS, dan website. Institut Teknologi Kalimantan dan STT Migas Balikpapan '
                 'termasuk klien kami. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.'],
-         why=[('Cabang di Balikpapan Utara', 'Jl. Soekarno Hatta, Muara Rapak. Diskusi kebutuhan dan pelatihan bisa dilakukan langsung di lokasi Anda.'),
+         why=[('Kantor pusat di Balikpapan Utara', 'Jl. Soekarno Hatta, Muara Rapak. Diskusi kebutuhan dan pelatihan bisa dilakukan langsung di lokasi Anda.'),
               ('Terbiasa dengan operasi lapangan', 'Aplikasi dapat dirancang tetap berjalan saat sinyal lemah di site, lalu menyinkronkan data begitu terhubung.'),
               ('Dukungan setelah jalan', 'Kendala ditanggapi lewat WhatsApp dan akses jarak jauh, dan tim bisa datang ke lokasi bila diperlukan.')],
          needs=[('Jasa migas, kontraktor, dan logistik', 'Aplikasi pelaporan, approval, monitoring armada, dan dashboard yang menggantikan rekap manual di spreadsheet.'),
@@ -151,12 +151,12 @@ CITIES = [
                   ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim', 'Jaringan, CCTV AI, dan perangkat untuk site dan kantor.')],
          visit=('Tim kami melayani seluruh Balikpapan (Balikpapan Utara, Balikpapan Tengah, Balikpapan Kota, Balikpapan Selatan, Balikpapan Timur, dan Balikpapan Barat), '
                 'termasuk kawasan industri dan pergudangan, serta Penajam Paser Utara dan IKN Nusantara sesuai jadwal.'),
-         directions=('Cabang Balikpapan Utara berada di Jl. Soekarno Hatta, Muara Rapak. Kabari kami lewat WhatsApp sebelum datang '
-                     'supaya kami pastikan tim ada di cabang yang Anda tuju, atau minta tim kami yang datang ke kantor Anda.'),
+         directions=('Kantor pusat kami berada di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara. Kabari kami lewat WhatsApp sebelum datang '
+                     'supaya kami pastikan tim ada di kantor, atau minta tim kami yang datang ke kantor Anda.'),
          faq=[('Apakah ada software house di Balikpapan yang punya kantor sendiri?',
-               'Altora Indonesia punya cabang di Balikpapan Utara: Jl. Soekarno Hatta, Muara Rapak. Kantor pusat kami di Samarinda, berdiri sejak 2019.'),
+               'Ya. Kantor pusat Altora Indonesia ada di Balikpapan Utara: Jl. Soekarno Hatta, Muara Rapak. Altora berdiri sejak 2019 dan juga punya cabang di Samarinda.'),
               ('Bisakah saya datang ke kantor Altora di Balikpapan?',
-               'Bisa. Kabari kami lewat WhatsApp +62 851-9091-1170 untuk mengatur jadwal di cabang Balikpapan Utara. Tim kami juga bisa datang ke kantor Anda.'),
+               'Bisa. Kabari kami lewat WhatsApp +62 851-9091-1170 untuk mengatur jadwal di kantor pusat kami di Balikpapan Utara. Tim kami juga bisa datang ke kantor Anda.'),
               PRICE_QA('Balikpapan'), TIME_QA,
               ('Apa contoh proyek Altora di Balikpapan dan sekitarnya?',
                'Untuk operator logistik di Balikpapan kami membuat monitoring rute armada distribusi. Di Kalimantan Timur kami juga mengerjakan fleet management armada hauling tambang, '
@@ -170,19 +170,19 @@ CITIES = [
                  ('/software-house-penajam-paser-utara', 'Software house Penajam Paser Utara'), ('/software-house-ikn', 'Software house IKN Nusantara'),
                  ('/blog/cara-memilih-software-house-samarinda-balikpapan', 'Cara memilih software house'), ('/portofolio', 'Semua portofolio')]),
     dict(slug='software-house-kalimantan-timur', city='Kalimantan Timur', area='Kalimantan Timur', rich=True, regions=True,
-         offices=['samarinda', 'balikpapan-utara'],
+         offices=['balikpapan-utara', 'samarinda'],
          title='Software House Kalimantan Timur – Aplikasi & Website | Altora',
-         desc='Software house Kalimantan Timur sejak 2019: kantor pusat Samarinda dan 2 cabang Balikpapan. Aplikasi, website, SEO, AI, IoT, dan pengadaan perangkat.',
-         h1='Software house Kalimantan Timur: Samarinda, Balikpapan, dan seluruh Kaltim',
+         desc='Software house Kalimantan Timur sejak 2019: kantor pusat Balikpapan dan cabang Samarinda. Aplikasi, website, SEO, AI, IoT, dan pengadaan perangkat.',
+         h1='Software house Kalimantan Timur: Balikpapan, Samarinda, dan seluruh Kaltim',
          eyebrow='Altora Indonesia · Kalimantan Timur',
-         lead='Altora Indonesia adalah software house yang berkantor pusat di Samarinda, dengan cabang di Balikpapan Utara. Sejak 2019 kami membuat aplikasi custom, website, SEO, AI, dan IoT, serta memasang perangkatnya, untuk perusahaan dan instansi di Kalimantan Timur.',
-         about=['Altora Indonesia berdiri di Samarinda pada 2019. Kantor pusatnya di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda, dan cabangnya di Balikpapan Utara '
-                '(Jl. Soekarno Hatta, Muara Rapak). Dengan 13 ahli in-house, Altora sudah menyelesaikan lebih dari 50 proyek.',
+         lead='Altora Indonesia adalah software house yang berkantor pusat di Balikpapan, dengan cabang di Samarinda. Sejak 2019 kami membuat aplikasi custom, website, SEO, AI, dan IoT, serta memasang perangkatnya, untuk perusahaan dan instansi di Kalimantan Timur.',
+         about=['Altora Indonesia berdiri di Samarinda pada 2019. Kantor pusatnya kini di Balikpapan Utara (Jl. Soekarno Hatta, Muara Rapak), dan cabangnya '
+                'di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda. Dengan 13 ahli in-house, Altora sudah menyelesaikan lebih dari 50 proyek.',
                 'Banyak pekerjaan di Kalimantan Timur berlangsung di lapangan: tambang, logistik sungai, perkebunan, dan layanan publik. Karena itu kami mengerjakan software dan perangkatnya '
                 'sekaligus, dari aplikasi pelaporan dan dashboard sampai kamera, sensor, dan jaringan. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.'],
          why=[('Paham kebutuhan Kaltim', 'Tambang, logistik, perkebunan, dan pelayanan publik. Aplikasi dirancang untuk dipakai di kantor maupun di lokasi.'),
               ('Aplikasi yang tetap jalan di lapangan', 'Data tersimpan saat sinyal lemah, lalu tersinkron begitu terhubung.'),
-              ('Dua kantor di Kaltim', 'Kantor pusat di Samarinda dan cabang di Balikpapan Utara. Tim lapangan memasang dan merawat perangkat di seluruh Kaltim.')],
+              ('Dua kantor di Kaltim', 'Kantor pusat di Balikpapan Utara dan cabang di Samarinda. Tim lapangan memasang dan merawat perangkat di seluruh Kaltim.')],
          needs=[('Tambang, kontraktor, dan logistik', 'Fleet management, deteksi APD, pelaporan, dan approval untuk lokasi kerja.'),
                 ('Perkebunan dan pertanian', 'Sensor cuaca dan kelembapan lahan serta pencatatan lapangan yang tetap jalan saat sinyal lemah.'),
                 ('Pemerintah daerah, kampus, dan koperasi', 'Website resmi, portal data, aplikasi layanan publik, dan penilaian keuangan.')],
@@ -190,15 +190,15 @@ CITIES = [
                 'optimasi-rute-armada', 'lentera-koperasi', 'pompy-batara'],
          proof_head='Proyek nyata di Kalimantan Timur dan sekitarnya',
          proof_note='Klien kami antara lain Pemerintah Kota Samarinda, Universitas Mulawarman, Institut Teknologi Kalimantan, STT Migas Balikpapan, dan Diskominfosandi Kabupaten Barito Utara (Kalimantan Tengah).',
-         intents=[('/software-house-samarinda', 'Software house Samarinda', 'Kantor pusat, Jl. Dayak ASB, Bukuan, Palaran.'),
-                  ('/software-house-balikpapan', 'Software house Balikpapan', 'Cabang Balikpapan Utara, Jl. Soekarno Hatta.'),
+         intents=[('/software-house-samarinda', 'Software house Samarinda', 'Kantor cabang, Jl. Dayak ASB, Bukuan, Palaran.'),
+                  ('/software-house-balikpapan', 'Software house Balikpapan', 'Kantor pusat, Jl. Soekarno Hatta, Balikpapan Utara.'),
                   ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim', 'Jaringan, CCTV AI, dan perangkat lapangan.'),
                   ('/pengadaan', 'Pengadaan perangkat', 'Katalog perangkat beserta pemasangannya.')],
          visit=('Dari Samarinda dan Balikpapan kami melayani Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN Nusantara. '
                 'Diskusi dan pelatihan dijadwalkan bersama; pengerjaan software berjalan dengan demo berkala.'),
-         directions='Kantor pusat di Samarinda; cabang di Balikpapan Utara. Kabari kami lewat WhatsApp sebelum berkunjung.',
+         directions='Kantor pusat di Balikpapan Utara; cabang di Samarinda. Kabari kami lewat WhatsApp sebelum berkunjung.',
          faq=[('Apa software house di Kalimantan Timur yang punya kantor sendiri?',
-               'Altora Indonesia: kantor pusat di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda, dan cabang di Balikpapan Utara (Jl. Soekarno Hatta, Muara Rapak). Beroperasi sejak 2019.'),
+               'Altora Indonesia: kantor pusat di Balikpapan Utara (Jl. Soekarno Hatta, Muara Rapak), dan cabang di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda. Beroperasi sejak 2019.'),
               ('Kota mana saja yang dilayani?',
                'Samarinda dan Balikpapan dilayani langsung dari kantor kami. Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN '
                'dilayani dari kantor terdekat. Untuk software, kami juga melayani klien di seluruh Indonesia secara jarak jauh.'),
@@ -441,8 +441,8 @@ def nasional_entry(k, r):
     near = [n for n in r['near'] if n in AREA_CITIES][:3]
     if k in OFFICE_CITIES:
         return branch_entry(k, r, near)
-    return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office='samarinda', remote=True, indexed=is_indexed(k),
-        proof=r.get('proof', []), proof_head=f'Proyek kami untuk {r["name"]}', proof_note=f'Dikerjakan dari kantor pusat kami di Samarinda untuk klien di {r["name"]}.',
+    return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office='balikpapan-utara', remote=True, indexed=is_indexed(k),
+        proof=r.get('proof', []), proof_head=f'Proyek kami untuk {r["name"]}', proof_note=f'Dikerjakan dari kantor kami di Balikpapan dan Samarinda untuk klien di {r["name"]}.',
         title=f'Software House {r["name"]} | Aplikasi & Website | Altora',
         desc=f'Software house untuk klien di {r["name"]}: aplikasi web dan HP, website, dan dashboard, dikerjakan jarak jauh oleh tim Altora Indonesia.',
         h1=f'Software house untuk {r["name"]}',
@@ -471,15 +471,15 @@ def branch_entry(k, r, near):
         h1=f'Software house {n} untuk aplikasi, website, dan SEO',
         lead=f'Altora Indonesia punya cabang di {n}, di Kaliabang Tengah, Bekasi Utara. Dari sini kami membuat aplikasi web dan HP, website, dashboard, dan SEO untuk perusahaan, UMKM, dan instansi di {n} dan Jabodetabek.',
         why=[(f'Cabang di {n}', f'Diskusi kebutuhan, demo, dan pelatihan pengguna bisa dilakukan langsung di {n}, tidak hanya lewat video call.'),
-             ('Tim in-house sejak 2019', f'Dikerjakan bersama tim inti Altora di Samarinda: {FACTS["team"]} ahli in-house dan {FACTS["projects"]} proyek terdeliver.'),
+             ('Tim in-house sejak 2019', f'Dikerjakan bersama tim inti Altora di Kalimantan Timur: {FACTS["team"]} ahli in-house dan {FACTS["projects"]} proyek terdeliver.'),
              ('Bisa untuk instansi', 'Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, dengan penawaran, faktur, dan berita acara yang lengkap.')],
         needs=r['needs'],
-        faq=[(f'Apakah Altora punya kantor di {n}?', f'Ya. Cabang Altora di {n} beralamat di {addr}. Kantor pusat kami di Samarinda, Kalimantan Timur. Telepon/WhatsApp {PHONE_DISPLAY}.'),
+        faq=[(f'Apakah Altora punya kantor di {n}?', f'Ya. Cabang Altora di {n} beralamat di {addr}. Kantor pusat kami di Balikpapan, Kalimantan Timur. Telepon/WhatsApp {PHONE_DISPLAY}.'),
              (f'Layanan apa yang tersedia di {n}?', 'Pembuatan aplikasi web dan HP, software custom, website, SEO, dashboard, dan integrasi sistem. Pengadaan dan pemasangan perangkat (CCTV, Starlink) saat ini khusus Kalimantan Timur.'),
              ('Apakah bisa bertemu langsung?', f'Bisa. Diskusi kebutuhan, demo, dan pelatihan pengguna bisa dijadwalkan di cabang {n} atau di lokasi Anda.'),
              ('Bagaimana dukungan setelah aplikasi jalan?', 'Pelatihan pengguna, lalu kendala ditangani lewat WhatsApp, tiket support, dan akses jarak jauh sesuai kesepakatan.')],
         nearby=[(f'/jasa-pembuatan-aplikasi-{k}', f'Jasa pembuatan aplikasi {n}'), (f'/jasa-pembuatan-website-{k}', f'Jasa pembuatan website {n}'), (f'/jasa-seo-{k}', f'Jasa SEO {n}'),
-                ('/software-house-samarinda', 'Software house Samarinda (kantor pusat)')] + [(f'/software-house-{x}', f'Software house {AREA_CITIES[x]["name"]}') for x in near])
+                ('/software-house-balikpapan', 'Software house Balikpapan (kantor pusat)')] + [(f'/software-house-{x}', f'Software house {AREA_CITIES[x]["name"]}') for x in near])
 
 
 from regions import REGIONS

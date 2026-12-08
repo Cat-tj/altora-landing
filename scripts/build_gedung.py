@@ -8,7 +8,7 @@ Idempoten: pembuka lama dilepas dulu sebelum dipasang ulang, jadi aman dijalanka
 Jalankan lewat scripts/build_all.sh (setelah build_produk/build_trust yang mengubah index.html)."""
 import pathlib, re
 
-JS_V, CSS_V, BACK_V = 283, 17, 9
+JS_V, CSS_V, BACK_V = 286, 18, 9
 root = pathlib.Path(__file__).resolve().parent.parent
 idx = root / 'index.html'
 s = idx.read_text(encoding='utf-8')
@@ -20,10 +20,11 @@ INTRO = ('<div class="gd-scene" data-to="9"><div class="gd-scene-in"><div class=
 CSS = f'<link rel="stylesheet" href="/assets/css/gedung-scenes.css?v={CSS_V}"/>'
 # Perangkat ringan langsung dapat beranda biasa (3D tidak diunduh sama sekali): hemat data / jaringan 2G-3G, RAM < 4 GB atau
 # CPU < 4 inti, HP dengan RAM < 8 GB atau CPU < 8 inti (atau RAM tak terbaca, misalnya iPhone), GPU lemah. ?3d=1 memaksa 3D,
-# ?3d=0 mematikannya. Bila 3D tetap tersendat saat berjalan, gedung3d.js mematikannya dan menyimpan 'gd-lite'.
+# ?3d=0 mematikannya. Bila 3D tersendat di 2 kunjungan berbeda (7 hari), gedung3d.js menyimpan kunci 'gd-lite2' selama 24 jam.
+# Koneksi '3g' TIDAK lagi mematikan 3D (penilaian Chrome naik-turun). Kunci lama 'gd-lite' (permanen/1 kunjungan) selalu dihapus.
 LITE = ('var q=location.search,n=navigator,c=n.connection||{},m=n.deviceMemory,p=n.hardwareConcurrency||0,f=/[?&]3d=1/.test(q),lite=/[?&]3d=0/.test(q);'
-        'try{if(localStorage.getItem("gd-lite")==="1")lite=true}catch(e){}'
-        'if(c.saveData||/2g|3g/.test(c.effectiveType||""))lite=true;if((m&&m<4)||(p&&p<4))lite=true;'
+        'try{localStorage.removeItem("gd-lite");var L=+localStorage.getItem("gd-lite2")||0;if(L>1&&Date.now()-L<864e5)lite=true;else if(L)localStorage.removeItem("gd-lite2")}catch(e){}'
+        'if(c.saveData||/2g/.test(c.effectiveType||""))lite=true;if((m&&m<4)||(p&&p<4))lite=true;'
         'if(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<768&&(!m||m<8||p<8))lite=true;')
 GPU = ('var di=x.getExtension("WEBGL_debug_renderer_info"),gr=di?String(x.getParameter(di.UNMASKED_RENDERER_WEBGL)):"";'
        r'if(x.getParameter(x.MAX_TEXTURE_SIZE)<4096||/SwiftShader|llvmpipe|Mali-(4|T)|Adreno \(TM\) [345]\d\d|PowerVR/i.test(gr))lite=true;'

@@ -3,7 +3,7 @@ Jalankan dari root repo:  python3 scripts/build_trust.py && python3 scripts/appl
 Blok disisipkan di antara penanda <!-- nama:start --> ... <!-- nama:end -->."""
 import html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from site_data import FACTS, OFFICE_SAMARINDA_GEO, HOME_FAQ, PHONE_DISPLAY, EMAIL
+from site_data import FACTS, OFFICE_HQ_GEO, HOME_FAQ, PHONE_DISPLAY, EMAIL
 from portofolio_data import CLIENTS
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -64,55 +64,65 @@ def stats_block():
 
 # Peta jangkauan: koordinat pin dalam persen terhadap peta 1000x620 (sama dengan peta titik situs saudara).
 # Proyeksi peta Kalimantan (dicocokkan dari pin Bontang, Samarinda, Balikpapan): x% = 64.93 + 7.57*(lon-116.85),
-# y% = 61.31 - 12.12*(lat-0.13). Pin kantor pusat dihitung dari OFFICE_SAMARINDA_GEO (Palaran, tenggara kota Samarinda).
-HQ_PIN = (round(64.93 + 7.57 * (OFFICE_SAMARINDA_GEO[1] - 116.85), 2), round(61.31 - 12.12 * (OFFICE_SAMARINDA_GEO[0] - 0.13), 2))
-HW_PINS = [('Bontang', 69.85, 61.31, 'r', 1, 'M676.6 433.6Q675.4 397.6 698.5 380.1'),
-           ('Balikpapan · 2 cabang', 64.93, 77.92, 'r', 2, 'M676.6 433.6Q648.6 449.6 649.3 483.1'),
-           ('Penajam · IKN', 63.97, 74.35, 'l', 0, 'M676.6 433.6Q648.7 436.5 639.7 461.0')]
+# y% = 61.31 - 12.12*(lat-0.13). Pin kantor pusat dihitung dari OFFICE_HQ_GEO (Balikpapan Utara, sejak 2026-12).
+_kal = lambda lat, lon: (round(64.93 + 7.57 * (lon - 116.85), 2), round(61.31 - 12.12 * (lat - 0.13), 2))
+HQ_PIN = _kal(*OFFICE_HQ_GEO)
+# (nama, x%, y%, sisi label, urutan animasi); busur dari kantor pusat dihitung otomatis (_arc)
+HW_PINS = [('Samarinda · cabang', *_kal(-0.5810649, 117.2105898), 'r', 0),
+           ('Bontang', 69.85, 61.31, 'r', 1),
+           ('Penajam · IKN', 63.97, 74.35, 'l', 2)]
+
+
+def _arc(hq, x, y, bend=0.22):
+    """Busur kuadratik dari pin kantor pusat ke pin tujuan (koordinat SVG 1000x620), melengkung ke kiri arah perjalanan."""
+    x0, y0, x1, y1 = hq[0] * 10, hq[1] * 6.2, x * 10, y * 6.2
+    mx, my, dx, dy = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
+    return f'M{x0:.1f} {y0:.1f}Q{mx + dy * bend:.1f} {my - dx * bend:.1f} {x1:.1f} {y1:.1f}'
 SW_PINS = [('Kuala Lumpur', 45.11, 53.53, 'l', 0, 'M500.5 343.5Q478.4 326.8 451.1 331.9'), ('Shanghai', 51.43, 39.06, 'l', 1, 'M500.5 343.5Q485.1 289.8 514.3 242.2'),
            ('Seoul', 53.19, 35.79, 't', 2, 'M500.5 343.5Q489.4 275.8 531.9 221.9'), ('Tokyo', 57.25, 36.76, 'r', 3, 'M500.5 343.5Q511.1 269.9 572.5 227.9'),
            ('Sydney', 60.93, 72.60, 'r', 4, 'M500.5 343.5Q578.4 372.9 609.3 450.1'), ('Dubai', 30.28, 42.16, 'l', 5, 'M500.5 343.5Q419.7 259.0 302.8 261.4'),
            ('London', 12.58, 28.61, 'r', 7, 'M500.5 343.5Q349.7 178.0 125.8 177.4'), ('San Francisco', 88.52, 35.69, 'l', 6, 'M500.5 343.5Q666.0 197.8 885.2 221.3')]
 
 
-def _view(cls, img, label, hq, hq_lbl, pins):
+def _view(cls, img, label, hq, hq_lbl, pins, hq_name='Kalimantan Timur'):
     start = f'M{hq[0] * 10:.1f} {hq[1] * 6.2:.1f}'   # garis selalu berangkat dari pin kantor pusat
     pins = [(n, x, y, side, i, start + d[d.index('Q'):]) for n, x, y, side, i, d in pins]
     arcs = ''.join(f'<path class="arc arc-c" d="{d}" pathLength="1" style="--i:{i}"/><path class="arc" d="{d}" pathLength="1" style="--i:{i}"/>' for _, _, _, _, i, d in pins)
     pp = ''.join(f'<button class="pin" style="--x:{x}%;--y:{y}%;--i:{i}" type="button"><i></i><span class="lbl {side}">{e(n)}</span></button>' for n, x, y, side, i, _ in pins)
     return (f'<figure aria-label="{e(label)}" class="reach-view {cls}" role="img"><img alt="" decoding="async" height="620" loading="lazy" src="/assets/img/reach/{img}" width="1000"/>'
-            f'<svg aria-hidden="true" viewBox="0 0 1000 620">{arcs}</svg><span class="pin hq" style="--x:{hq[0]}%;--y:{hq[1]}%"><i></i><span class="lbl {hq_lbl}">Samarinda · Kantor pusat</span></span>{pp}</figure>')
+            f'<svg aria-hidden="true" viewBox="0 0 1000 620">{arcs}</svg><span class="pin hq" style="--x:{hq[0]}%;--y:{hq[1]}%"><i></i><span class="lbl {hq_lbl}">{e(hq_name)}</span></span>{pp}</figure>')
 
 
 def reach_block():
-    """'Berbasis di Samarinda, sejak 2019' + peta titik Kalimantan/dunia dengan tab Hardware/Software (perilaku: home-sections.js)."""
+    """'Dari Kalimantan Timur, sejak 2019' + peta titik Kalimantan/dunia dengan tab Hardware/Software (perilaku: home-sections.js)."""
     checks = [('Hardware &amp; software, satu tim', 'Dari kamera dan sensor di lapangan sampai aplikasi dan dashboard, dikerjakan tim in-house yang sama.'),
               ('AI yang berjalan di server Anda', 'CCTV analytics, computer vision, dan AI lokal bisa berjalan on-premise, jadi data tidak keluar dari kantor Anda.'),
               ('Pilot dulu, baru skala', 'Mulai dari pilot 2–4 minggu dengan indikator yang jelas sebelum rollout penuh.')]
     li = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in checks)
-    hw = _view('hw', 'borneo.svg', 'Peta Kalimantan: area layanan hardware Altora di Kalimantan Timur', HQ_PIN, 'l', HW_PINS)
-    sw = _view('sw', 'world.svg', 'Peta dunia: software dan AI Altora dikerjakan dari Samarinda untuk klien di mana saja', (50.05, 55.40), 'b', SW_PINS)
+    hw = _view('hw', 'borneo.svg', 'Peta Kalimantan: area layanan hardware Altora di Kalimantan Timur', HQ_PIN, 'l', [p + (_arc(HQ_PIN, p[1], p[2]),) for p in HW_PINS],
+               'Balikpapan · Kantor pusat')
+    sw = _view('sw', 'world.svg', 'Peta dunia: software dan AI Altora dikerjakan dari Kalimantan Timur untuk klien di mana saja', (50.05, 55.40), 'b', SW_PINS)
     return ('<section class="hm hm-reach" id="jangkauan"><div class="hm-wrap hm-reach-grid"><div class="hm-reach-copy">'
-            '<h2>Berbasis di Samarinda, <span class="hm-hl">sejak 2019</span></h2>'
-            '<p class="hm-lead">Altora Indonesia berdiri di Samarinda pada 2019. Tim lapangan kami memasang dan merawat perangkat di Kalimantan Timur. '
-            'Software dan AI kami kerjakan dari Samarinda untuk klien di dalam dan luar negeri.</p>'
+            '<h2>Dari Kalimantan Timur, <span class="hm-hl">sejak 2019</span></h2>'
+            '<p class="hm-lead">Altora Indonesia berdiri di Samarinda pada 2019 dan kini berkantor pusat di Balikpapan. Tim lapangan kami memasang dan merawat perangkat di Kalimantan Timur. '
+            'Software dan AI kami kerjakan dari Balikpapan dan Samarinda untuk klien di dalam dan luar negeri.</p>'
             f'<ul class="hm-checks">{li}</ul>{nap_block()}'
-            '<div class="hm-nap-act"><a class="hm-btn hm-btn-primary" href="/software-house-samarinda">Software house Samarinda</a>'
-            '<a class="hm-btn hm-btn-ghost" href="/software-house-balikpapan">Software house Balikpapan</a></div></div>'
+            '<div class="hm-nap-act"><a class="hm-btn hm-btn-primary" href="/software-house-balikpapan">Software house Balikpapan</a>'
+            '<a class="hm-btn hm-btn-ghost" href="/software-house-samarinda">Software house Samarinda</a></div></div>'
             '<div class="reach" data-mode="hw"><div aria-label="Jangkauan layanan Altora" class="reach-tabs" role="tablist">'
             '<button aria-selected="true" data-mode="hw" role="tab" type="button"><b>Hardware</b><span>Kalimantan Timur</span></button>'
             '<button aria-selected="false" data-mode="sw" role="tab" tabindex="-1" type="button"><b>Software</b><span>Seluruh dunia</span></button></div>'
             f'<div class="reach-map">{hw}{sw}</div>'
             '<p aria-live="polite" class="reach-cap"><span class="hw">Tim lapangan kami survei, memasang, dan merawat perangkat proyek di seluruh Kalimantan Timur. '
             'Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus Samarinda.</span>'
-            '<span class="sw">Software, AI, dan dashboard kami kerjakan dari Samarinda untuk klien di mana pun.</span></p></div></div></section>')
+            '<span class="sw">Software, AI, dan dashboard kami kerjakan dari Balikpapan dan Samarinda untuk klien di mana pun.</span></p></div></div></section>')
 
 
 def nap_block():
     """Nama-alamat-telepon yang terlihat di beranda (sama persis dengan schema dan Google Business Profile)."""
     return ('<address class="hm-nap"><b>Altora Indonesia</b>'
-            '<span>Kantor pusat: Jl. Dayak ASB, Bukuan, Kec. Palaran, Kota Samarinda, Kalimantan Timur</span>'
-            '<span>Cabang: Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara · Kaliabang Tengah, Bekasi Utara</span>'
+            '<span>Kantor pusat: Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur</span>'
+            '<span>Cabang: Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda · Kaliabang Tengah, Bekasi Utara</span>'
             f'<span><a href="tel:+6285190911170">{PHONE_DISPLAY}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="/about">Profil lengkap</a></span></address>')
 
 
