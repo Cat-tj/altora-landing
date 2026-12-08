@@ -1287,27 +1287,37 @@ function init() {
   let skyTick = 0;
   let stopped = false;
   window.__gdStop = () => { stopped = true; };
-  let lastDraw = 0, busyUntil = 0, lastRaf = 0, frameMs = 16, perfFrom = 0, perfDone = false, perfWin = 0, perfN = 0, perfLast = 0;
+  let lastDraw = 0, busyUntil = 0, lastRaf = 0, frameMs = 16, perfFrom = 0, perfDone = false, perfWin = 0, perfN = 0, perfLast = 0, perfLowRes = false;
   ['scroll', 'wheel', 'touchmove'].forEach(ev => addEventListener(ev, () => { busyUntil = performance.now() + 500; }, { passive: true }));
   function loop(now = performance.now()) {
     if (stopped) return;
     if (lastRaf) frameMs = frameMs * 0.9 + Math.min(500, now - lastRaf) * 0.1;   // rata-rata waktu frame (untuk deteksi usapan)
     lastRaf = now;
-    // penjaga performa: selama 15 detik pertama setelah siap, diukur per jendela 3 detik; bila ada jendela di bawah 22 fps,
-    // adegan dimatikan (beranda biasa tampil) dan diingat untuk kunjungan berikutnya. Jeda > 1 dtk (tab disembunyikan) mengulang jendela.
+    // penjaga performa: diukur per jendela 3 detik setelah pemanasan 4 detik (unduh aset, kompilasi shader, upload tekstur:
+    // kunjungan pertama setelah situs di-update selalu tersendat sebentar). Bila < 22 fps: turunkan resolusi dulu; baru bila tetap
+    // < 18 fps adegan dimatikan untuk kunjungan ini. Kunci lite 24 jam hanya bila tersendat di 2 kunjungan berbeda dalam 7 hari.
     if (ready && !perfDone) {
-      if (!perfFrom) { perfFrom = now + 1500; perfWin = 0; }
+      if (!perfFrom) { perfFrom = now + 4000; perfWin = 0; }
       else if (now > perfFrom) {
         if (!perfWin || now - perfLast > 1000) { perfWin = now; perfN = 0; }
         perfN++; perfLast = now;
         if (now - perfWin >= 3000) {
           const fps = perfN * 1000 / (now - perfWin);
           if (fps < 22 && !/[?&]3d=1/.test(location.search)) {
-            try { localStorage.setItem('gd-lite', String(Date.now())); } catch (e) {}   // kunci lite hanya 24 jam (dibaca skrip gd-boot)
-            fail(new Error('fps rendah (' + Math.round(fps) + ' fps)')); return;
+            if (!perfLowRes) {                                                // coba dulu dengan resolusi lebih rendah
+              perfLowRes = true; gl.setPixelRatio(1); perfWin = 0; perfFrom = now + 1500;
+            } else if (fps < 18) {
+              try {
+                let st = JSON.parse(localStorage.getItem('gd-slow') || '{"n":0,"t":0}');
+                if (Date.now() - st.t > 7 * 864e5) st = { n: 0, t: 0 };
+                st.n++; st.t = Date.now(); localStorage.setItem('gd-slow', JSON.stringify(st));
+                if (st.n >= 2) localStorage.setItem('gd-lite2', String(Date.now()));   // dibaca skrip gd-boot
+              } catch (e) {}
+              fail(new Error('fps rendah (' + Math.round(fps) + ' fps)')); return;
+            }
           }
           perfWin = now; perfN = 0;
-          if (now > perfFrom + 13500) perfDone = true;
+          if (now > perfFrom + 13500) { perfDone = true; try { localStorage.removeItem('gd-slow'); } catch (e) {} }   // sesi lancar: hapus catatan
         }
       }
     }
