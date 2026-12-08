@@ -1,0 +1,45 @@
+/* admin/meeting.html */
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:#FBF9FE;color:#10224F;font:500 15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.ad-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,4vw,40px);border-bottom:1px solid #E9E5F6;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+.ad-brand{display:flex;align-items:center;gap:8px;color:#10224F;font-weight:800;letter-spacing:.06em;text-decoration:none}
+.ad-title{padding-left:14px;border-left:1px solid #E9E5F6;font-weight:700}
+.ad-user{margin-left:auto;color:#5A6785;font-size:.82rem}
+.ad-wrap{width:min(1080px,calc(100% - 32px));margin:24px auto 60px}
+.ad-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ad-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.ad-tabs button{padding:8px 14px;border:1px solid #E4DEFA;border-radius:999px;background:#fff;color:#3E2A97;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.ad-tabs button[aria-selected="true"]{border-color:#7C5CE8;background:#7C5CE8;color:#fff}
+.ad-tabs span:not(:empty){display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.25);font-variant-numeric:tabular-nums}
+.ad-tabs button[aria-selected="false"] span:not(:empty){background:#F3F0FD}
+.ad-btn{padding:9px 16px;border:0;border-radius:999px;background:#7C5CE8;color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.ad-btn:hover{background:#6A4AD6}.ad-btn:disabled{opacity:.5;cursor:default}
+.ad-btn-ghost{border:1px solid #E4DEFA;background:#fff;color:#3E2A97}.ad-btn-ghost:hover{background:#F3F0FD}
+.ad-btn-wa{background:#16A34A}.ad-btn-wa:hover{background:#12873D}
+.ad-btn-danger{border:1px solid #F1CDD3;background:#fff;color:#A63242}.ad-btn-danger:hover{background:#FFF5F6}
+.ad-msg{padding:12px 14px;border-radius:12px;background:#FFF0F0;color:#9B3535;font-weight:700}
+.ad-msg.ok{background:#E7F7EF;color:#185F48}
+.ad-list{display:grid;gap:12px}
+.ad-empty{padding:30px;border:1px dashed #E4DEFA;border-radius:18px;background:#fff;color:#5A6785;text-align:center}
+.ad-item{padding:18px 20px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;box-shadow:0 14px 34px -24px rgba(43,30,110,.25)}
+.ad-when{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:1.02rem}
+.ad-status{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.st-pending{background:#FFF6E0;color:#8A5A00}.st-approved{background:#E7F7EF;color:#185F48}.st-rejected,.st-cancelled{background:#F4F2F8;color:#5A6785}
+.ad-who{margin-top:4px;color:#5A6785}.ad-who b{color:#10224F}
+.ad-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 0}
+.ad-meta div{display:flex;gap:6px;font-size:.86rem}.ad-meta dt{color:#5A6785}.ad-meta dd{margin:0;font-weight:700}
+.ad-notes{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FBF9FE;color:#33405F;font-size:.88rem;white-space:pre-wrap}
+.ad-notes:empty{display:none}
+.ad-link{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:12px}
+.ad-link label{display:grid;gap:5px;flex:1 1 260px;color:#514765;font-size:.75rem;font-weight:800}
+.ad-link input,.ad-block input{padding:9px 12px;border:1px solid #DFD6E9;border-radius:10px;font:inherit;font-size:.88rem}
+.ad-mini{color:#5B3FC4;font-size:.82rem;font-weight:700;padding-bottom:9px}
+.ad-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ad-panel{margin-top:34px;padding:22px;border:1px solid #E9E5F6;border-radius:24px;background:#fff}
+.ad-panel h2{margin:0 0 4px;font-size:1.1rem;font-weight:800}.ad-panel p{margin:0 0 14px;color:#5A6785;font-size:.88rem}
+.ad-block{display:flex;flex-wrap:wrap;gap:8px}.ad-block input[name="note"]{flex:1 1 200px}
+.ad-blocked{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.ad-blocked li{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border:1px solid #E9E5F6;border-radius:999px;font-size:.85rem}
+.ad-blocked button{border:0;background:none;color:#A63242;font-size:1.1rem;cursor:pointer}
+@media(max-width:560px){.ad-title{display:none}.ad-actions .ad-btn{flex:1 1 auto;justify-content:center}}

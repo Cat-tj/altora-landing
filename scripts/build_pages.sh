@@ -6,7 +6,7 @@
 set -e
 cd "$(dirname "$0")/.."
 rsync -a --delete --delete-excluded \
-  --exclude='.git/' --exclude='.claude/' --exclude='.DS_Store' --exclude='dist/' --exclude='functions/' --exclude='node_modules/' \
+  --exclude='.git/' --exclude='.claude/' --exclude='.DS_Store' --exclude='dist/' --exclude='functions/' --exclude='lib/' --exclude='node_modules/' \
   --exclude='leads/' --exclude='partials/' --exclude='ops/' --exclude='content/' --exclude='outreach/' --exclude='scripts/' --exclude='design/' \
   --exclude='*.md' --exclude='*.py' --exclude='*.tmp' --exclude='*.sh' --exclude='*.log' \
   ./ dist/

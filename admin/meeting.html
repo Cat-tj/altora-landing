@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Admin jadwal meeting · Altora</title><meta content="noindex,nofollow" name="robots"/>
+
+<link href="/assets/css/meeting-admin.css?v=2" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/><link href="/assets/img/altora-logo-icon-v2.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/site.webmanifest" rel="manifest"/><meta content="#7C5CE8" name="theme-color"/></head><body>
+<header class="ad-top"><a class="ad-brand" href="/"><img alt="" height="26" src="/assets/img/altora-logo-icon-v2.svg" width="30"/>ALTORA</a><span class="ad-title">Jadwal meeting</span><span class="ad-user" data-user></span></header>
+<main class="ad-wrap">
+<div class="ad-bar">
+<div class="ad-tabs" role="tablist">
+<button aria-selected="true" data-filter="pending" role="tab" type="button">Menunggu <span data-count="pending"></span></button>
+<button aria-selected="false" data-filter="approved" role="tab" type="button">Disetujui <span data-count="approved"></span></button>
+<button aria-selected="false" data-filter="closed" role="tab" type="button">Ditolak / batal</button>
+<button aria-selected="false" data-filter="past" role="tab" type="button">Sudah lewat</button>
+</div>
+<button class="ad-btn ad-btn-ghost" data-reload type="button">Muat ulang</button>
+</div>
+<p class="ad-msg" data-msg hidden></p>
+<section class="ad-list" data-list><p class="ad-empty">Memuat…</p></section>
+<section class="ad-panel">
+<h2>Tutup tanggal</h2>
+<p>Untuk cuti kantor atau acara. Akhir pekan dan tanggal merah nasional sudah otomatis tertutup.</p>
+<form class="ad-block" data-block-form><input name="date" required type="date"/><input maxlength="120" name="note" placeholder="Alasan (opsional)"/><button class="ad-btn" type="submit">Tutup tanggal</button></form>
+<ul class="ad-blocked" data-blocked></ul>
+</section>
+</main>
+<template data-tpl>
+<article class="ad-item">
+<div class="ad-when"><b data-f="when"></b><span class="ad-status" data-f="status"></span></div>
+<div class="ad-who"><b data-f="name"></b> <span data-f="company"></span></div>
+<dl class="ad-meta">
+<div><dt>Kode</dt><dd data-f="code"></dd></div>
+<div><dt>Jenis</dt><dd data-f="mode"></dd></div>
+<div><dt>Topik</dt><dd data-f="topicLabel"></dd></div>
+<div><dt>WhatsApp</dt><dd data-f="whatsapp"></dd></div>
+<div><dt>Email</dt><dd data-f="email"></dd></div>
+</dl>
+<p class="ad-notes" data-f="notes"></p>
+<div class="ad-link"><label>Link meeting online<input data-link placeholder="https://meet.altora.id/…" type="url"/></label><a class="ad-mini" href="https://meet.altora.id" rel="noopener" target="_blank">Buka Altora Meet</a></div>
+<div class="ad-actions"></div>
+</article>
+</template>
+<script defer src="/assets/js/meeting-admin.js?v=1"></script>
+</body></html>

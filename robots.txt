@@ -1,6 +1,7 @@
 # Semua halaman publik boleh dirayapi, termasuk oleh perayap mesin AI (supaya Altora bisa dikutip asisten AI).
 User-agent: *
 Allow: /
+Disallow: /admin
 
 User-agent: Googlebot
 Allow: /
