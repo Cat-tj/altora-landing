@@ -9,6 +9,8 @@ image: /assets/img/blog/cover/merencanakan-pembuatan-aplikasi.webp
 redirect_from: faktor-biaya-pembuatan-aplikasi
 related: /services/software-custom | Jasa pembuatan aplikasi Altora
 related: /services/software-custom | Layanan software custom
+related: /jasa-pembuatan-aplikasi-samarinda | Jasa pembuatan aplikasi & software custom di Samarinda
+related: /jasa-pembuatan-aplikasi-balikpapan | Jasa pembuatan aplikasi & software custom di Balikpapan
 related: /contact | Diskusikan kebutuhan Anda
 ---
 Dua aplikasi yang terlihat mirip di permukaan bisa punya cakupan kerja yang sangat berbeda karena kerumitan di baliknya. Karena itu, langkah pertama yang paling berguna adalah memetakan kebutuhan dengan jelas.

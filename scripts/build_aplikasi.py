@@ -221,7 +221,7 @@ def detail(k, a):
 def hub():
     cards = ''.join(f'''<article class="ap2-card"><a class="ap2-card-pic" href="/aplikasi/{k}">{pic(a["shots"][0][0], a["shots"][0][1])}</a>
 <div class="ap2-card-body"><p class="eyebrow eyebrow-purple">{e(a["tag"])}</p><h2><a href="/aplikasi/{k}">{e(a["name"])}</a></h2><p>{e(a["short"])}</p>
-<div class="svd-actions"><a class="btn btn-purple" href="/aplikasi/{k}">Lihat detail</a><a class="svd-link" href="{a.get("demo_url") or demo_link(a["name"])}" rel="noopener" target="_blank">{"Coba demo" if a.get("demo_url") else "Minta demo"}</a></div></div></article>''' for k, a in APPS.items())
+<div class="svd-actions"><a class="btn btn-secondary" href="/aplikasi/{k}">Lihat detail</a><a class="svd-link" href="{a.get("demo_url") or demo_link(a["name"])}" rel="noopener" target="_blank">{"Coba demo" if a.get("demo_url") else "Minta demo"}</a></div></div></article>''' for k, a in APPS.items())
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Aplikasi buatan Altora', 'url': SITE + '/aplikasi',
           'hasPart': [{'@type': 'CreativeWork', 'additionalType': 'https://schema.org/SoftwareApplication', 'name': a['name'], 'url': SITE + f'/aplikasi/{k}'} for k, a in APPS.items()]}
     body = f'''<main class="ct-page svd-page ap2-page">

@@ -113,7 +113,7 @@ JASA = [
     ('shield', 'Perawatan &amp; SLA', 'Kunjungan berkala, bantuan lewat WhatsApp, dan laporan perawatan. Bisa kontrak bulanan dengan SLA.'),
 ]
 
-CHANNEL = ['Berstatus PKP', 'Terdaftar penyedia Inaproc/LKPP', 'Barang resmi bergaransi', 'Penawaran, faktur &amp; berita acara']
+CHANNEL = ['Kontrak tertulis', 'Tim in-house', 'Barang resmi bergaransi', 'Penawaran, invoice &amp; berita acara']
 
 FAQ = [
     ('Apakah ada daftar harga?', 'Harga bergantung tipe, jumlah, dan lokasi pemasangan, jadi kami tidak memasang daftar harga. Kirim kebutuhan Anda lewat WhatsApp, kami balas dengan penawaran tertulis.'),
@@ -121,7 +121,7 @@ FAQ = [
     ('Apakah Altora mitra resmi Starlink?', 'Tidak. Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit, survei lokasi, pemasangan, grounding, dan integrasi ke jaringan Anda. Starlink adalah merek dagang SpaceX.'),
     ('Apakah kit Starlink bisa dikirim ke luar Kalimantan Timur?', 'Tidak. Pengadaan dan pemasangan kit Starlink oleh Altora hanya untuk wilayah Kalimantan Timur: Samarinda, Balikpapan, Bontang, Berau, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Paser, Penajam Paser Utara, dan IKN.'),
     ('Merek apa saja yang tersedia?', 'Perangkat dari mitra resmi: CCTV VIGI by TP-Link dan Dahua, GPS tracker Teltonika, laptop, PC, dan server Lenovo, display HDe, rak server HaganeRack, rak server, PDU, dan smart plug Indorack, serta alat fiber optik Fasser. Hikvision dan HiLook juga tersedia, begitu pula merek lain yang bisa dibahas sesuai kebutuhan proyek.'),
-    ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, dengan penawaran, faktur, dan berita acara serah terima.'),
+    ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.'),
     ('Wilayah mana yang dilayani untuk pemasangan?', 'Proyek perusahaan dan instansi di Kalimantan Timur: Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya. Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan saat ini hanya Samarinda. Di luar Kalimantan Timur, perangkat selain kit Starlink bisa dikirim; pemasangan di lokasi kami bahas per proyek. Kit Starlink khusus Kalimantan Timur.'),
 ]
 
@@ -183,7 +183,7 @@ def section(c):
     msg = 'Halo Altora, saya ingin minta penawaran ' + re.sub('<[^>]+>', '', html.unescape(title)).lower() + ' beserta pemasangannya.'
     aside = (f'<aside class="pgd-side"><span class="pgd-ico">{icon(ico)}</span><h2>{title}</h2><p class="pgd-brandline">{brand}</p><p>{lead}</p>'
              f'<div class="pgd-jasa"><h3>{jt}</h3><p>{jd}</p><ul>{pts}</ul></div>'
-             f'<a class="btn btn-white pgd-side-cta" href="{wa(msg)}" rel="noopener" target="_blank">Minta penawaran paket</a>'
+             f'<a class="btn btn-secondary pgd-side-cta" href="{wa(msg)}" rel="noopener" target="_blank">Minta penawaran paket</a>'
              f'<nav aria-label="Halaman terkait" class="pgd-rel">{rel}</nav>{note}</aside>')
     return (f'<section class="pgd-cat" id="{key}"><div class="ct-wrap pgd-cat-grid">{aside}'
             f'<div class="pgd-items"><p class="pgd-count">{count(key)} produk</p>{body}</div></div></section>')
@@ -196,6 +196,10 @@ def page():
     shelf += ('<a class="pgd-tile pgd-tile-jasa" href="#jasa-instalasi"><span class="pgd-tile-ico">' + icon('tool') + '</span>'
               '<span class="pgd-tile-txt"><b>Jasa instalasi</b><small>Survei, pemasangan, konfigurasi, perawatan</small></span></a>')
     chan = ''.join(f'<li>{icon("check")}{c}</li>' for c in CHANNEL)
+    # tab kategori: tautan jangkar biasa tanpa JS (semua produk tetap di HTML); assets/js/pengadaan.js menampilkan satu kategori per tab
+    tabbar = ('<nav aria-label="Pilih kategori produk" class="pgd-tabbar ct-wrap" id="katalog">'
+              + ''.join(f'<a class="pgd-tab" data-tab="{k}" href="#{k}">{t}<i>{count(k)}</i></a>' for k, t, *_ in CATS)
+              + f'<a class="pgd-tab" data-tab="all" href="#katalog">Semua<i>{sum(count(k) for k, *_ in CATS)}</i></a></nav>')
     sections = ''.join(section(c) for c in CATS)
     steps = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in STEPS)
     jasa = ''.join(f'<article class="pgd-svc"><span class="pgd-ico">{icon(i)}</span><h3>{t}</h3><p>{d}</p></article>' for i, t, d in JASA)
@@ -234,11 +238,12 @@ def page():
 <section class="pgd-hero"><div class="ct-wrap pgd-hero-grid">
 <div class="pgd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/beranda">Beranda</a><span>/</span><a href="/services">Layanan</a><span>/</span><span>Pengadaan perangkat</span></nav>
 <p class="eyebrow eyebrow-purple">Pengadaan perangkat · Kalimantan Timur</p><h1>{e(H1)}</h1><p class="ct-lead">{e(LEAD)}</p>
-<div class="svd-actions"><a class="btn btn-purple" href="{wa(hero_msg)}" rel="noopener" target="_blank">Minta penawaran</a><a class="btn btn-white" href="#jasa-instalasi">Lihat jasa instalasi</a></div>
+<div class="svd-actions"><a class="btn btn-purple" href="{wa(hero_msg)}" rel="noopener" target="_blank">Minta penawaran</a><a class="btn btn-secondary" href="#jasa-instalasi">Lihat jasa instalasi</a></div>
 <ul class="pgd-channel" aria-label="Jalur pengadaan">{chan}</ul></div>
 <nav aria-label="Kategori perangkat" class="pgd-shelf">{shelf}</nav>
 </div></section>
 <div class="pgd-intro ct-wrap"><p><b>{total} produk dalam {len(CATS)} kategori</b>, dari mitra resmi VIGI by TP-Link, Dahua, Teltonika, Lenovo, HDe, HaganeRack, Indorack, dan Fasser, ditambah kit Starlink. Tanpa daftar harga: setiap produk punya tombol <b>Minta penawaran</b> yang membuka chat WhatsApp dengan nama produknya.</p></div>
+{tabbar}
 {sections}
 <section class="pgd-jasa-sec" id="jasa-instalasi"><div class="ct-wrap">
 <div class="pgd-head"><h2>Jasa instalasi</h2><p>Barang yang kami sediakan juga kami pasang. Tim teknisi datang ke lokasi, dari survei sampai perawatan, dengan alur yang sama untuk setiap proyek.</p></div>
@@ -254,7 +259,7 @@ def page():
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Kirim daftar kebutuhan Anda</h2><p>Tulis perangkat, jumlah, dan lokasinya. Kami balas dengan penawaran tertulis, termasuk pemasangan bila dibutuhkan.</p></div><a class="btn btn-purple" href="{wa(hero_msg)}" rel="noopener" target="_blank">Minta penawaran</a></div></section>
 </main>
 <footer></footer>
-<script defer="" src="/assets/js/site-shell.js?v=20261010e"></script></body></html>
+<script defer="" src="/assets/js/site-shell.js?v=20261209a"></script><script defer="" src="/assets/js/pengadaan.js?v=1"></script></body></html>
 '''
 
 

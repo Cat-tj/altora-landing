@@ -1,0 +1,73 @@
+/* Hero beranda flat-lay (index.html + beranda.html; dibangun oleh scripts/build_beranda_hero.py).
+   Desktop: latar render tanpa A + lapisan transparan token A / bayangannya, ditumpuk di .bk-frame yang meniru
+   object-fit:cover (lebar = max(lebar panggung, 1.6 x tinggi panggung), titik tumpu 50% 40%), sehingga posisi % dari
+   koordinat render tetap sejajar di semua lebar. HP/tablet: satu gambar penuh, statis.
+   Tag section tetap "hero" (dipakai tower 3D sebagai layar proyektor), jadi gaya .hero lama dinetralkan lewat :has(). */
+:is(main#top,#top-face) .hero:has(>.bk-hero){display:flex!important;flex-direction:column;padding:80px 0 0!important;margin-top:-80px!important;
+  background:#F3F0FD;overflow:hidden;isolation:isolate}
+.bk-hero{position:relative;flex:1 0 auto}
+/* bawah memudar ke latar halaman */
+.bk-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(180deg,rgba(251,249,254,0),#FBF9FE);pointer-events:none;z-index:1}
+.bk-bg,.bk-bg img{display:block}
+.bk-bg img{width:100%;height:auto;max-width:none}
+.bk-copy{position:relative;z-index:2}
+.bk-copy .eyebrow{margin:0 0 14px}
+.bk-hero h1{margin:0;max-width:15ch;font-size:clamp(2.25rem,1.05rem + 3.3vw,4rem);font-weight:800;line-height:1.04;letter-spacing:-.035em;color:#10224F;text-wrap:balance}
+.bk-lead{margin:20px 0 0;max-width:46ch;font-size:clamp(1rem,.94rem + .28vw,1.1875rem);line-height:1.6;color:#5A6785;text-wrap:pretty}
+.bk-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.bk-actions .btn{min-height:52px}
+.bk-wa .ico{color:#16A34A}
+.bk-a{display:none}
+
+/* pita "Saya mencari" (tautan halaman kota) tepat di bawah hero */
+.bk-picks{position:relative;z-index:2;width:min(1240px,100% - 48px);margin:0 auto}
+.bk-picks .hp-picks{margin-top:0}
+
+@media (min-width:1024px){
+  .bk-hero{min-height:clamp(600px,calc(100svh - 80px),880px)}
+  .bk-stage{position:absolute;inset:0;z-index:0;container-type:size;pointer-events:none}
+  .bk-frame{position:absolute;left:50%;top:40%;width:max(100cqw,160cqh);aspect-ratio:1.6;transform:translate(-50%,-40%)}
+  .bk-bg img{width:100%;height:100%}
+  .bk-copy{position:absolute;left:max(24px,calc((100% - 1240px) / 2));bottom:clamp(56px,9vh,104px);width:min(600px,46%)}
+  /* lavender lembut tepat di balik teks (benda terdekat, mis. access point di lebar 1024, meredup); tidak sampai ke token A */
+  .bk-copy::before{content:'';position:absolute;inset:-56px -48px -32px -72px;z-index:-1;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(243,240,253,.94) 0%,rgba(243,240,253,.8) 55%,rgba(243,240,253,0) 100%)}
+
+  /* token A: tautan ke /about, area = kotak A diam. Lapisan A / bayangan (.bk-l) = kotak gabungan semua bingkai hover,
+     boleh melewati kotak tautan (A berdiri lebih tinggi). */
+  .bk-a{display:block;position:absolute;z-index:1;pointer-events:auto;border-radius:24px;-webkit-tap-highlight-color:transparent}
+  .bk-a:focus-visible{outline:2px solid #7C5CE8;outline-offset:2px}
+  /* selama hover: area tautan meluas ke A yang berdiri (kotak --u* dari build_beranda_hero.py) */
+  .bk-a:hover::before{content:'';position:absolute;left:var(--ux);top:var(--uy);width:var(--uw);height:var(--uh)}
+  .bk-l{position:absolute;display:block;pointer-events:none}
+  .bk-l>*{position:absolute;inset:0;display:block;width:100%;height:100%}
+  .bk-l img{display:block;width:100%;height:100%}
+  .bk-t1,.bk-s1,.bk-q{opacity:0}
+  .bk-q{background-repeat:no-repeat;background-position:0 0}
+}
+
+/* hover/fokus (hanya pointer halus). Utama: assets/js/beranda-hero.js memutar urutan bingkai (A naik sambil berdiri menghadap
+   kamera) lewat .is-q + style inline. Cadangan bila sprite belum siap (.is-f = pose akhir sudah dimuat) dan saat gerak
+   dikurangi: crossfade diam -> pose akhir (tanpa perpindahan). Masuk: pose akhir tampil dulu, diam baru memudar. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  .bk-a.is-f:not(.is-q) .bk-t0,.bk-a.is-f:not(.is-q) .bk-s0{transition:opacity .16s ease-out .06s}
+  .bk-a.is-f:not(.is-q) .bk-t1,.bk-a.is-f:not(.is-q) .bk-s1{transition:opacity .16s ease-out}
+  .bk-a.is-f:not(.is-q):is(:hover,:focus-visible) :is(.bk-t1,.bk-s1){opacity:1;transition:opacity .24s cubic-bezier(.23,1,.32,1)}
+  .bk-a.is-f:not(.is-q):is(:hover,:focus-visible) :is(.bk-t0,.bk-s0){opacity:0;transition:opacity .2s ease-out .1s}
+}
+
+/* tablet & HP: gambar versi mobile (dibingkai di sekitar token A) di atas, teks di bawahnya */
+@media (max-width:1023px){
+  .bk-bg img{aspect-ratio:1170 / 1000;max-height:60vh;object-fit:cover;object-position:50% 55%}
+  .bk-copy{width:min(100% - 32px,720px);margin:4px auto 0;padding:0 0 56px}
+  .bk-picks{width:min(100% - 32px,720px);margin-top:-24px}
+}
+@media (max-width:760px){
+  .bk-copy{padding-bottom:40px}
+  .bk-lead{margin-top:14px}
+  .bk-actions{margin-top:24px}
+  .bk-actions .btn{flex:1 1 100%;justify-content:center}
+}
+/* index.html (tower 3D): judul tidak ikut memudar oleh animasi scroll(root) di motion.css; di sana halaman sudah
+   tergulir jauh saat hero tampil (akhir tower), sehingga judul akan tampak pudar. /beranda tetap memakai efek itu. */
+.gd2 .bk-hero #heroTitle{animation:none}

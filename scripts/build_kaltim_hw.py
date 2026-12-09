@@ -17,7 +17,7 @@ e = lambda t: html.escape(str(t), quote=True)
 TODAY = '2026-11-20'
 TODAY_ID = '20 November 2026'
 LOCAL_CSS = '<link rel="stylesheet" href="/assets/css/local-seo.css?v=20261120b"/>'
-PF_CSS = '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261118p"/>'
+PF_CSS = '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261209b"/>'
 KIT = {it[0]: it for it in PG['starlink'][0][1]}
 
 # Konteks lokal per daerah: siapa yang butuh internet satelit di sana dan kit yang biasanya cocok.
@@ -180,7 +180,7 @@ def starlink_page(k):
                   ('Wilayah', f'{name} dan seluruh Kalimantan Timur (khusus Kaltim)'),
                   ('Dilayani dari', f'{o["label"]}, {with_city(o)}'),
                   ('Kontak', 'WhatsApp/telepon +62 851-9091-1170 · hello@altora.id'),
-                  ('Status', 'Bukan mitra resmi Starlink; PKP dan terdaftar di Inaproc/LKPP'),
+                  ('Status', 'Bukan mitra resmi Starlink; penawaran tertulis, invoice, dan berita acara'),
                   ('Harga', 'Penawaran tertulis setelah lokasi dan kebutuhan jelas')]
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in facts_rows)
     facts = (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts"><h2>Ringkasan: Starlink di {e(name)}</h2><dl>{dl}</dl>'
@@ -207,7 +207,7 @@ def starlink_page(k):
            ('Apa saja yang termasuk dalam pemasangan Starlink?', 'Survei titik, dudukan (tiang, atap, atau kapal), perapian kabel, grounding anti-petir, dan pengaturan Wi-Fi. Bila perlu: failover dual-WAN, Wi-Fi mesh, serta panel surya dan baterai.'),
            (f'Kit Starlink mana yang cocok di {name}?', 'Standard untuk rumah dan kantor kecil, Mini untuk kapal atau lokasi yang sering berpindah, serta Performance atau Enterprise untuk tambang, proyek, dan banyak pengguna. Tipe pastinya kami tentukan setelah survei.'),
            ('Bagaimana dengan aktivasi dan langganan?', 'Aktivasi dan pilihan langganan kami bahas saat konsultasi, sesuai pemakaian Anda.'),
-           ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.')]
+           ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.')]
     links = [('/pengadaan#starlink', 'Katalog kit Starlink'), ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'),
              (f'/software-house-{k}', f'Software house {name}')] + ([(f'/jasa-pasang-cctv-{k}', f'Jasa pasang CCTV {name}')] if k in CCTV or k == 'samarinda' else []) + \
             [(f'/jual-starlink-{n}', f'Kit Starlink {AREA[n]["name"]}') for n in c.get('near', []) if n in STARLINK][:3]
@@ -240,7 +240,7 @@ def cctv_page(k):
            ('Apakah CCTV bisa mendeteksi pelanggaran APD?', 'Bisa. Analitik AI dapat mengenali helm, rompi, dan sepatu safety, lalu mencatat kejadian beserta fotonya untuk tim K3.'),
            ('Bagaimana untuk lokasi tanpa listrik dan internet?', 'Kami pasang CCTV tenaga surya dengan modem 4G, atau digabung dengan kit Starlink untuk lokasi tanpa sinyal seluler.'),
            ('Berapa biaya pemasangan CCTV?', 'Bergantung jumlah titik, jarak kabel, dan perangkat pendukung. Kami tentukan setelah survei, lalu kirim penawaran tertulis lewat chat.'),
-           ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.')]
+           ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.')]
     links = [('/pengadaan#cctv', 'Katalog CCTV'), ('/infrastruktur-hardware-kaltim', 'CCTV AI untuk perusahaan (Kaltim)'), (f'/jual-starlink-{k}', f'Kit Starlink {name}'),
              (f'/software-house-{k}', f'Software house {name}'), (f'/jasa-pembuatan-aplikasi-{k}', f'Jasa pembuatan aplikasi {name}')]
     msg = f'Halo Altora, saya di {name} dan butuh pemasangan CCTV untuk perusahaan/proyek.'

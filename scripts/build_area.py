@@ -20,11 +20,11 @@ PF = {}   # portofolio proyek dihapus (pisah dari Sentra); tetap ada agar impor 
 
 CITIES = {
     'balikpapan': dict(name='Balikpapan',
-        base='Cabang kami di Balikpapan Utara: Jl. Soekarno Hatta, Muara Rapak. Tim bisa datang untuk diskusi kebutuhan dan pelatihan pengguna di lokasi Anda di Balikpapan.',
+        base='Cabang kami di Balikpapan Utara: Jl. Soekarno Hatta, Muara Rapak. Tim bisa datang untuk diskusi kebutuhan dan pelatihan pengguna di lokasi Anda.',
         sectors='perusahaan jasa migas, logistik, kontraktor, perkantoran, sekolah, klinik, dan UMKM',
         local_proof=[], office='balikpapan-utara', near=['samarinda', 'penajam-paser-utara', 'ikn']),
     'samarinda': dict(name='Samarinda',
-        base='Kantor cabang kami di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda. Tim bisa datang ke lokasi Anda di Samarinda untuk diskusi kebutuhan dan pelatihan pengguna.',
+        base='Kantor cabang kami di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda. Tim bisa datang ke lokasi Anda untuk diskusi kebutuhan dan pelatihan pengguna.',
         sectors='kantor kelurahan dan dinas, kampus, sekolah, klinik, perkantoran, dan UMKM',
         local_proof=[], office='samarinda', near=['balikpapan', 'kutai-kartanegara', 'bontang']),
 }
@@ -63,7 +63,7 @@ def office_of(c):
 
 
 def near_of(ckey):
-    return [k for k in CITIES[ckey].get('near', []) if k in CITIES][:3]
+    return [k for k in CITIES[ckey].get('near', []) if k in CITIES and is_indexed(k)][:3]
 
 
 def needs_html(c):
@@ -123,10 +123,10 @@ SERVICES = {
              ('Apakah langsung muncul di Google?', 'Website kami susun dan daftarkan ke Google. Peringkat terbentuk bertahap, tergantung persaingan dan isi.')],
         proof=[],
         main='/services/website-seo', main_label='Layanan website & SEO'),
-    'aplikasi': dict(slug='jasa-pembuatan-aplikasi-{c}', h1='Jasa pembuatan aplikasi di {C}', short='Pembuatan aplikasi',
-        title='Jasa Pembuatan Aplikasi {C} | Web & Android | Altora',
-        desc='Jasa pembuatan aplikasi web dan HP di {C} untuk approval, antrian, stok, dan laporan. Dibuat khusus sesuai proses kerja Anda.',
-        lead='Aplikasi web dan HP untuk perusahaan, instansi, dan usaha di {C}: approval, antrian, stok, dan laporan. Dibuat khusus mengikuti proses kerja Anda.',
+    'aplikasi': dict(slug='jasa-pembuatan-aplikasi-{c}', h1='Jasa pembuatan aplikasi dan software custom di {C}', short='Pembuatan aplikasi',
+        title='Jasa Pembuatan Aplikasi & Software Custom {C} | Altora',
+        desc='Jasa pembuatan aplikasi dan software custom di {C}: web dan Android untuk approval, antrian, stok, dan laporan, dibuat khusus sesuai proses kerja Anda.',
+        lead='Software custom berupa aplikasi web dan HP untuk perusahaan, instansi, dan usaha di {C}: approval, antrian, stok, dan laporan. Dibuat khusus mengikuti proses kerja Anda, bukan paket jadi.',
         hero='/assets/img/apps/office-project.webp',
         dos=[('Aplikasi web', 'Dibuka dari browser di komputer maupun HP.'),
              ('Aplikasi HP', 'Untuk absensi GPS, kamera, notifikasi, dan pemakaian di lapangan.'),
@@ -192,8 +192,8 @@ def proof_for(skey, ckey):
 def city_services_html(skey, ckey):
     """Kartu ke halaman lain di kota yang sama, masing-masing dengan maksudnya sendiri."""
     c = dict(CITIES[ckey], key=ckey)
-    cards = [(f'/software-house-{ckey}', f'Software house {c["name"]}', INTENT['software'])]
-    cards += [(f'/{fmt(SERVICES[k]["slug"], c)}', f'{SERVICES[k]["short"]} {c["name"]}', INTENT[k]) for k in services_for(ckey) if k != skey]
+    cards = [(f'/software-house-{ckey}', 'Software house', INTENT['software'])]
+    cards += [(f'/{fmt(SERVICES[k]["slug"], c)}', SERVICES[k]["short"], INTENT[k]) for k in services_for(ckey) if k != skey]
     items = ''.join(f'<a class="lc-svc" href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for u, t, d in cards)
     return (f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Layanan Altora lain di {e(c["name"])}</h2>'
             f'<p>{e(INTENT[skey])}</p></div><div class="lc-svcs">{items}</div></div></section>')
@@ -209,7 +209,7 @@ def page(skey, ckey):
         desc = desc[:157].rsplit(' ', 1)[0].rstrip(',.:;') + '.'
     dos = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(fmt(d, c))}</p></article>' for t, d in s['dos'])
     nas = c.get('scope') == 'nasional'
-    last_q = (f'Apakah bisa dikerjakan dari jauh untuk klien di {c["name"]}?' if nas else f'Apakah tim Altora bisa datang ke lokasi di {c["name"]}?')
+    last_q = (f'Apakah bisa dikerjakan dari jauh untuk klien di {c["name"]}?' if nas else 'Apakah tim Altora bisa datang ke lokasi Anda?')
     faq_items = [(fmt(q, c), fmt(a, c)) for q, a in s['faq']] + [(last_q, c['base'])]
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq_items)
     near = near_of(ckey)
@@ -222,7 +222,7 @@ def page(skey, ckey):
     proof_html = ('' if not proof else f'<section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek {e(s["short"].lower())} kami</h2>'
                   '<p>Proyek nyata yang dikerjakan tim Altora. Nama klien tertera di setiap kartu.</p></div><div class="pf-grid">' + ''.join(pf_card(p) for p in proof) + '</div></div></section>')
     hero_alt = f'Ilustrasi layanan {s["short"].lower()} Altora Indonesia untuk {c["name"]}'
-    clients_p = '' if c.get('needs') else f'<p>Klien kami di {e(c["name"])} antara lain {e(c["sectors"])}.</p>'
+    clients_p = '' if c.get('needs') else f'<p>Di kota ini, klien kami antara lain {e(c["sectors"])}.</p>' if not nas else f'<p>Klien kami di {e(c["name"])} antara lain {e(c["sectors"])}.</p>'
     local_offices = [o for o in OFFICES if o['city'] == c['name']]
     ld = {'@context': 'https://schema.org', '@graph': [org()] + [office_node(o) for o in local_offices] + [
         {'@type': 'Service', '@id': SITE + url + '#layanan', 'name': h1, 'description': desc, 'url': SITE + url, 'serviceType': s['short'],
@@ -236,12 +236,12 @@ def page(skey, ckey):
     body = f'''<main class="ct-page svd-page lc-page">
 <section class="svd-hero"><div class="ct-wrap svd-hero-grid">
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/area-layanan">Area layanan</a><span>/</span><span>{e(c["name"])}</span></nav>
-<p class="eyebrow eyebrow-purple">Altora Indonesia · {e(c["name"])}{", " + e(c["seat"]) if nas else ""}</p><h1>{e(h1)}</h1><p class="ct-lead">{e(fmt(s["lead"], c))}</p>
+<p class="eyebrow eyebrow-purple">Altora Indonesia{" · " + e(c["name"]) + ", " + e(c["seat"]) if nas else ""}</p><h1>{e(h1)}</h1><p class="ct-lead">{e(fmt(s["lead"], c))}</p>
 <div class="svd-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="svd-link" href="#lihat-juga">Lihat juga</a></div></div>
-<figure class="svd-hero-pic"><img alt="{e(hero_alt)}" src="{s["hero"]}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">{e(c["name"])}</span><span class="svd-chip svd-chip-1">{"Dikerjakan jarak jauh" if nas and not local_offices else ("Cabang " + c["name"] if nas else "Tim lokal")}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
+<figure class="svd-hero-pic"><img alt="{e(hero_alt)}" src="{s["hero"]}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">{e(s["short"]) if not nas else e(c["name"])}</span><span class="svd-chip svd-chip-1">{"Dikerjakan jarak jauh" if nas and not local_offices else ("Cabang " + c["name"] if nas else "Tim lokal")}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
 </div></section>
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2></div><div class="svd-dos">{dos}</div></div></section>
-<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Cara kami bekerja untuk klien di " + e(c["name"]) if nas else "Melayani " + e(c["name"])}</h2><p>{e(c["base"])}</p>{clients_p}</div></div></section>
+<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Cara kami bekerja untuk klien di " + e(c["name"]) if nas else "Tim lokal dan kunjungan ke lokasi"}</h2><p>{e(c["base"])}</p>{clients_p}</div></div></section>
 {needs_html(c)}
 {proof_html}
 {city_services_html(skey, ckey)}
@@ -250,7 +250,7 @@ def page(skey, ckey):
 <section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div></div></section>
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Butuh {e(s["short"].lower())} di {e(c["name"])}?</h2><p>Ceritakan kebutuhan Anda. Diskusi awal gratis.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
 </main>'''
-    extra = '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261118p"/>' if proof else ''
+    extra = '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261209b"/>' if proof else ''
     return url, h1, shell(title, desc, url, SITE + s['hero'], ld, body, robots=robots, extra_head=extra)
 
 
@@ -259,7 +259,7 @@ def shell(title, desc, url, img, ld, body, robots='index,follow,max-image-previe
 <html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>{e(title)}</title><meta content="{e(desc)}" name="description"/><link href="{SITE}{url}" rel="canonical"/><meta content="{robots}" name="robots"/><meta content="id_ID" property="og:locale"/><meta content="website" property="og:type"/><meta content="{e(title)}" property="og:title"/><meta content="{e(desc)}" property="og:description"/><meta content="{SITE}{url}" property="og:url"/><meta content="{img}" property="og:image"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="/assets/css/styles.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/company-pages.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/shared-shell.css?v=20260920-shared-shell" rel="stylesheet"/><link href="/assets/css/site-shell.css?v=20260922-white-frost-v7" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/unify.css?v={CSS_VER}"/><link rel="stylesheet" href="/assets/css/apps.css?v=5"/>{extra_head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body class="company-page"><header></header>
 {body}
 <footer></footer>
-<script defer="" src="/assets/js/site-shell.js?v=20261010e"></script></body></html>
+<script defer="" src="/assets/js/site-shell.js?v=20261209a"></script></body></html>
 '''
 
 
@@ -278,7 +278,7 @@ def hub(built):
                 cab += f'<div class="pk-hubcity"><h3>{e(cdat["name"])} <small>{e(cdat["seat"])}</small></h3><p>{e(cdat["base"])}</p><div class="svd-related"><a href="/software-house-{ckey}">Software house {e(cdat["name"])}</a>{links}</div></div>'
                 continue
             if not is_indexed(ckey):
-                remote.append(f'<a href="/software-house-{ckey}">{e(cdat["name"])}</a>')
+                remote.append(e(cdat["name"]))
                 continue
             links = ''.join(f'<a href="{u}">{e(h)}</a>' for (ck, u, h) in built if ck == ckey)
             kal += f'<div class="pk-hubcity"><h3>{e(cdat["name"])} <small>{e(cdat["seat"])}</small></h3><div class="svd-related"><a href="/software-house-{ckey}">Software house {e(cdat["name"])}</a>{links}</div></div>'
@@ -301,7 +301,7 @@ def hub(built):
                '<p>Untuk software, aplikasi, website, dan SEO. Pengadaan dan pemasangan perangkat tetap khusus Kalimantan Timur.</p></div>' + cab + '</div></section>' if cab else '') +
             '<section class="svd-sec" id="nasional"><div class="ct-wrap"><div class="pd-block-head"><h2>Juga melayani jarak jauh</h2>'
             '<p>Software, website, dan SEO juga kami kerjakan jarak jauh untuk klien di kota lain di Indonesia. Tim lapangan perangkat kami hanya ada di Kalimantan Timur.</p></div>'
-            '<div class="svd-related lc-remote">' + ''.join(remote) + '</div></div></section>'
+            '<p class="lc-remote">Kami juga melayani klien di ' + ', '.join(remote[:-1]) + ', dan ' + remote[-1] + ' secara jarak jauh.</p></div></section>'
             '<section class="svd-sec"><div class="ct-wrap"><div class="svd-related"><b>Wilayah lain</b><a href="/software-house-kalimantan-timur">Software house Kalimantan Timur</a><a href="/contact">Lokasi lain? Hubungi kami</a></div></div></section>'
             '</main>')
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': SITE + '/area-layanan#halaman', 'name': 'Area layanan Altora',

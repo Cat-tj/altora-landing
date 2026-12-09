@@ -4,13 +4,13 @@ import html, json, pathlib, re, sys
 from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_data import ORG_ID, org
-from portofolio_data import GROUPS, PROJECTS, CLIENTS, BY, SVC, ART, card, shot, thumb, icon, short_title, e as esc, IMG
+from portofolio_data import GROUPS, PROJECTS, CLIENTS, BY, SVC, ART, card, shot, thumb, icon, short_title, og_img, hero_img, e as esc, IMG
 
 root = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://altora.id'
 URL = '/portofolio'
 CSS_VER = '20261016i'
-PF_CSS = '/assets/css/portofolio.css?v=20261118p'
+PF_CSS = '/assets/css/portofolio.css?v=20261209b'
 PF_JS = '/assets/js/portofolio.js?v=20261118p'
 WA = 'https://wa.me/6285190911170?text='
 MSG = 'Halo Altora, saya sudah melihat portofolio dan ingin membahas kebutuhan serupa.'
@@ -61,10 +61,29 @@ def cta_html(msg):
 
 
 def tail_html():
-    return f'</main>\n<footer></footer>\n<script defer="" src="/assets/js/site-shell.js?v=20261010e"></script><script defer="" src="{PF_JS}"></script></body></html>\n'
+    return f'</main>\n<footer></footer>\n<script defer="" src="/assets/js/site-shell.js?v=20261209a"></script><script defer="" src="{PF_JS}"></script></body></html>\n'
+
+
+def webp_size(path):
+    """Lebar/tinggi WebP tanpa Pillow (VP8X, VP8L, VP8)."""
+    b = path.read_bytes()[:40]
+    k = b[12:16]
+    if k == b'VP8X':
+        return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+    if k == b'VP8L':
+        v = int.from_bytes(b[21:25], 'little')
+        return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+    return int.from_bytes(b[26:28], 'little') & 0x3FFF, int.from_bytes(b[28:30], 'little') & 0x3FFF
 
 
 def hero_media(p, alt=''):
+    """Visual hero. Mockup transparan (SVG / potongan alfa) tampil tanpa bingkai, mengisi kolom; foto/tangkapan layar datar
+    tetap diberi tepi tipis supaya tidak melayang."""
+    src, cut = hero_img(p)
+    if cut:
+        w, h = (1600, 1000) if src.endswith('.svg') else webp_size(root / 'assets/img/portofolio' / src)
+        img = (f'<img alt="{e(alt)}" decoding="async" fetchpriority="high" height="{h}" src="{IMG}{esc(src)}" width="{w}"/>')
+        return f'<div class="pf-media is-cut">{img}</div>'
     img = thumb(p, 1120, 700, lazy=False, alt=alt).replace('<img ', '<img fetchpriority="high" ', 1)
     return f'<div class="pf-media">{img}</div>'
 
@@ -86,7 +105,7 @@ def page():
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Beranda', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Portofolio', 'item': SITE + URL}]}]}
-    img = SITE + IMG + BY[HERO_SLUG]['img']
+    img = SITE + IMG + og_img(BY[HERO_SLUG])
     return head_html(TITLE, DESC, URL, img, ld) + f"""<main class="pf-page" id="main">
 <section class="pf-hero"><div class="pf-wrap pf-split"><div class="pf-ph"><h1>Solusi yang <span class="pf-hl">nyata bekerja.</span></h1><p class="pf-lead">{e(LEAD)}</p><div class="pf-proof">{proof}</div>
 <div class="pf-actions"><a class="pf-btn pf-btn-primary" href="{wa_url(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="pf-btn pf-btn-ghost" href="#proyek">Lihat semua proyek</a></div></div>
@@ -137,7 +156,7 @@ def detail(p):
         host = p['link'][0].split('//', 1)[1].rstrip('/')
         facts += f'<div class="wide"><dt>Situs langsung</dt><dd><a href="{esc(p["link"][0])}" rel="noopener" target="_blank">{esc(host)}</a></dd></div>'
     su, st, sd, sa = SVC[p['svc']]
-    minis = (f'<a class="pf-mini" href="{su}"><img alt="" height="56" loading="lazy" src="{ART}{sa}" width="56"/>'
+    minis = (f'<a class="pf-mini" href="{su}"><span class="pf-mi">{icon("svc")}</span>'
              f'<span><b>{esc(st)}</b><small>Layanan terkait · {esc(sd)}</small></span>{icon("arrow")}</a>')
     if p.get('link') and not ext:
         minis += (f'<a class="pf-mini" href="{esc(p["link"][0])}"><span class="pf-mi">{icon("doc")}</span>'
@@ -155,12 +174,12 @@ def detail(p):
     rel_cards = ''.join(card(q) for q in (same + rest)[:3])
     ld = {'@context': 'https://schema.org', '@graph': [org(),
         {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'id-ID',
-         'isPartOf': {'@id': SITE + URL + '#halaman'}, 'about': {'@id': ORG_ID}, 'primaryImageOfPage': SITE + IMG + p['img']},
+         'isPartOf': {'@id': SITE + URL + '#halaman'}, 'about': {'@id': ORG_ID}, 'primaryImageOfPage': SITE + IMG + og_img(p)},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Beranda', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Portofolio', 'item': SITE + URL},
             {'@type': 'ListItem', 'position': 3, 'name': short_title(p), 'item': SITE + url}]}]}
-    img = SITE + IMG + p['img']
+    img = SITE + IMG + og_img(p)
     return head_html(title, desc, url, img, ld) + f"""<main class="pf-page" id="main">
 <section class="pf-hero"><div class="pf-wrap pf-split"><div class="pf-ph"><nav aria-label="Breadcrumb" class="pf-crumb"><a href="/beranda">Beranda</a><a href="{URL}">Portofolio</a><span>{esc(short_title(p))}</span></nav>
 <h1>{esc(p['title'])}</h1><p class="pf-lead">{esc(p['lead'])}</p><div class="pf-actions">{acts}</div></div>

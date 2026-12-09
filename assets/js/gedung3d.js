@@ -7,17 +7,22 @@ import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+// Disajikan sebagai satu bundel termampatkan: assets/js/gedung3d.min.js (Three.js r160 yang dipakai saja), dibangun dengan
+// `sh scripts/build_gedung_bundle.sh`. Setelah mengubah berkas ini, jalankan skrip itu lalu build_all.sh.
+// Pemuatan, poster, dan pemilihan perangkat: scripts/build_gedung.py. Modul ini membangun adegan dulu (poster tetap tampil),
+// baru "hidup" (gd-live) setelah shader siap dan pengunjung berada di puncak halaman, lalu poster memudar.
 
 const root = document.querySelector('.gd2');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (root && !reduce && webglOK()) {
-  try { init(); } catch (e) { fail(e); }
+  init().catch(fail);
 }
-function fail(e) {                                                    // apa pun yang gagal: matikan adegan, beranda biasa tetap tampil
+function fail(e) {                                                    // apa pun yang gagal: matikan adegan; poster statis (bila ada) + beranda biasa tetap tampil
   console.warn('gedung3d dimatikan:', e);
   if (window.__gdStop) window.__gdStop();
-  document.documentElement.classList.remove('gd-boot', 'gd-boot-night');
-  root.classList.remove('gd-live', 'gd-3d', 'gd-3d-on', 'gd-m', 'gd-night');
+  document.documentElement.classList.remove('gd-boot', 'gd-boot-night', 'gd-loading', 'gd-tap3d');
+  document.documentElement.classList.add('gd-off');
+  root.classList.remove('gd-live', 'gd-3d', 'gd-3d-on', 'gd-m', 'gd-night', 'gd-ready', 'gd-hero-off');
   root.querySelectorAll('.gd-canvas,.gd-css3d,.gd-floormenu,.gd-floortip').forEach(el => el.remove());
   navBeranda(true);                                                   // tanpa tower, halaman ini tampil sebagai beranda
 }
@@ -31,13 +36,18 @@ function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
 }
 
-function init() {
-  root.classList.add('gd-live', 'gd-3d'); document.documentElement.classList.remove('gd-boot', 'gd-boot-night');
-  navBeranda(false);
+async function init() {
+  // membangun adegan dipecah beberapa tugas (jeda di antaranya) agar halaman tetap responsif selama poster tampil
+  const yieldNow = () => new Promise(r => setTimeout(r, 0));
+  performance.mark('gd-build-start');
   const scenes = [...root.querySelectorAll('.gd-scene')];
   const coverEl = root.querySelector('[data-gd-cover]');              // hero beranda = isi layar proyektor
   const mobile = innerWidth < 900;
   if (mobile) root.classList.add('gd-m');
+  // tingkat kualitas HP/tablet (layar sempit atau layar sentuh); desktop tetap kualitas penuh seperti semula.
+  // LOW: resolusi s.d. 1,6x (dinamis turun ke 1,2x), bayangan dirender sekali lalu dibekukan, material Lambert tanpa peta
+  // lingkungan PMREM, perabot digabung per warna, objek bergerak lebih sedikit, latar menu tanpa blur, 30 fps saat diam.
+  const LOW = !/[?&]gdhq/.test(location.search) && (mobile || matchMedia('(pointer:coarse)').matches);   // ?gdhq: paksa kualitas desktop (pembanding)
 
   // ── ukuran gedung (meter) ──
   const W = 24, D = 17, FH = 6, LOBBY = 7, N = 9, SLAB = 0.5;
@@ -49,11 +59,14 @@ function init() {
   // ── renderer ──
   const BG = 0xFBF9FE;
   const gl = new THREE.WebGLRenderer({ antialias: true });
-  gl.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.3 : 1.75));
+  const PR_LOW = Math.min(devicePixelRatio, 1.6);
+  let PR = LOW ? PR_LOW : Math.min(devicePixelRatio, 1.75);
+  gl.setPixelRatio(PR);
   gl.setClearColor(BG, 1);
   gl.shadowMap.enabled = true;
-  gl.shadowMap.type = mobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
-  if (mobile) gl.shadowMap.autoUpdate = false;                       // HP: peta bayangan diperbarui tiap beberapa frame (lihat step)
+  gl.shadowMap.type = LOW ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  if (LOW) gl.shadowMap.autoUpdate = false;                          // HP: peta bayangan hanya dirender ulang bila ada yang berubah (shadowDirty)
+  let shadowDirty = true;
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = 1.05;
   gl.outputColorSpace = THREE.SRGBColorSpace;
@@ -79,7 +92,7 @@ function init() {
   let blurK = 0;
   const BLUR = 0.1;                                                    // kekuatan blur latar di menu lantai (1 = penuh); 10% = sedikit lembut
   function renderScene() {
-    if (blurK < 0.02) { gl.render(scene, camera); return; }
+    if (LOW || blurK < 0.02) { gl.render(scene, camera); return; }   // HP: latar menu tidak diburamkan (blur 10% nyaris tak terlihat, biayanya 2x render)
     camera.layers.set(0);                                                // 1) latar tanpa gedung -> tekstur setengah resolusi
     gl.setRenderTarget(rtA); gl.render(scene, camera);
     quad.material = blurMat;
@@ -97,12 +110,14 @@ function init() {
     camera.layers.enable(0);
   }
   scene.fog = new THREE.Fog(BG, 420, 900);                              // hanya memudarkan cakrawala, bukan kabut
-  const pmrem = new THREE.PMREMGenerator(gl);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  if (!LOW) { const pmrem = new THREE.PMREMGenerator(gl); scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose(); }
+  const SUN_K = LOW ? 1.3 : 1;                                         // HP tanpa peta lingkungan: cahaya rata putih + matahari sedikit lebih kuat sebagai gantinya
+  const amb = LOW ? new THREE.AmbientLight(0xFFFFFF, 1.75) : null;     // (dicocokkan dengan rata-rata warna kualitas desktop)
   const camera = new THREE.PerspectiveCamera(32, 1, 0.3, 2500);
 
   // ── cahaya ──
   const hemi = new THREE.HemisphereLight(0xF4F0FF, 0xCFC3FA, 1.0); scene.add(hemi);
+  if (amb) scene.add(amb);
   const sun = new THREE.DirectionalLight(0xFFF4E6, 2.2);
   sun.position.set(45, 90, 55);
   sun.castShadow = true;
@@ -116,14 +131,20 @@ function init() {
 
   // ── helper ──
   const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
-  const std = (color, extra = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.7 }, extra));
+  // material: desktop PBR (Standard), HP Lambert (jauh lebih ringan per piksel); properti PBR dibuang untuk Lambert
+  const PBR = (p) => {
+    if (!LOW) return new THREE.MeshStandardMaterial(p);
+    const q = Object.assign({}, p); ['roughness', 'metalness', 'envMapIntensity', 'clearcoat', 'clearcoatRoughness'].forEach(k => delete q[k]);
+    return new THREE.MeshLambertMaterial(q);
+  };
+  const std = (color, extra = {}) => PBR(Object.assign({ color, roughness: 0.7 }, extra));
   const box = (w, h, d, mat, cast = true, recv = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.castShadow = cast; m.receiveShadow = recv; return m; };
   const cyl = (r1, r2, h, mat, seg = 16) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat); m.castShadow = true; return m; };
-  const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = LOW ? 2 : 8; return t; };
 
   // ── material ──
   const M = {
-    glass: new THREE.MeshPhysicalMaterial({ color: 0x8C76F2, roughness: 0.06, metalness: 0.15, transparent: true, opacity: 0.26, envMapIntensity: 1.2, clearcoat: 1, clearcoatRoughness: 0.08 }),
+    glass: LOW ? PBR({ color: 0x8C76F2, transparent: true, opacity: 0.3 }) : new THREE.MeshPhysicalMaterial({ color: 0x8C76F2, roughness: 0.06, metalness: 0.15, transparent: true, opacity: 0.26, envMapIntensity: 1.2, clearcoat: 1, clearcoatRoughness: 0.08 }),
     frame: std(0x3E2A97, { roughness: 0.45, metalness: 0.35 }),
     slab: std(0xFBFAFF, { roughness: 0.6 }),
     wall: std(0xEDE7FF, { roughness: 0.9 }),
@@ -139,14 +160,16 @@ function init() {
     skin: std(0xD9A685, { roughness: 0.8 }),
     hair: std(0x2B2140, { roughness: 0.8 }),
     pants: std(0x2A2F5E),
-    led: new THREE.MeshStandardMaterial({ color: 0x9CF5C8, emissive: 0x5BE7A4, emissiveIntensity: 2 }),
-    ledP: new THREE.MeshStandardMaterial({ color: 0xC9BCFA, emissive: 0x9C84F5, emissiveIntensity: 2 }),
-    glow: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: 0xE9E3FF, emissiveIntensity: 0.9 }),
+    led: PBR({ color: 0x9CF5C8, emissive: 0x5BE7A4, emissiveIntensity: 2 }),
+    ledP: PBR({ color: 0xC9BCFA, emissive: 0x9C84F5, emissiveIntensity: 2 }),
+    glow: PBR({ color: 0xFFFFFF, emissive: 0xE9E3FF, emissiveIntensity: 0.9 }),
   };
   M.floor = std(0xFFFFFF, { roughness: 0.8, map: canvasTex(128, 128, (x) => { x.fillStyle = '#F6F2FF'; x.fillRect(0, 0, 128, 128); x.strokeStyle = 'rgba(124,92,232,.14)'; x.lineWidth = 2; x.strokeRect(0, 0, 128, 128); }) });
   M.floor.map.wrapS = M.floor.map.wrapT = THREE.RepeatWrapping; M.floor.map.repeat.set(W / 3, D / 3);
   M.carpet = std(0xE4DCFF, { roughness: 1 });
-  const camFeed = i => { const m = std(0xffffff, { roughness: 0.3, emissive: 0xffffff, emissiveIntensity: 0.8, map: canvasTex(320, 180, (x, w, h) => {
+  const camCache = {};                                                 // satu material per varian CCTV (bukan per layar): lebih sedikit tekstur & draw call
+  const camFeed = i => camCache[i] || (camCache[i] = camFeedNew(i));
+  const camFeedNew = i => { const m = std(0xffffff, { roughness: 0.3, emissive: 0xffffff, emissiveIntensity: 0.8, map: canvasTex(320, 180, (x, w, h) => {
     const gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#2B3360'); gr.addColorStop(1, '#4A4F8C'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
     x.fillStyle = 'rgba(201,188,250,.35)'; x.fillRect(30 + i * 20, 90, 120, 70); x.fillRect(190, 60 - i * 6, 90, 100);
     x.fillStyle = '#9CF5C8'; x.font = '700 18px monospace'; x.fillText('CAM 0' + (i + 1), 12, 26); x.fillStyle = '#FF6B9A'; x.beginPath(); x.arc(w - 18, 20, 6, 0, 7); x.fill();
@@ -309,11 +332,12 @@ function init() {
   const shotW = () => SHOTS.reduce((a, b) => Math.abs(b - VW) < Math.abs(a - VW) ? b : a);
   function labelMat(k, poster = false) {                                // isi layar: judul halaman, digambar ulang mengikuti rasio layar pengunjung
     const c = document.createElement('canvas'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-    const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: poster ? 0.55 : 0.9, roughness: poster ? 0.8 : 0.4 });
+    const mat = PBR({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: poster ? 0.55 : 0.9, roughness: poster ? 0.8 : 0.4 });
     const L = LABELS[k] = { mat, img: null, aspect: 1, draw(aspect) {
       L.aspect = aspect;
       const w = aspect >= 1 ? 1280 : Math.round(1280 * aspect), h = aspect >= 1 ? Math.round(1280 / aspect) : 1280;
-      c.width = w; c.height = h; const x = c.getContext('2d');
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; tex.dispose(); }   // ukuran berubah (putar HP): tekstur dialokasikan ulang
+      const x = c.getContext('2d');
       const vv = shotW(), im = L.img && L.img[vv];
       if (L.img && !im) L.load(vv);                                        // ukuran jendela berubah jauh
       if (im) {                                                          // tangkapan layar asli halamannya, pas lebar & rata atas (seperti halaman dibuka di layar ini)
@@ -363,12 +387,18 @@ function init() {
   };
   function bake(group, keep) {                                         // gabungkan mesh statis per material (+ setelan bayangan): ratusan objek -> belasan draw call
     group.updateMatrixWorld(true);                                     // keep: objek (beserta isinya) yang dibiarkan utuh karena dianimasikan/diubah ukurannya
-    const inv = group.matrixWorld.clone().invert(), byKey = new Map(), m4 = new THREE.Matrix4(), take = [];
+    const inv = group.matrixWorld.clone().invert(), byKey = new Map(), m4 = new THREE.Matrix4();
+    let take = [];
     (function walk(o) {
       if (o !== group && keep && keep.has(o)) return;
       if (o.isMesh && !o.isInstancedMesh && !Array.isArray(o.material) && o.visible && !o.morphTargetInfluences) take.push(o);
       o.children.forEach(walk);
     })(group);
+    if (LOW) {                                                         // HP: semua mesh berwarna polos (tanpa tekstur/transparan/cahaya) -> satu mesh warna-vertex
+      const plain = take.filter(o => o.material.isMeshLambertMaterial && !o.material.map && !o.material.transparent && !o.material.vertexColors
+        && o.material.emissive.getHex() === 0 && o.material.fog !== false && !o.material.userData.live);   // live: warnanya berubah (malam)
+      if (plain.length > 1 && mergeColor(group, plain, inv)) { const ps = new Set(plain); take = take.filter(o => !ps.has(o)); }
+    }
     take.forEach(o => {
       const key = o.material.uuid + (o.castShadow ? 'c' : '') + (o.receiveShadow ? 'r' : '');
       if (!byKey.has(key)) byKey.set(key, { mat: o.material, cast: o.castShadow, recv: o.receiveShadow, list: [] });
@@ -384,7 +414,26 @@ function init() {
       const m = new THREE.Mesh(merged, mat); m.castShadow = cast; m.receiveShadow = recv; group.add(m);
     });
   }
-  const vcMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.7 });
+  const vcMat = PBR({ vertexColors: true, flatShading: true, roughness: 0.7 });
+  function mergeColor(group, take, inv) {                              // mesh-mesh berwarna polos -> satu mesh, warna tiap bagian disimpan di vertex
+    const m4 = new THREE.Matrix4(), gs = [];
+    let cast = false, recv = false;
+    take.forEach(o => {
+      let g = o.geometry.clone().applyMatrix4(m4.multiplyMatrices(inv, o.matrixWorld));
+      if (g.index) g = g.toNonIndexed();
+      const n = g.attributes.position.count, c = o.material.color, a = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
+      g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+      for (const key of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(key)) g.deleteAttribute(key);
+      if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+      gs.push(g); cast = cast || o.castShadow; recv = recv || o.receiveShadow;
+    });
+    const merged = mergeGeometries(gs, false); gs.forEach(g => g.dispose());
+    if (!merged) return false;
+    take.forEach(o => o.parent.remove(o));
+    const m = new THREE.Mesh(merged, vcMat); m.castShadow = cast; m.receiveShadow = recv; group.add(m);
+    return true;
+  }
   function bakeColor(group) {                                          // objek bergerak berwarna polos -> satu mesh, warna tiap bagian disimpan di vertex (1 draw call)
     group.updateMatrixWorld(true);
     const inv = group.matrixWorld.clone().invert(), m4 = new THREE.Matrix4(), gs = [], take = [];
@@ -543,6 +592,19 @@ function init() {
     floors[k] = { g, h };
   }
 
+  await yieldNow();
+  // lampu rak server: satu InstancedMesh per lantai & warna (bukan puluhan mesh); kedip = skala 0 per instance
+  const ledSets = [], ZERO4 = new THREE.Matrix4().makeScale(0, 0, 0);
+  {
+    const by = new Map();
+    leds.forEach((l, i) => { const key = l.parent.uuid + l.material.uuid; if (!by.has(key)) by.set(key, { parent: l.parent, mat: l.material, list: [] }); by.get(key).list.push([l, i]); });
+    by.forEach(({ parent, mat, list }) => {
+      const im = new THREE.InstancedMesh(list[0][0].geometry, mat, list.length);
+      const on = list.map(([l], j) => { l.updateMatrix(); im.setMatrixAt(j, l.matrix); parent.remove(l); return l.matrix.clone(); });
+      im.computeBoundingSphere(); parent.add(im); ledSets.push({ im, on, idx: list.map(([, i]) => i) });
+    });
+  }
+
   // ── atap ──
   const roof = new THREE.Group();
   const roofMats = { roof: std(0x5B3FC4, { roughness: 0.5, metalness: 0.2 }), hvac: std(0xE4DEFA, { roughness: 0.5, metalness: 0.4 }), slab: M.slab.clone(), frame: M.frame.clone() };
@@ -551,11 +613,11 @@ function init() {
   [[W / 2 + 0.4, 0], [-W / 2 - 0.4, 0]].forEach(([x, z]) => roof.add(at(box(0.4, 1.2, D + 1.2, roofMats.slab), x, 1.5, z)));
   [[-7, 1.5], [-1.5, 1.5], [6, 2]].forEach(([x, z]) => roof.add(at(box(3.4, 1.8, 2.6, roofMats.hvac), x, 1.8, z)));
   roof.add(at(box(0.25, 7, 0.25, roofMats.frame), 10.6, 4.4, 6.6));               // tiang suar di sudut depan, jauh dari logo
-  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), new THREE.MeshStandardMaterial({ color: 0xFF6B9A, emissive: 0xFF3D7F, emissiveIntensity: 2, transparent: true }));
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), PBR({ color: 0xFF6B9A, emissive: 0xFF3D7F, emissiveIntensity: 2, transparent: true }));
   roof.add(at(beacon, 10.6, 8.1, 6.6));
   // logo Altora 3D besar yang menyala di atap: huruf A navy + pita ungu-pink, diekstrusi dari SVG logo
-  const logoNavy = new THREE.MeshStandardMaterial({ color: 0x0B2E66, roughness: 0.3, metalness: 0.45, emissive: 0x1B2F8A, emissiveIntensity: 0.35, transparent: true });
-  const signMat = new THREE.MeshStandardMaterial({ color: 0xB14BE6, roughness: 0.25, metalness: 0.1, emissive: 0xC23BEA, emissiveIntensity: 0.6, transparent: true });
+  const logoNavy = PBR({ color: 0x0B2E66, roughness: 0.3, metalness: 0.45, emissive: 0x1B2F8A, emissiveIntensity: 0.35, transparent: true });
+  const signMat = PBR({ color: 0xB14BE6, roughness: 0.25, metalness: 0.1, emissive: 0xC23BEA, emissiveIntensity: 0.6, transparent: true });
   const logoHolder = new THREE.Group();
   const logo3d = new THREE.Group(); logoHolder.add(at(logo3d, 0, 18, 0));
   new SVGLoader().load('/assets/img/altora-logo-icon-v2.svg', data => {
@@ -565,7 +627,7 @@ function init() {
       const geo = new THREE.ExtrudeGeometry(SVGLoader.createShapes(pth), { depth: ribbon ? 150 : 110, bevelEnabled: true, bevelThickness: 14, bevelSize: 10, bevelSegments: 2, curveSegments: 6 });
       if (ribbon) geo.translate(0, 0, -20);                                     // pita sedikit lebih tebal di depan & belakang
       geo.computeBoundingBox(); all.union(geo.boundingBox);
-      const m = new THREE.Mesh(geo, ribbon ? signMat : logoNavy); m.castShadow = true; return m;
+      const m = new THREE.Mesh(geo, ribbon ? signMat : logoNavy); m.castShadow = !LOW; return m;   // HP: logo berayun tidak membuat bayangan (bayangan dibekukan)
     });
     const c = all.getCenter(new THREE.Vector3()), size = all.getSize(new THREE.Vector3());
     const sc = 30 / Math.max(size.x, size.y);
@@ -647,7 +709,7 @@ function init() {
     return g;
   }
   ROADS.forEach(([z], ri) => [-1, 1].forEach((dir, li) => {
-    const n = 4 + ((ri + li) % 2);
+    const n = LOW ? 2 + ((ri + li) % 2) : 4 + ((ri + li) % 2);         // HP: separuh mobil di jalan dekat
     for (let i = 0; i < n; i++) {
       const c = vcar(carColors[(ri * 3 + li * 2 + i) % carColors.length], (i + ri + li) % 4 === 0);
       c.rotation.y = dir > 0 ? 0 : Math.PI;
@@ -673,6 +735,7 @@ function init() {
     });
   }
 
+  await yieldNow();
   // ── kota luas sampai cakrawala: blok gedung (instanced), jalan silang, sungai, rel kereta, gunung, balon udara ──
   let seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -736,7 +799,8 @@ function init() {
         vec2 gf = fract(gq);
         gWin = (1.0 - abs(vLN.y)) * step(0.22, gf.x) * step(gf.x, 0.78) * step(0.28, gf.y) * step(gf.y, 0.82) * step(2.5, vWP.y);
         gLit = step(0.5, fract(sin(dot(floor(gq) + vec2(floor(vWP.x * 0.1), floor(vWP.z * 0.1)) * 7.0, vec2(12.9898, 78.233))) * 43758.5453));
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.32, 0.36, 0.52), gWin * (0.55 + uNight * 0.4));`)
+        vec3 gGlass = mix(vec3(0.15, 0.19, 0.34), vec3(0.30, 0.38, 0.58), smoothstep(0.28, 0.82, gf.y));   // kaca gelap tegas, atas sedikit memantulkan langit
+        diffuseColor.rgb = mix(diffuseColor.rgb, gGlass, gWin * (0.88 + uNight * 0.1));`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += gWin * gLit * uNight * vec3(1.0, 0.82, 0.5) * 2.6;');
   };
   const PASTEL = [0xFFD6A5, 0xBDE0FE, 0xCDB4DB, 0xFFC8DD, 0xE2ECE9, 0xD0C4FF, 0xFDE2E4, 0xC1F0DC, 0xFFE5B4, 0xF1E3FF, 0xCFE8FF, 0xFFF1C1];
@@ -856,7 +920,7 @@ function init() {
     };
     draw(null);
     const img = new Image(); img.onload = () => draw(img); img.src = '/assets/img/altora-logo-icon-v2.svg';
-    const bm = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xFFFFFF, emissiveMap: tex, emissiveIntensity: 0.35, roughness: 0.8 });
+    const bm = PBR({ map: tex, emissive: 0xFFFFFF, emissiveMap: tex, emissiveIntensity: 0.35, roughness: 0.8 });
     const geo = new THREE.PlaneGeometry(9.5, 2.8, 16, 1); geo.translate(-4.75, 0, 0);   // spanduk setinggi pesawat
     const banner = new THREE.Group(); banner.position.x = -9.5;
     const tb = tex.clone(); tb.wrapS = THREE.RepeatWrapping; tb.repeat.x = -1; tb.offset.x = 1;   // sisi belakang: tulisan tetap terbaca
@@ -885,6 +949,7 @@ function init() {
     balloons.forEach(b => { b.g.position.set(b.x + Math.sin(sec * 0.05 + b.ph) * 40, b.y + Math.sin(sec * 0.4 + b.ph) * 3, b.z + Math.cos(sec * 0.04 + b.ph) * 25); });
   }
 
+  await yieldNow();
   // ── langit mengikuti jam pengunjung: pagi, siang, senja, malam ──
   const SKY = [            // jam, langit atas, cakrawala, warna & kekuatan matahari, cahaya lingkungan
     [0, 0x0A0F2E, 0x232A5C, 0x9FB4FF, 0.35, 0.32],
@@ -918,14 +983,16 @@ function init() {
     const a = SKY[i], b = SKY[i + 1], t = (h - a[0]) / (b[0] - a[0]);
     const c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), t);
     skyU.top.value.copy(c(a[1], b[1])); skyU.bot.value.copy(c(a[2], b[2]));
-    sun.color.copy(c(a[3], b[3])); sun.intensity = a[4] + (b[4] - a[4]) * t;
+    sun.color.copy(c(a[3], b[3])); sun.intensity = (a[4] + (b[4] - a[4]) * t) * SUN_K;
     hemi.intensity = a[5] + (b[5] - a[5]) * t;
     hemi.color.copy(skyU.top.value).lerp(new THREE.Color(0xffffff), 0.6);
     const ang = ((h - 6) / 12) * Math.PI;                                  // matahari terbit 06:00, terbenam 18:00
     const day = h >= 5.5 && h <= 18.5;
     sun.position.set(Math.cos(ang) * 80 + 20, day ? Math.max(18, Math.sin(ang) * 100) : 90, 55);
+    shadowDirty = true;
     scene.fog.color.copy(skyU.bot.value); gl.setClearColor(skyU.bot.value, 1);
-    night.v = Math.max(0, Math.min(1, (0.9 - sun.intensity) / 0.55));
+    night.v = Math.max(0, Math.min(1, (0.9 - sun.intensity / SUN_K) / 0.55));
+    if (amb) amb.intensity = 1.75 * (1 - night.v * 0.5);                  // = peredupan pantulan lingkungan saat malam (desktop)
     stars.material.opacity = night.v;
     root.classList.toggle('gd-night', night.v > 0.5);
     // malam: lampu gedung & jendela lebih terang
@@ -969,18 +1036,19 @@ function init() {
   });
 
   // ── awan voxel ──
-  const cloudMat = std(0xFFFFFF, { flatShading: true, roughness: 1 });
+  const cloudMat = std(0xFFFFFF, { flatShading: true, roughness: 1 }); cloudMat.userData.live = true;
   const clouds = [];
   for (let i = 0; i < 12; i++) {
+    if (LOW && i % 2) continue;                                          // HP: separuh awan
     const g = new THREE.Group(), n = 3 + (i % 3);
     for (let j = 0; j < n; j++) g.add(at(box(8 + (j % 2) * 4, 3 + (j % 2) * 1.5, 6 + (j % 3) * 2, cloudMat, false, false), j * 6 - n * 3, (j % 2) * 1.5, (j % 3) * 2 - 2));
     g.position.set(-200 + i * 36, 70 + (i * 13) % 45, -120 + ((i * 47) % 220));
-    scene.add(g); clouds.push({ g, speed: 1.5 + (i % 4) * 0.6 });
+    scene.add(g); clouds.push({ g, x0: g.position.x, speed: 1.5 + (i % 4) * 0.6 });
   }
   // ── burung voxel: kawanan terbang melingkar, sayap mengepak ──
   const birdMat = std(0x3E2A57, { flatShading: true });
   const birds = [];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < (LOW ? 5 : 9); i++) {
     const g = new THREE.Group();
     g.add(at(box(0.5, 0.4, 1.3, birdMat, false, false), 0, 0, 0));
     g.add(at(box(0.32, 0.3, 0.3, std(0xF5C04A), false, false), 0, 0.05, -0.75));
@@ -1147,8 +1215,9 @@ function init() {
     orb.position.copy(f.pos).addScaledVector(tip, od).addScaledVector(up, orbR * 0.15);   // separuh bawah tertutup puncak
   }
 
-  function setLift(k, lift, rise = 44) { const f = floors[k]; f.g.position.y = base(k) + lift * rise; f.g.rotation.z = lift * 0.05; f.g.visible = lift < 0.985; }
-  function setRoof(lift, rise = 44) { roof.position.y = TOTAL + lift * rise; roof.rotation.z = -lift * 0.05; roofAll.forEach(m => { m.opacity = 1 - clamp(lift * 1.3); }); logoHalo.material.opacity = haloBase * (1 - clamp(lift * 1.3)); roof.visible = lift < 0.985; }
+  function setLift(k, lift, rise = 44) { const f = floors[k]; if (f.lift !== lift) { f.lift = lift; shadowDirty = true; } f.g.position.y = base(k) + lift * rise; f.g.rotation.z = lift * 0.05; f.g.visible = lift < 0.985; }
+  let roofL = -1;
+  function setRoof(lift, rise = 44) { if (roofL !== lift) { roofL = lift; shadowDirty = true; } roof.position.y = TOTAL + lift * rise; roof.rotation.z = -lift * 0.05; roofAll.forEach(m => { m.opacity = 1 - clamp(lift * 1.3); }); logoHalo.material.opacity = haloBase * (1 - clamp(lift * 1.3)); roof.visible = lift < 0.985; }
 
   // ── adegan aktif ──
   function activeScene() {
@@ -1166,7 +1235,7 @@ function init() {
     if (visit) { if (!on3d) { root.classList.add('gd-3d-on'); on3d = true; } return visitFrame(); }
     const a = activeScene();
     if (!a || a.t >= 0.999) { if (on3d) { root.classList.remove('gd-3d-on'); on3d = false; } return false; }
-    if (!on3d) { root.classList.add('gd-3d-on'); on3d = true; }
+    if (!on3d) { root.classList.add('gd-3d-on'); on3d = true; if (!performance.getEntriesByName('gd-first-frame').length) performance.mark('gd-first-frame'); }
     const t = a.t;
     const lifts = {}; for (let k = 1; k <= N; k++) lifts[k] = 0;
     let roofLift = 1, hero = 0, outro = 0;
@@ -1183,7 +1252,7 @@ function init() {
     for (const k in faces) showFace(+k, want[k] || null);       // hanya berubah bila isinya berganti
     for (let k = 1; k <= N; k++) setLift(k, lifts[k]);
     setRoof(roofLift);
-    root.style.setProperty('--hero', hero);
+    root.style.setProperty('--hero', hero); root.classList.toggle('gd-hero-off', hero < 0.04);
     root.style.setProperty('--outro', outro);
     placeMenu(menuK * (1 - clamp(t / 0.04)));
     return true;
@@ -1201,7 +1270,7 @@ function init() {
     else blend(poses[k].room, poses[k].fill, seg(t, 0.7, 1));
     for (const f in faces) showFace(+f, null);
     beam.material.opacity = k === N ? 0.15 * clamp((t - 0.5) / 0.2) : 0;
-    root.style.setProperty('--hero', (1 - clamp(t / 0.12)) * (1 - menuK));
+    root.style.setProperty('--hero', (1 - clamp(t / 0.12)) * (1 - menuK)); root.classList.add('gd-hero-off');
     hl.visible = false; tip.style.opacity = 0; placeMenu(menuK * (1 - clamp(t / 0.1)));
     if (visit.rev && raw >= 1) { visit = null; auto = null; settle = true; gestUsed = true; lockUntil = now + 900; return true; }
     if (!visit.rev && t >= 1 && !visit.gone) { visit.gone = true; location.href = PAGES[k][1]; }
@@ -1259,7 +1328,7 @@ function init() {
   // sorot lantai saat kursor di atasnya + label halaman
   const hits = [];
   for (let k = 1; k <= N; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(W + 1.4, height(k), D + 1.4)); m.position.y = base(k) + height(k) / 2; m.visible = false; m.userData.k = k; m.updateMatrixWorld(); hits.push(m); }
-  const hl = new THREE.Mesh(new THREE.BoxGeometry(W + 1.6, 1, D + 1.6), new THREE.MeshBasicMaterial({ color: 0x9B6BFF, transparent: true, opacity: 0.45, depthWrite: false, fog: false, toneMapped: false }));
+  const hl = new THREE.Mesh(new THREE.BoxGeometry(W + 1.6, 1, D + 1.6), new THREE.MeshBasicMaterial({ color: 0xFFF6E2, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
   hl.visible = false; scene.add(hl);
   const tip = document.createElement('div'); tip.className = 'gd-floortip'; tip.setAttribute('aria-hidden', 'true'); root.appendChild(tip);
   function floorAt(e) {
@@ -1274,23 +1343,76 @@ function init() {
     const k = floorAt(e);
     hl.visible = !!k; tip.style.opacity = k && menuK < 0.5 ? 1 : 0;
     if (k) {
+      endHint();                                                       // sudah paham gedungnya bisa diklik
       hl.scale.y = height(k) + 0.1; hl.position.y = base(k) + height(k) / 2;
       tip.innerHTML = PAGES[k][0] + ' <span aria-hidden="true">→</span>';
       tip.style.transform = 'translate(' + (e.clientX / Z + 16) + 'px,' + (e.clientY / Z - 14) + 'px)';
-      gl.domElement.style.cursor = 'pointer';
     }
+    gl.domElement.style.cursor = k ? 'pointer' : '';
   });
-  gl.domElement.addEventListener('mouseleave', () => { hl.visible = false; tip.style.opacity = 0; });
-  gl.domElement.addEventListener('click', e => { const k = floorAt(e); if (k) startVisit(k); });
+  gl.domElement.addEventListener('mouseleave', () => { hl.visible = false; tip.style.opacity = 0; gl.domElement.style.cursor = ''; });
+  gl.domElement.addEventListener('click', e => { const k = floorAt(e); if (k) { endHint(); startVisit(k); } });
+  gl.domElement.addEventListener('touchstart', () => endHint(), { passive: true });
+
+  // ── petunjuk "gedung ini bisa diklik": lantai menyala putih-hangat berjejer dari bawah ke atas, berulang beberapa detik sekali.
+  // Berhenti (dan tak muncul lagi selama sesi) begitu pengunjung menyorot/klik lantai atau scroll ke adegan berikutnya. ──
+  let hintOn = true; try { hintOn = sessionStorage.getItem('gdHint') !== '1'; } catch (e) {}
+  const glow = [];
+  for (let k = 1; k <= N; k++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(W + 1.7, height(k) + 0.1, D + 1.7), new THREE.MeshBasicMaterial({ color: 0xFFF6E2, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false }));
+    m.position.y = base(k) + height(k) / 2; m.visible = false; m.layers.set(1); scene.add(m); glow.push(m);
+  }
+  const SCAN_SPEED = 0.0075, SCAN_CYCLE = 4800, SCAN_TRAIL = 3.2;           // lantai/ms, jeda ulang, panjang ekor cahaya (lantai)
+  let scan = hintOn ? { t0: performance.now() + 1800, loop: true } : null;
+  function endHint() {
+    if (!hintOn) return;
+    hintOn = false; if (scan && scan.loop) scan = null;
+    try { sessionStorage.setItem('gdHint', '1'); } catch (e) {}
+  }
+  function tickHint(now) {
+    if (hintOn && (visit || menu || menuK > 0.01 || (introProgress() || { t: 1 }).t > 0.02)) endHint();
+    let head = -99;
+    if (scan && !hl.visible && !visit && menuK < 0.01) {
+      let c = now - scan.t0;
+      if (c >= 0) { if (scan.loop) c %= SCAN_CYCLE; head = c * SCAN_SPEED; if (head > N + SCAN_TRAIL) { head = -99; if (!scan.loop) scan = null; } }
+    }
+    for (let k = 1; k <= N; k++) {
+      const d = head - (k - 1), o = d < 0 || d > SCAN_TRAIL ? 0 : Math.pow(1 - d / SCAN_TRAIL, 1.5) * 1.0;   // kepala terang, ekor memudar
+      const m = glow[k - 1]; m.visible = o > 0.01; if (m.visible) m.material.opacity = o;
+    }
+  }
 
   const t0 = performance.now();
-  let skyTick = 0;
+  let skyTick = 0, drawn = 0, cssWas = false, posterOff = false, live = false, raf = 0;
   let stopped = false;
   window.__gdStop = () => { stopped = true; };
+  // jeda total saat tab tersembunyi; lanjut saat kembali
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && live && !stopped && !raf) { lastRaf = 0; raf = requestAnimationFrame(loop); } });
+  // HP: resolusi dinamis + batas 30 fps. Diukur per jendela 2 detik selama gedung tampil:
+  // < 28 fps -> resolusi 0,75x; kembali 1x bila lancar lagi (sekali saja, tanpa naik-turun). Saat bergerak di bawah 45 fps -> dikunci 30 fps
+  // (ritme frame rata lebih terasa mulus daripada 35-45 fps yang tersendat).
+  let dynT = 0, dynRaf = 0, dynDraw = 0, dynBusy = false, cap30 = false, prRecovered = false;
+  function dynRes(now) {
+    if (!LOW) return;
+    if (!dynT) { dynT = now; dynRaf = 0; dynDraw = drawn; dynBusy = false; return; }
+    dynRaf++; if (now < busyUntil || auto || visit) dynBusy = true;
+    if (now - dynT < 2000) return;
+    const dt = now - dynT, rafFps = dynRaf * 1000 / dt, fps = (drawn - dynDraw) * 1000 / dt;
+    if (on3d && dt < 2600) {                                             // jendela terputus (tab tersembunyi, keluar gedung) tidak dinilai
+      if (dynBusy && !cap30 && fps < 45) cap30 = true;
+      const capped = cap30 || !dynBusy;                                  // dibatasi 30 fps: 30 itu normal, lambat = di bawahnya DAN rAF ikut tersendat
+      const slow = capped ? fps < 27 && rafFps < 55 : fps < 28;
+      if (slow && PR > 1.2) { PR = 1.2; gl.setPixelRatio(PR); }
+      else if (PR < PR_LOW && !prRecovered && fps >= 29 && rafFps > 50) { prRecovered = true; PR = PR_LOW; gl.setPixelRatio(PR); }
+    }
+    dynT = now; dynRaf = 0; dynDraw = drawn; dynBusy = false;
+  }
   let lastDraw = 0, busyUntil = 0, lastRaf = 0, frameMs = 16, perfFrom = 0, perfDone = false, perfWin = 0, perfN = 0, perfLast = 0, perfLowRes = false;
   ['scroll', 'wheel', 'touchmove'].forEach(ev => addEventListener(ev, () => { busyUntil = performance.now() + 500; }, { passive: true }));
   function loop(now = performance.now()) {
+    raf = 0;
     if (stopped) return;
+    if (document.hidden) return;                                         // dilanjutkan oleh visibilitychange
     if (lastRaf) frameMs = frameMs * 0.9 + Math.min(500, now - lastRaf) * 0.1;   // rata-rata waktu frame (untuk deteksi usapan)
     lastRaf = now;
     // penjaga performa: diukur per jendela 3 detik setelah pemanasan 4 detik (unduh aset, kompilasi shader, upload tekstur:
@@ -1303,10 +1425,11 @@ function init() {
         perfN++; perfLast = now;
         if (now - perfWin >= 3000) {
           const fps = perfN * 1000 / (now - perfWin);
+          // HP: rAF tetap 60 walau gambar dibatasi 30 fps, jadi ambangnya sama; resolusi turun ke 0,75x dulu (bukan 1x)
           if (fps < 22 && !/[?&]3d=1/.test(location.search)) {
             if (!perfLowRes) {                                                // coba dulu dengan resolusi lebih rendah
-              perfLowRes = true; gl.setPixelRatio(1); perfWin = 0; perfFrom = now + 1500;
-            } else if (fps < 18) {
+              perfLowRes = true; PR = LOW ? 1.1 : 1; prRecovered = true; gl.setPixelRatio(PR); perfWin = 0; perfFrom = now + 1500;
+            } else if (fps < (LOW ? 16 : 18)) {
               try {
                 let st = JSON.parse(localStorage.getItem('gd-slow') || '{"n":0,"t":0}');
                 if (Date.now() - st.t > 7 * 864e5) st = { n: 0, t: 0 };
@@ -1321,10 +1444,14 @@ function init() {
         }
       }
     }
-    // HP: saat diam cukup 30 fps (mobil/awan tetap mulus, GPU & baterai separuh); saat scroll/animasi tetap penuh
-    const idle = mobile && !auto && !visit && now > busyUntil && (menuP === 0 || menuP === 1);
-    if (!idle || now - lastDraw > 30) { lastDraw = now; try { step(); } catch (e) { fail(e); return; } }
-    requestAnimationFrame(loop);
+    // HP: saat diam cukup 30 fps (mobil/awan tetap mulus, GPU & baterai separuh); saat scroll/animasi penuh, kecuali cap30.
+    // Di luar gedung (sudah di beranda) tidak ada yang dirender: cukup cek posisi scroll tiap 250 ms atau saat ada scroll.
+    const busy = auto || visit || now < busyUntil || (menuP > 0 && menuP < 1);
+    const idle = LOW && (cap30 || !busy);
+    const gap = !on3d && !busy ? 250 : idle ? 30 : LOW ? 14 : 0;     // HP 120 Hz: paling banyak 60 fps
+    if (!gap || now - lastDraw > gap) { lastDraw = now; try { step(); } catch (e) { fail(e); return; } }
+    dynRes(now);
+    raf = requestAnimationFrame(loop);
   }
   function step() {
     const cw = document.documentElement.clientWidth || innerWidth;
@@ -1332,16 +1459,23 @@ function init() {
     if (!ready) return;
     tickMenu(performance.now());
     if (frame()) {
+      tickHint(performance.now());
       const tt = (performance.now() - t0) / 1000;
       beacon.material.emissiveIntensity = 1.2 + Math.sin(tt * 3.3);
       moveCars(performance.now());
       animateSky(performance.now());
       if (++skyTick % 600 === 1) applySky();                                    // perbarui langit tiap ~10 detik
-      leds.forEach((l, i) => { l.visible = Math.sin(tt * 4 + i * 1.7) > -0.3; });
-      if (mobile && (skyTick % 4 === 1 || visit || auto)) gl.shadowMap.needsUpdate = true;   // HP: bayangan tiap 4 frame, tiap frame saat animasi
+      ledSets.forEach(st => { st.idx.forEach((i, j) => st.im.setMatrixAt(j, Math.sin(tt * 4 + i * 1.7) > -0.3 ? st.on[j] : ZERO4)); st.im.instanceMatrix.needsUpdate = true; });
+      if (LOW && shadowDirty) { gl.shadowMap.needsUpdate = true; shadowDirty = false; }   // HP: bayangan hanya saat lantai/atap/matahari bergeser
       renderScene();
-      css.render(scene, camera);
+      drawn++;
+      // lapisan HTML 3D (salinan hero di layar proyektor) hanya dihitung saat ada yang tampil: tanpa itu tiap frame menulis transform DOM
+      const faceOn = Object.values(faces).some(f => f.shown);
+      if (faceOn || cssWas) css.render(scene, camera);
+      cssWas = faceOn;
+      if (!posterOff) { posterOff = true; requestAnimationFrame(() => root.classList.add('gd-ready')); }   // frame 3D pertama sudah di layar: poster memudar
     }
+    return on3d;
   }
   // ── sekali scroll ke bawah di pembuka -> animasi berjalan sendiri sampai beranda ──
   let auto = null, settle = false;                                       // settle: sisa momentum setelah animasi ditahan sampai ada usapan baru
@@ -1396,7 +1530,8 @@ function init() {
     return true;
   }
   let lastWheel = 0, gestUsed = false;                                   // gestUsed: usapan ini sudah memicu perpindahan adegan
-  addEventListener('wheel', e => {
+  const onWheel = e => {
+    if (!live) return;                                                   // sebelum 3D hidup (poster): scroll biasa, tidak pernah ditahan
     const now = performance.now();
     // usapan baru = ada jeda; sisa momentum trackpad mengalir tanpa jeda (dan berhenti begitu jari menyentuh lagi).
     // Event scroll datang sekali per frame, jadi di perangkat lambat batas jedanya ikut membesar (3x waktu frame);
@@ -1414,10 +1549,11 @@ function init() {
     const handled = (e.deltaY > 4 && goDown(gap)) || (e.deltaY < -4 && goUp(gap));
     if (menu !== was || auto) gestUsed = true;
     if (handled) e.preventDefault();
-  }, { passive: false });
+  };
   let ty0 = null, touchDone = false;
   addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; touchDone = false; }, { passive: true });
-  addEventListener('touchmove', e => {
+  const onTouchMove = e => {
+    if (!live) return;
     if (block(e)) return;
     if (touchDone) { e.preventDefault(); return; }                        // satu sentuhan = satu perpindahan; sisa geseran jari tidak menggulir halaman
     if (ty0 === null) return;
@@ -1425,17 +1561,24 @@ function init() {
     if (dy > 8 && goDown()) { e.preventDefault(); touchDone = true; }
     else if (dy < -8 && goUp()) { e.preventDefault(); touchDone = true; }
     else if (ip && ip.t <= 0.02 && dy > 0) e.preventDefault();          // di pembuka/menu: geser ke bawah selalu dikendalikan adegan, bukan scroll biasa
-  }, { passive: false });
+  };
+  // wheel/touchmove yang bisa menahan scroll baru dipasang saat 3D hidup: sebelum itu (poster, membangun adegan) scroll HP tetap
+  // ditangani compositor tanpa menunggu JS
+  const bindInput = () => { addEventListener('wheel', onWheel, { passive: false }); addEventListener('touchmove', onTouchMove, { passive: false }); };
   addEventListener('keydown', e => {
+    if (!live) return;
     if (auto && ['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End', 'ArrowUp', 'PageUp', 'Home'].includes(e.key)) { e.preventDefault(); return; }
     if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End'].includes(e.key) && goDown()) e.preventDefault();
     else if (['ArrowUp', 'PageUp', 'Home'].includes(e.key) && goUp()) e.preventDefault();
   });
-  addEventListener('resize', resize);
-  if (window.visualViewport) visualViewport.addEventListener('resize', resize);
+  const onResize = () => { if (live) resize(); };
+  addEventListener('resize', onResize);
+  if (window.visualViewport) visualViewport.addEventListener('resize', onResize);
+  await yieldNow();
   // tiap objek bergerak digabung jadi satu mesh per material (bergerak sebagai satu kesatuan), struktur lantai & atap juga
   walkers.forEach(w => bakeColor(w.p)); cars.forEach(k => bakeColor(k.c)); farCars.forEach(k => bakeColor(k.c)); crowd.forEach(c => bakeColor(c.p));
   bakeColor(train); balloons.forEach(b => bakeColor(b.g)); clouds.forEach(c => bake(c.g));
+  if (LOW) [...walkers.map(w => w.p), ...cars.map(k => k.c)].forEach(g => g.traverse(o => { o.castShadow = false; }));   // HP: yang bergerak tanpa bayangan (peta bayangan dibekukan)
   for (let k = 1; k <= N; k++) bake(floors[k].g, new Set(floors[k].g.children.filter(o => !o.isMesh)));
   bake(roof, new Set([logoHolder]));
   // gedung di layer 1 (dirender tajam terpisah saat menu lantai), sisanya layer 0; cahaya menyinari keduanya
@@ -1443,11 +1586,38 @@ function init() {
   roof.traverse(o => o.layers.set(1)); hl.layers.set(1);
   scene.traverse(o => { if (o.isLight) o.layers.enableAll(); });
   camera.layers.enable(1);
-  resize();
-  setTimeout(() => { const v = shotW(); for (const k in LABELS) LABELS[k].load(v); }, 1200);   // tangkapan layar halaman dimuat setelah gedung tampil
-  { const ip = introProgress(); if (ip && ip.t > 0.02) scrollTo({ top: 0, behavior: 'instant' }); }
-  try { gl.compile(quadScene, quadCam); blurK = 0.5; renderScene(); blurK = 0; } catch (e) {}   // kompilasi shader blur sekarang, bukan saat menu pertama dibuka (frame macet)   // posisi scroll yang dipulihkan di tengah pembuka -> mulai dari gedung
+  // ── siapkan tanpa menyentuh tata letak halaman (poster tetap tampil), kompilasi shader di latar, lalu hidup ──
+  VW = document.documentElement.clientWidth || innerWidth; VH = innerHeight;
+  gl.setSize(VW, VH, false); camera.aspect = VW / VH; camera.updateProjectionMatrix();
+  sizeScreens(VW / VH); buildPoses(); placeOrb(); applySky(); blend(far(), far(), 0);
+  performance.mark('gd-build-end');
+  if (/[?&]gddebug/.test(location.search)) window.__gd = { gl, scene, camera, renderScene, LOW, hemi, sun, get PR() { return PR; }, get cap30() { return cap30; },
+    hour(h) { skyHour = h; applySky(); gl.shadowMap.needsUpdate = true; }, hint(on) { scan = on ? scan : null; hintOn = on; },
+    still() { clouds.forEach(c => { c.g.position.x = c.x0; }); } };   // poster: awan di posisi awal (= frame pertama)
   let back = 0; try { back = +sessionStorage.getItem('gdBack') || 0; sessionStorage.removeItem('gdBack'); } catch (e) {}
-  if (back >= 1 && back <= N) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo({ top: 0, behavior: 'instant' }); startReturn(back); }
-  loop();
+  if (back < 1 || back > N) back = 0;
+  function goLive() {
+    if (live || stopped) return;
+    live = true;
+    document.documentElement.classList.remove('gd-boot', 'gd-boot-night', 'gd-loading', 'gd-tap3d');
+    root.classList.add('gd-live', 'gd-3d');
+    navBeranda(false);
+    bindInput();
+    resize();
+    setTimeout(() => { const v = shotW(); for (const k in LABELS) LABELS[k].load(v); }, 1200);   // tangkapan layar halaman dimuat setelah gedung tampil
+    { const ip = introProgress(); if (ip && ip.t > 0.02) scrollTo({ top: 0, behavior: 'instant' }); }   // posisi scroll yang dipulihkan di tengah pembuka -> mulai dari gedung
+    if (!LOW) try { gl.compile(quadScene, quadCam); blurK = 0.5; renderScene(); blurK = 0; } catch (e) {}   // kompilasi shader blur sekarang, bukan saat menu pertama dibuka
+    if (back) startReturn(back);
+    loop();
+  }
+  // hidup hanya di puncak halaman: bila pengunjung sudah scroll ke konten, biarkan (tidak pernah ditarik balik); 3D menyusul saat kembali ke atas
+  const atTop = () => scrollY < 4;
+  function whenTop() {
+    if (back) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; scrollTo({ top: 0, behavior: 'instant' }); return goLive(); }
+    if (atTop()) return goLive();
+    const on = () => { if (atTop()) { removeEventListener('scroll', on); goLive(); } };
+    addEventListener('scroll', on, { passive: true });
+  }
+  const pre = gl.compileAsync ? gl.compileAsync(scene, camera) : Promise.resolve();   // KHR_parallel_shader_compile bila ada: tidak membekukan halaman
+  pre.catch(() => {}).then(() => { if (!document.hidden) return whenTop(); const v = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', v); whenTop(); } }; document.addEventListener('visibilitychange', v); });
 }

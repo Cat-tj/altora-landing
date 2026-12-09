@@ -10,11 +10,20 @@ if(burger&&menu){
  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
 }
 // dropdown menu atas di perangkat sentuh tanpa hover (tablet): ketukan pertama membuka, ketukan kedua membuka halamannya
+var phone=matchMedia('(max-width:1000px)');
 var dds=shell.querySelectorAll('.nav-dd');
-if(dds.length&&!matchMedia('(hover:hover)').matches){
- dds.forEach(function(dd){var top=dd.querySelector('.nav-dd-top');top.addEventListener('click',function(e){if(!dd.classList.contains('open')){e.preventDefault();dds.forEach(function(o){o.classList.toggle('open',o===dd)})}})});
- document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd'))dds.forEach(function(o){o.classList.remove('open')})});
-}
+var closeAll=function(except){dds.forEach(function(o){if(o!==except){o.classList.remove('open');var t=o.querySelector('button.nav-dd-top');if(t)t.setAttribute('aria-expanded','false')}})};
+// dropdown: hover/fokus membuka lewat CSS. Tombol "Lainnya" membuka lewat klik/Enter/Spasi; di layar sentuh ketukan pertama pada Layanan/Tentang membuka menu, ketukan kedua membuka halamannya.
+// Di HP (<=768px) tidak ada dropdown: semua tab ada di baris yang bisa digeser, jadi tautan langsung membuka halaman.
+dds.forEach(function(dd){var top=dd.querySelector('.nav-dd-top'),isBtn=top.tagName==='BUTTON';
+ top.addEventListener('click',function(e){
+  if(phone.matches)return;
+  if(isBtn){var open=!dd.classList.contains('open');closeAll(dd);dd.classList.toggle('open',open);top.setAttribute('aria-expanded',String(open));return}
+  if(!matchMedia('(hover:hover)').matches&&!dd.classList.contains('open')){e.preventDefault();closeAll(dd);dd.classList.add('open')}
+ });
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.nav-dd'))closeAll()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();var f=document.activeElement;if(f&&f.blur&&shell.contains(f)&&f.closest('.nav-dd-menu'))f.closest('.nav-dd').querySelector('.nav-dd-top').focus()}});
 var onScroll=function(){shell.classList.toggle('stuck',window.scrollY>12)};
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();

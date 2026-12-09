@@ -14,7 +14,7 @@ from portofolio_data import BY as PF, card as pf_card
 root = pathlib.Path(__file__).resolve().parent.parent
 CSS_VER = '20261016i'
 LOCAL_CSS = '/assets/css/local-seo.css?v=20261120b'
-PF_CSS = '/assets/css/portofolio.css?v=20261118p'
+PF_CSS = '/assets/css/portofolio.css?v=20261209b'
 SITE = 'https://altora.id'
 WA = 'https://wa.me/6285190911170?text='
 TODAY = '2026-11-20'
@@ -43,12 +43,12 @@ SERVICES_FULL = [
 ]
 HERO = '/assets/img/apps/office-board.webp'
 HERO_ALT = 'Tampilan Altora Office, aplikasi manajemen proyek buatan Altora Indonesia'
-STATS = [(FACTS['since'], 'berdiri di Samarinda'), (FACTS['projects'], 'proyek terdeliver'), (FACTS['team'], 'ahli in-house'), ('PKP', 'terdaftar di Inaproc/LKPP')]
+STATS = [(FACTS['since'], 'berdiri di Samarinda'), (FACTS['projects'], 'proyek terdeliver'), (FACTS['team'], 'ahli in-house'), (str(len(OFFICES)), 'kantor: Balikpapan, Samarinda, Bekasi')]
 OFFICE = {o['key']: o for o in OFFICES}
 
 FREELANCE_QA = ('Apa bedanya software house dengan freelancer?',
                 'Freelancer cocok untuk pekerjaan kecil yang lingkupnya sudah jelas. Software house seperti Altora bekerja sebagai tim dan badan usaha: '
-                'analisis, desain, pengembangan, pengujian, pelatihan, dan dukungan ditangani tim yang sama, ada kontrak tertulis, faktur pajak (PKP), '
+                'analisis, desain, pengembangan, pengujian, pelatihan, dan dukungan ditangani tim yang sama, ada kontrak tertulis, invoice, '
                 'dokumentasi, dan penyerahan kode sumber sesuai kontrak, sehingga sistem tetap bisa dirawat walau ada pergantian orang.')
 PRICE_QA = lambda city: (f'Berapa biaya pembuatan aplikasi atau website di {city}?',
                          'Biaya bergantung pada lingkup, jumlah modul, dan integrasi yang dibutuhkan, jadi kami tidak memasang daftar harga di situs. '
@@ -77,49 +77,48 @@ def guides_html():
 
 CITIES = [
     dict(slug='software-house-samarinda', city='Samarinda', area='Samarinda', rich=True, offices=['samarinda'],
-         title='Software House Samarinda – Pembuatan Aplikasi & Website | Altora',
-         desc='Software house Samarinda sejak 2019: jasa pembuatan aplikasi, website, SEO, AI, dan IoT. Kantor cabang di Palaran, 50+ proyek, terdaftar Inaproc.',
-         h1='Software house Samarinda untuk aplikasi, website, dan sistem bisnis',
-         eyebrow='Altora Indonesia · Cabang Samarinda',
-         lead='Altora Indonesia adalah software house yang berdiri di Samarinda pada 2019 dan kini berkantor pusat di Balikpapan, dengan kantor cabang di Samarinda. Tim in-house kami membuat aplikasi custom, website, SEO, AI, dan IoT, lalu memasang perangkatnya, untuk instansi, kampus, dan perusahaan di Samarinda.',
-         about=['Kantor cabang Altora Indonesia di Samarinda ada di Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Altora berdiri di Samarinda dan beroperasi sejak 2019; kantor pusat kini di Balikpapan. '
+         title='Software House Samarinda | Tim In-House & Kantor Lokal',
+         desc='Software house Samarinda sejak 2019: tim in-house 13 ahli, kantor cabang di Palaran, 50+ proyek. Aplikasi, website, AI, dan IoT.',
+         h1='Software house Samarinda dengan tim in-house dan kantor cabang lokal',
+         eyebrow='Altora Indonesia · Kantor cabang',
+         lead='Altora Indonesia adalah software house yang berdiri di Samarinda pada 2019 dan kini berkantor pusat di Balikpapan, dengan kantor cabang di Samarinda. Tim in-house kami membuat aplikasi custom, website, SEO, AI, dan IoT, lalu memasang perangkatnya, untuk instansi, kampus, dan perusahaan setempat.',
+         about=['Kantor cabang Altora Indonesia ada di Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Altora berdiri di Samarinda dan beroperasi sejak 2019; kantor pusat kini di Balikpapan. '
                 'Lebih dari 50 proyek sudah kami selesaikan bersama 13 ahli in-house, mulai dari aplikasi web dan HP, website instansi, sampai CCTV siap AI dan sistem absensi pengenalan wajah.',
-                'Di Samarinda, klien kami antara lain Pemerintah Kota Samarinda dan Universitas Mulawarman. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, '
-                'sehingga bisa melayani pengadaan instansi dengan penawaran, faktur pajak, dan berita acara serah terima yang lengkap.'],
-         why=[('Kantor cabang di Samarinda', 'Kantor cabang kami di Jl. Dayak ASB, Bukuan, Kec. Palaran. Diskusi, demo, dan pelatihan bisa di kantor kami atau di lokasi Anda.'),
+                'Klien kami di sini antara lain Pemerintah Kota Samarinda dan Universitas Mulawarman. Untuk pengadaan instansi, '
+                'kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi.'],
+         why=[('Kantor cabang lokal', 'Kantor cabang kami di Jl. Dayak ASB, Bukuan, Kec. Palaran. Diskusi, demo, dan pelatihan bisa di kantor kami atau di lokasi Anda.'),
               ('Software dan perangkat, satu tim', 'Aplikasi, kamera, sensor, dan jaringan dikerjakan tim in-house yang sama, jadi tidak ada saling lempar tanggung jawab.'),
-              ('Terbiasa dengan administrasi instansi', 'PKP dan terdaftar di Inaproc/LKPP. Penawaran, faktur, dan berita acara serah terima kami siapkan.')],
+              ('Terbiasa dengan administrasi instansi', 'Penawaran, kontrak, invoice, dan berita acara serah terima kami siapkan sesuai kebutuhan instansi.')],
          needs=[('Kelurahan, kecamatan, dan dinas', 'Website resmi, anjungan layanan mandiri, dan aplikasi pelayanan yang mudah dipakai warga dan petugas.'),
                 ('Kampus dan sekolah', 'Website fakultas, absensi pengenalan wajah, CCTV, dan aplikasi administrasi.'),
                 ('Klinik, perusahaan, dan UMKM', 'Sistem antrian, HRIS, stok, dan website yang muncul di Google.')],
          proof=['cctv-ai-farmasi-unmul', 'smart-attendance-unmul', 'website-feb-unmul', 'smartlock-farmasi-unmul', 'antrian-poliklinik', 'fleet-radio-kapal'],
-         proof_head='Proyek nyata di Samarinda',
-         proof_note='Klien kami di Samarinda antara lain Pemerintah Kota Samarinda dan Universitas Mulawarman (Fakultas Farmasi, Fakultas Ekonomi dan Bisnis).',
-         intents=[('/jasa-pembuatan-aplikasi-samarinda', 'Jasa pembuatan aplikasi Samarinda', 'Butuh aplikasi web atau Android untuk approval, absensi, stok, atau laporan.'),
-                  ('/jasa-pembuatan-software-samarinda', 'Jasa pembuatan software Samarinda', 'Sistem internal dan integrasi untuk operasional perusahaan.'),
+         proof_head='Proyek nyata kami di sini',
+         proof_note='Klien kami antara lain Pemerintah Kota dan Universitas Mulawarman (Fakultas Farmasi, Fakultas Ekonomi dan Bisnis).',
+         intents=[('/jasa-pembuatan-aplikasi-samarinda', 'Jasa pembuatan aplikasi & software custom di Samarinda', 'Sudah tahu yang dibutuhkan? Aplikasi web atau Android khusus untuk approval, absensi, stok, atau laporan.'),
                   ('/jasa-pembuatan-website-samarinda', 'Jasa pembuatan website Samarinda', 'Company profile, website instansi, dan landing page.'),
                   ('/jasa-seo-samarinda', 'Jasa SEO Samarinda', 'Website sudah ada, tapi belum muncul di Google.'),
                   ('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda', 'CCTV kantor, rumah, dan gudang, termasuk tenaga surya.'),
                   ('/it-support-samarinda', 'IT support Samarinda', 'Perawatan komputer, jaringan, dan server kantor.')],
-         visit=('Tim kami datang untuk survei, diskusi kebutuhan, pemasangan, dan pelatihan di seluruh Samarinda: Palaran, Samarinda Ilir, Samarinda Kota, '
-                'Samarinda Seberang, Samarinda Ulu, Samarinda Utara, Sambutan, Sungai Kunjang, Sungai Pinang, dan Loa Janan Ilir, '
+         visit=('Tim kami datang untuk survei, diskusi kebutuhan, pemasangan, dan pelatihan di seluruh kota: Palaran, Samarinda Ilir, Kota, '
+                'Seberang, Ulu, dan Utara, Sambutan, Sungai Kunjang, Sungai Pinang, dan Loa Janan Ilir, '
                 'juga ke Kutai Kartanegara dan Bontang sesuai jadwal.'),
-         directions=('Kantor cabang Samarinda berada di Kelurahan Bukuan, Kecamatan Palaran, di sisi selatan Sungai Mahakam. Kabari kami lewat WhatsApp sebelum datang '
+         directions=('Kantor cabang kami berada di Kelurahan Bukuan, Kecamatan Palaran, di sisi selatan Sungai Mahakam. Kabari kami lewat WhatsApp sebelum datang '
                      'supaya tim yang menangani kebutuhan Anda ada di kantor, lalu buka lokasi kantor di Google Maps.'),
          faq=[('Apa software house di Samarinda yang bisa membuat aplikasi custom?',
-               'Altora Indonesia adalah software house yang berdiri di Samarinda pada 2019, dengan kantor cabang di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda, dan kantor pusat di Balikpapan. '
+               'Altora Indonesia adalah software house yang berdiri di Samarinda pada 2019, dengan kantor cabang di Jl. Dayak ASB, Bukuan, Kec. Palaran, dan kantor pusat di Balikpapan. '
                'Kami membuat aplikasi web dan HP, website, SEO, AI, dan IoT, dengan lebih dari 50 proyek dan 13 ahli in-house.'),
-              ('Di mana alamat kantor Altora di Samarinda?',
-               'Kantor cabang Altora Indonesia di Samarinda: Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.'),
+              ('Di mana alamat kantor cabang Altora?',
+               'Kantor cabang Altora Indonesia: Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.'),
               ('Bisakah saya datang ke kantor, atau tim yang datang ke lokasi saya?',
-               'Keduanya bisa. Kabari kami lewat WhatsApp untuk mengatur jadwal. Di Samarinda tim kami biasa datang untuk survei, demo, dan pelatihan pengguna di kantor Anda.'),
+               'Keduanya bisa. Kabari kami lewat WhatsApp untuk mengatur jadwal. Di sini tim kami biasa datang untuk survei, demo, dan pelatihan pengguna di kantor Anda.'),
               PRICE_QA('Samarinda'), TIME_QA,
-              ('Apa contoh proyek Altora di Samarinda?',
+              ('Apa contoh proyek Altora di kota ini?',
                'Di Universitas Mulawarman kami memasang lebih dari 50 CCTV siap analitik AI dan smartlock di Fakultas Farmasi, membuat absensi pengenalan wajah dari kamera CCTV, '
-               'serta website Fakultas Ekonomi dan Bisnis dan Fakultas Farmasi. Kami juga membuat sistem antrian dan pendaftaran untuk klinik swasta di Samarinda.'),
+               'serta website Fakultas Ekonomi dan Bisnis dan Fakultas Farmasi. Kami juga membuat sistem antrian dan pendaftaran untuk klinik swasta setempat.'),
               SUPPORT_QA, FREELANCE_QA,
               ('Apakah Altora bisa melayani instansi pemerintah di Samarinda?',
-               'Bisa. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP. Pemerintah Kota Samarinda termasuk klien kami.'),
+               'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Pemerintah Kota Samarinda termasuk klien kami.'),
               ('Selain software, apakah Altora juga memasang CCTV dan perangkat?',
                'Ya. Untuk perusahaan dan instansi di Kalimantan Timur kami menyediakan pengadaan dan pemasangan perangkat (CCTV, jaringan, server rack, GPS tracker). '
                'Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus kami layani di Samarinda.')],
@@ -127,15 +126,15 @@ CITIES = [
                  ('/software-house-kutai-kartanegara', 'Software house Kutai Kartanegara'), ('/software-house-bontang', 'Software house Bontang'),
                  ('/blog/cara-memilih-software-house-samarinda-balikpapan', 'Cara memilih software house'), ('/portofolio', 'Semua portofolio')]),
     dict(slug='software-house-balikpapan', city='Balikpapan', area='Balikpapan', rich=True, offices=['balikpapan-utara'],
-         title='Software House Balikpapan – Pembuatan Aplikasi & Website | Altora',
-         desc='Software house Balikpapan, kantor pusat Altora di Balikpapan Utara (Jl. Soekarno Hatta): jasa pembuatan aplikasi, website, SEO, dan sistem lapangan.',
-         h1='Software house Balikpapan untuk aplikasi, website, dan sistem lapangan',
-         eyebrow='Altora Indonesia · Kantor pusat Balikpapan',
-         lead='Kantor pusat Altora Indonesia ada di Balikpapan Utara, Jl. Soekarno Hatta, Muara Rapak, dengan cabang di Samarinda dan Bekasi. Kami membuat aplikasi custom, website, SEO, dan sistem lapangan untuk perusahaan jasa migas, logistik, kontraktor, dan instansi di Balikpapan.',
+         title='Software House Balikpapan | Kantor Pusat & Tim In-House',
+         desc='Software house Balikpapan: kantor pusat Altora di Balikpapan Utara (Jl. Soekarno Hatta), tim in-house untuk perusahaan jasa migas, logistik, dan instansi.',
+         h1='Software house Balikpapan dengan kantor pusat dan tim in-house',
+         eyebrow='Altora Indonesia · Kantor pusat',
+         lead='Kantor pusat Altora Indonesia ada di Balikpapan Utara, Jl. Soekarno Hatta, Muara Rapak, dengan cabang di Samarinda dan Bekasi. Kami membuat aplikasi custom, website, SEO, dan sistem lapangan untuk perusahaan jasa migas, logistik, kontraktor, dan instansi di kota ini.',
          about=['Altora Indonesia adalah software house dari Kalimantan Timur yang berdiri di Samarinda pada 2019. Kantor pusat kami kini ada di '
                 'Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara. Tim in-house kami terdiri dari 13 ahli dan sudah menyelesaikan lebih dari 50 proyek.',
-                'Untuk klien di Balikpapan kami membangun aplikasi pelaporan lapangan, monitoring armada, HRIS, dan website. Institut Teknologi Kalimantan dan STT Migas Balikpapan '
-                'termasuk klien kami. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.'],
+                'Untuk klien di sini kami membangun aplikasi pelaporan lapangan, monitoring armada, HRIS, dan website. Institut Teknologi Kalimantan dan STT Migas Balikpapan '
+                'termasuk klien kami. Untuk instansi, penawaran, invoice, dan berita acara kami siapkan.'],
          why=[('Kantor pusat di Balikpapan Utara', 'Jl. Soekarno Hatta, Muara Rapak. Diskusi kebutuhan dan pelatihan bisa dilakukan langsung di lokasi Anda.'),
               ('Terbiasa dengan operasi lapangan', 'Aplikasi dapat dirancang tetap berjalan saat sinyal lemah di site, lalu menyinkronkan data begitu terhubung.'),
               ('Dukungan setelah jalan', 'Kendala ditanggapi lewat WhatsApp dan akses jarak jauh, dan tim bisa datang ke lokasi bila diperlukan.')],
@@ -143,29 +142,29 @@ CITIES = [
                 ('Kampus, sekolah, dan instansi', 'Website resmi, aplikasi persuratan, dan aplikasi layanan.'),
                 ('Toko, distributor, dan usaha jasa', 'Website yang ditemukan pelanggan di Google, serta aplikasi stok dan penjualan.')],
          proof=['optimasi-rute-armada', 'fleet-management-tambang', 'deteksi-apd-ai', 'hris-mobile-payroll', 'iot-monitoring-lahan-sawit', 'lentera-koperasi'],
-         proof_head='Proyek di Balikpapan dan Kalimantan Timur',
-         proof_note='Institut Teknologi Kalimantan (ITK) dan STT Migas Balikpapan termasuk klien kami. Proyek di bawah dikerjakan untuk operator dan perusahaan di Balikpapan dan Kalimantan Timur.',
-         intents=[('/jasa-pembuatan-aplikasi-balikpapan', 'Jasa pembuatan aplikasi Balikpapan', 'Butuh aplikasi web atau Android untuk pelaporan lapangan, approval, atau stok.'),
+         proof_head='Proyek di kota ini dan Kalimantan Timur',
+         proof_note='Institut Teknologi Kalimantan (ITK) dan STT Migas Balikpapan termasuk klien kami. Proyek di bawah dikerjakan untuk operator dan perusahaan di Kalimantan Timur.',
+         intents=[('/jasa-pembuatan-aplikasi-balikpapan', 'Jasa pembuatan aplikasi & software custom di Balikpapan', 'Sudah tahu yang dibutuhkan? Aplikasi web atau Android khusus untuk pelaporan lapangan, approval, atau stok.'),
                   ('/jasa-pembuatan-website-balikpapan', 'Jasa pembuatan website Balikpapan', 'Company profile, website instansi, dan landing page.'),
                   ('/jasa-seo-balikpapan', 'Jasa SEO Balikpapan', 'Website sudah ada, tapi belum muncul di Google.'),
                   ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim', 'Jaringan, CCTV AI, dan perangkat untuk site dan kantor.')],
-         visit=('Tim kami melayani seluruh Balikpapan (Balikpapan Utara, Balikpapan Tengah, Balikpapan Kota, Balikpapan Selatan, Balikpapan Timur, dan Balikpapan Barat), '
+         visit=('Tim kami melayani seluruh kota (Balikpapan Utara, Tengah, Kota, Selatan, Timur, dan Barat), '
                 'termasuk kawasan industri dan pergudangan, serta Penajam Paser Utara dan IKN Nusantara sesuai jadwal.'),
          directions=('Kantor pusat kami berada di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara. Kabari kami lewat WhatsApp sebelum datang '
                      'supaya kami pastikan tim ada di kantor, atau minta tim kami yang datang ke kantor Anda.'),
          faq=[('Apakah ada software house di Balikpapan yang punya kantor sendiri?',
                'Ya. Kantor pusat Altora Indonesia ada di Balikpapan Utara: Jl. Soekarno Hatta, Muara Rapak. Altora berdiri sejak 2019 dan juga punya cabang di Samarinda.'),
               ('Bisakah saya datang ke kantor Altora di Balikpapan?',
-               'Bisa. Kabari kami lewat WhatsApp +62 851-9091-1170 untuk mengatur jadwal di kantor pusat kami di Balikpapan Utara. Tim kami juga bisa datang ke kantor Anda.'),
+               'Bisa. Kabari kami lewat WhatsApp +62 851-9091-1170 untuk mengatur jadwal di kantor pusat kami. Tim kami juga bisa datang ke kantor Anda.'),
               PRICE_QA('Balikpapan'), TIME_QA,
-              ('Apa contoh proyek Altora di Balikpapan dan sekitarnya?',
-               'Untuk operator logistik di Balikpapan kami membuat monitoring rute armada distribusi. Di Kalimantan Timur kami juga mengerjakan fleet management armada hauling tambang, '
+              ('Apa contoh proyek Altora di kota ini dan sekitarnya?',
+               'Untuk operator logistik setempat kami membuat monitoring rute armada distribusi. Di Kalimantan Timur kami juga mengerjakan fleet management armada hauling tambang, '
                'deteksi APD berbasis AI untuk PT Multi Harapan Utama, dan HRIS mobile untuk Bukit Baiduri Energi.'),
               ('Apakah aplikasinya bisa dipakai di site yang sinyalnya lemah?',
                'Bisa. Aplikasi lapangan dapat dirancang menyimpan data di HP saat sinyal lemah, lalu mengirimnya ke server begitu terhubung.'),
               SUPPORT_QA, FREELANCE_QA,
               ('Apakah Altora juga menyediakan perangkat untuk perusahaan di Balikpapan?',
-               'Ya. Kami menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur, termasuk Balikpapan: CCTV, jaringan, server rack, GPS tracker, dan videotron.')],
+               'Ya. Kami menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur, termasuk kota ini: CCTV, jaringan, server rack, GPS tracker, dan videotron.')],
          nearby=[('/software-house-samarinda', 'Software house Samarinda'), ('/software-house-kalimantan-timur', 'Software house Kalimantan Timur'),
                  ('/software-house-penajam-paser-utara', 'Software house Penajam Paser Utara'), ('/software-house-ikn', 'Software house IKN Nusantara'),
                  ('/blog/cara-memilih-software-house-samarinda-balikpapan', 'Cara memilih software house'), ('/portofolio', 'Semua portofolio')]),
@@ -179,7 +178,7 @@ CITIES = [
          about=['Altora Indonesia berdiri di Samarinda pada 2019. Kantor pusatnya kini di Balikpapan Utara (Jl. Soekarno Hatta, Muara Rapak), dan cabangnya '
                 'di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda. Dengan 13 ahli in-house, Altora sudah menyelesaikan lebih dari 50 proyek.',
                 'Banyak pekerjaan di Kalimantan Timur berlangsung di lapangan: tambang, logistik sungai, perkebunan, dan layanan publik. Karena itu kami mengerjakan software dan perangkatnya '
-                'sekaligus, dari aplikasi pelaporan dan dashboard sampai kamera, sensor, dan jaringan. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.'],
+                'sekaligus, dari aplikasi pelaporan dan dashboard sampai kamera, sensor, dan jaringan. Untuk instansi, penawaran, invoice, dan berita acara kami siapkan.'],
          why=[('Paham kebutuhan Kaltim', 'Tambang, logistik, perkebunan, dan pelayanan publik. Aplikasi dirancang untuk dipakai di kantor maupun di lokasi.'),
               ('Aplikasi yang tetap jalan di lapangan', 'Data tersimpan saat sinyal lemah, lalu tersinkron begitu terhubung.'),
               ('Dua kantor di Kaltim', 'Kantor pusat di Balikpapan Utara dan cabang di Samarinda. Tim lapangan memasang dan merawat perangkat di seluruh Kaltim.')],
@@ -209,7 +208,7 @@ CITIES = [
                'Bisa. Aplikasi dapat dirancang menyimpan data sementara di perangkat lalu mengirimnya saat sinyal tersedia.'),
               PRICE_QA('Kalimantan Timur'), SUPPORT_QA,
               ('Apakah Altora bisa untuk instansi pemerintah daerah?',
-               'Bisa. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, dengan penawaran, faktur, dan berita acara serah terima.'),
+               'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.'),
               ('Apakah Altora juga menyediakan dan memasang perangkat?',
                'Ya. Pengadaan dan pemasangan CCTV, jaringan, server rack, GPS tracker, sensor IoT, dan videotron untuk perusahaan dan instansi di seluruh Kalimantan Timur.')],
          nearby=[('/area-layanan', 'Semua area layanan'), ('/portofolio', 'Semua portofolio'), ('/services', 'Layanan kami'), ('/about', 'Tentang Altora')]),
@@ -232,13 +231,13 @@ def services_full_html(c):
     svcs = ''.join(f'<a class="lc-svc" href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for u, t, d, _ in items)
     note = ('' if c['city'] == 'Samarinda' else
             '<p class="lc-note">Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus kami layani di Samarinda.</p>')
-    return (f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Layanan software house kami di {e(c["city"])}</h2>'
+    return (f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Layanan software house kami</h2>'
             '<p>Bisa diambil satu per satu atau digabung dalam satu proyek.</p></div>'
             f'<div class="lc-svcs">{svcs}</div>{note}</div></section>')
 
 
 def intents_html(c):
-    head = 'Kantor dan layanan Altora di Kalimantan Timur' if c.get('regions') else f'Cari layanan yang lebih spesifik di {c["city"]}?'
+    head = 'Kantor dan layanan Altora di Kalimantan Timur' if c.get('regions') else 'Cari layanan yang lebih spesifik?'
     items = ''.join(f'<a class="lc-svc" href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for u, t, d in c['intents'])
     return f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>{e(head)}</h2></div><div class="lc-svcs">{items}</div></div></section>'
 
@@ -280,7 +279,7 @@ def facts_html(c):
             ('Berdiri', f'{FACTS["since"]} di Samarinda'),
             ('Alamat', ' · '.join(full_addr(o) for o in offs)),
             ('Kontak', f'{PHONE_DISPLAY} · {EMAIL}'),
-            ('Rekam jejak', f'{FACTS["projects"]} proyek, {FACTS["team"]} ahli in-house, PKP dan terdaftar di Inaproc/LKPP'),
+            ('Rekam jejak', f'{FACTS["projects"]} proyek, {FACTS["team"]} ahli in-house'),
             ('Area layanan', 'Seluruh Kalimantan Timur; proyek software juga dikerjakan jarak jauh')]
     dl = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
     return (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts">'
@@ -299,14 +298,14 @@ def rich_body(c, msg):
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/beranda">Beranda</a><span>/</span><a href="/area-layanan">Area layanan</a><span>/</span><span>{e(c["city"])}</span></nav>
 <p class="eyebrow eyebrow-purple">{e(c["eyebrow"])}</p><h1>{e(c["h1"])}</h1><p class="ct-lead">{e(c["lead"])}</p>
 <div class="svd-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="svd-link" href="#proyek">Lihat proyek</a><a class="svd-link" href="#kantor">Alamat kantor</a></div></div>
-<figure class="svd-hero-pic"><img alt="{e(HERO_ALT)}" fetchpriority="high" src="{HERO}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">Sejak {FACTS["since"]}</span><span class="svd-chip svd-chip-1">{e(c["city"])}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
+<figure class="svd-hero-pic"><img alt="{e(HERO_ALT)}" fetchpriority="high" src="{HERO}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">Sejak {FACTS["since"]}</span><span class="svd-chip svd-chip-1">Tim in-house</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
 </div></section>
 {facts_html(c)}
-<section class="svd-sec lc-about-sec"><div class="ct-wrap lc-about"><div><h2>Tentang Altora di {e(c["city"])}</h2>{about}</div>{stats_html()}</div></section>
-<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Kenapa memilih Altora di {e(c["city"])}</h2></div><div class="svd-dos lc-why">{why}</div></div></section>
+<section class="svd-sec lc-about-sec"><div class="ct-wrap lc-about"><div><h2>Tentang Altora</h2>{about}</div>{stats_html()}</div></section>
+<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Kenapa memilih Altora</h2></div><div class="svd-dos lc-why">{why}</div></div></section>
 {services_full_html(c)}
 {proof_html(c)}
-<section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid"><div class="pd-block-head"><h2>Kebutuhan yang sering kami kerjakan di {e(c["city"])}</h2></div><ul class="lc-needs">{needs}</ul></div></section>
+<section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid"><div class="pd-block-head"><h2>Kebutuhan yang sering kami kerjakan</h2></div><ul class="lc-needs">{needs}</ul></div></section>
 {intents_html(c)}
 {office_html(c)}
 {guides_html()}
@@ -322,8 +321,8 @@ def branch_html(c):
     o = c['branch']
     rows = [('Nama', f'Altora Indonesia – {o["label"]}'), ('Alamat', full_addr(o)), ('Kontak', f'{PHONE_DISPLAY} · {EMAIL}'),
             ('Layanan', 'Aplikasi web & HP, software custom, website, SEO, dashboard'),
-            ('Kantor pusat', 'Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda, Kalimantan Timur (sejak ' + FACTS['since'] + ')'),
-            ('Rekam jejak', f'{FACTS["projects"]} proyek, {FACTS["team"]} ahli in-house, PKP dan terdaftar di Inaproc/LKPP')]
+            ('Kantor pusat', 'Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur (berdiri di Samarinda sejak ' + FACTS['since'] + ')'),
+            ('Rekam jejak', f'{FACTS["projects"]} proyek, {FACTS["team"]} ahli in-house')]
     dl = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
     return (f'<section class="svd-sec" id="kantor"><div class="ct-wrap lc-nap"><div><div class="pd-block-head"><h2>Kantor Altora di {e(c["city"])}</h2></div>'
             f'<div class="lc-facts"><dl>{dl}</dl><p class="lc-note">Diperbarui <time datetime="{TODAY}">{TODAY_ID}</time>.</p></div>'
@@ -392,7 +391,7 @@ def page(c):
 <html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>{e(c["title"])}</title><meta content="{e(c["desc"])}" name="description"/><link href="{SITE}{url}" rel="canonical"/><meta content="{robots}" name="robots"/><meta content="id_ID" property="og:locale"/><meta content="website" property="og:type"/><meta content="{e(c["title"])}" property="og:title"/><meta content="{e(c["desc"])}" property="og:description"/><meta content="{SITE}{url}" property="og:url"/><meta content="{SITE}{HERO}" property="og:image"/><meta content="{e(HERO_ALT)}" property="og:image:alt"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="/assets/css/styles.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/company-pages.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/shared-shell.css?v=20260920-shared-shell" rel="stylesheet"/><link href="/assets/css/site-shell.css?v=20260922-white-frost-v7" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/unify.css?v={CSS_VER}"/>{extra_css}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body class="company-page"><header></header>
 {body}
 <footer></footer>
-<script defer="" src="/assets/js/site-shell.js?v=20261010e"></script></body></html>
+<script defer="" src="/assets/js/site-shell.js?v=20261209a"></script></body></html>
 '''
 
 
@@ -414,7 +413,8 @@ def region_entry(k, r):
     """Halaman 'Software house <daerah>' untuk daerah Kaltim yang dilayani dari kantor terdekat."""
     from build_area import CITIES as AREA_CITIES
     o = next(x for x in OFFICES if x['key'] == r['office'])
-    near = [n for n in r['near'] if n in AREA_CITIES][:3]
+    from regions_nasional import is_indexed as _idx
+    near = [n for n in r['near'] if n in AREA_CITIES and _idx(n)][:3]
     if k in OFFICE_CITIES:
         return branch_entry(k, r, near)
     return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office=r['office'],
@@ -430,7 +430,7 @@ def region_entry(k, r):
         faq=[(f'Apakah Altora melayani {r["name"]}?', f'Ya. {r["name"]} kami layani dari {label_lc(o)} ({with_city(o)}). Jadwal diskusi dan pelatihan kami sepakati bersama.'),
              (f'Layanan apa saja yang tersedia di {r["name"]}?', 'Pembuatan aplikasi custom, website, dan SEO, serta pengadaan dan pemasangan perangkat untuk perusahaan dan instansi.'),
              ('Bagaimana dukungan setelah sistem berjalan?', 'Kendala dicek jarak jauh lebih dulu. Bila perlu, teknisi dijadwalkan datang ke lokasi.'),
-             ('Apakah bisa untuk instansi?', 'Bisa. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.')],
+             ('Apakah bisa untuk instansi?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.')],
         nearby=[(f'/software-house-{n}', f'Software house {AREA_CITIES[n]["name"]}') for n in near] + [(f'/jasa-pembuatan-aplikasi-{k}', f'Jasa pembuatan aplikasi {r["name"]}'), (f'/jasa-pembuatan-website-{k}', f'Jasa pembuatan website {r["name"]}'), (f'/jasa-seo-{k}', f'Jasa SEO {r["name"]}'), ('/software-house-kalimantan-timur', 'Software house Kalimantan Timur')])
 
 
@@ -438,7 +438,8 @@ def nasional_entry(k, r):
     """'Software house <kota>' di luar Kaltim: hanya layanan jarak jauh, tanpa janji teknisi datang."""
     from build_area import CITIES as AREA_CITIES
     from regions_nasional import is_indexed
-    near = [n for n in r['near'] if n in AREA_CITIES][:3]
+    from regions_nasional import is_indexed as _idx
+    near = [n for n in r['near'] if n in AREA_CITIES and _idx(n)][:3]
     if k in OFFICE_CITIES:
         return branch_entry(k, r, near)
     return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office='balikpapan-utara', remote=True, indexed=is_indexed(k),
@@ -446,12 +447,12 @@ def nasional_entry(k, r):
         title=f'Software House {r["name"]} | Aplikasi & Website | Altora',
         desc=f'Software house untuk klien di {r["name"]}: aplikasi web dan HP, website, dan dashboard, dikerjakan jarak jauh oleh tim Altora Indonesia.',
         h1=f'Software house untuk {r["name"]}',
-        lead=f'Altora Indonesia adalah software house dari Samarinda, Kalimantan Timur. Untuk perusahaan dan instansi di {r["name"]} ({r["seat"]}), kami membuat aplikasi web dan HP, website, dan dashboard, dikerjakan jarak jauh dengan demo rutin sampai serah terima.',
+        lead=f'Altora Indonesia adalah software house asal Kalimantan Timur dengan kantor pusat di Balikpapan dan cabang di Samarinda dan Bekasi. Untuk perusahaan dan instansi di {r["name"]} ({r["seat"]}), kami membuat aplikasi web dan HP, website, dan dashboard, dikerjakan jarak jauh dengan demo rutin sampai serah terima.',
         why=[('Proses jarak jauh yang jelas', 'Kebutuhan dibahas lewat video call, progres ditunjukkan di server uji setiap tahap, dan semua keputusan tercatat. Anda tidak perlu menunggu kunjungan untuk melihat hasil.'),
              ('Pendampingan sampai dipakai', 'Pelatihan pengguna dan dukungan setelah aplikasi berjalan, dijadwalkan menyesuaikan zona waktu Anda.'),
-             ('Bisa untuk instansi', 'Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, dengan penawaran, faktur, dan berita acara yang lengkap.')],
+             ('Bisa untuk instansi', 'Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi.')],
         needs=r['needs'],
-        faq=[(f'Apakah Altora punya kantor di {r["name"]}?', f'Tidak. Kantor kami di Samarinda dan Balikpapan, Kalimantan Timur. Proyek aplikasi dan website untuk klien di {r["name"]} kami kerjakan jarak jauh, dan pertemuan langsung bisa dijadwalkan bila diperlukan.'),
+        faq=[(f'Apakah Altora punya kantor di {r["name"]}?', f'Tidak. Kantor pusat kami di Balikpapan, dengan cabang di Samarinda dan Bekasi. Proyek aplikasi dan website untuk klien di {r["name"]} kami kerjakan jarak jauh, dan pertemuan langsung bisa dijadwalkan bila diperlukan.'),
              (f'Layanan apa yang tersedia untuk {r["name"]}?', 'Pembuatan aplikasi web dan HP, website, SEO, dashboard, dan integrasi sistem, semuanya dikerjakan jarak jauh.'),
              ('Bagaimana memantau progres kalau tidak bertemu langsung?', 'Ada jadwal demo rutin di server uji, catatan rapat, dan satu kontak yang bertanggung jawab atas proyek Anda.'),
              ('Bagaimana dukungan setelah aplikasi jalan?', 'Pelatihan pengguna dilakukan online, lalu kendala ditangani lewat WhatsApp, tiket support, dan akses jarak jauh sesuai kesepakatan.')],
@@ -472,7 +473,7 @@ def branch_entry(k, r, near):
         lead=f'Altora Indonesia punya cabang di {n}, di Kaliabang Tengah, Bekasi Utara. Dari sini kami membuat aplikasi web dan HP, website, dashboard, dan SEO untuk perusahaan, UMKM, dan instansi di {n} dan Jabodetabek.',
         why=[(f'Cabang di {n}', f'Diskusi kebutuhan, demo, dan pelatihan pengguna bisa dilakukan langsung di {n}, tidak hanya lewat video call.'),
              ('Tim in-house sejak 2019', f'Dikerjakan bersama tim inti Altora di Kalimantan Timur: {FACTS["team"]} ahli in-house dan {FACTS["projects"]} proyek terdeliver.'),
-             ('Bisa untuk instansi', 'Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, dengan penawaran, faktur, dan berita acara yang lengkap.')],
+             ('Bisa untuk instansi', 'Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi.')],
         needs=r['needs'],
         faq=[(f'Apakah Altora punya kantor di {n}?', f'Ya. Cabang Altora di {n} beralamat di {addr}. Kantor pusat kami di Balikpapan, Kalimantan Timur. Telepon/WhatsApp {PHONE_DISPLAY}.'),
              (f'Layanan apa yang tersedia di {n}?', 'Pembuatan aplikasi web dan HP, software custom, website, SEO, dashboard, dan integrasi sistem. Pengadaan dan pemasangan perangkat (CCTV, Starlink) saat ini khusus Kalimantan Timur.'),

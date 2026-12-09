@@ -1,5 +1,5 @@
 """JSON-LD entitas Altora untuk seluruh situs. Aman dijalankan berulang. Jalankan setelah apply_seo.py:  python3 scripts/apply_schema.py
-1. Halaman tulisan-tangan (beranda, contact, services, jasa-pembuatan-software-samarinda): blok JSON-LD bertanda
+1. Halaman tulisan-tangan (beranda, contact, services): blok JSON-LD bertanda
    data-schema="apply_schema" ditulis ulang setiap jalan. Beranda memuat Organization lengkap (org_full) + kantor + WebSite + FAQPage.
 2. Setiap simpul ber-@id ORG_ID diseragamkan dengan site_data.org() (nilai sama di semua halaman, termasuk sameAs),
    jadi tidak ada data Organization yang saling bertentangan antarhalaman.
@@ -7,7 +7,7 @@
    punya simpul halaman diberi blok WebPage kecil bertanda data-schema="apply_schema-page"."""
 import html, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from site_data import SITE, OFFICES, ORG_ID, SAME_AS, HOME_FAQ, org, org_full, office_node, office_id
+from site_data import SITE, OFFICES, ORG_ID, SAME_AS, HOME_FAQ, org, org_full, office_node, office_id, person_node
 
 root = pathlib.Path(__file__).resolve().parent.parent
 skip = ('leads/', 'outreach/', 'design/', 'partials/', 'ops/', 'content/', 'scripts/', 'dist/', 'node_modules/')
@@ -42,7 +42,7 @@ def pages():
     offices = [office_node(o) for o in OFFICES]
     crumbs = lambda *items: {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(items)]}
-    home = [org_full()] + offices + [
+    home = [org_full(), person_node()] + offices + [
         {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'Altora Indonesia', 'alternateName': 'Altora',
          'inLanguage': 'id-ID', 'publisher': ORG_REF},
         {'@type': 'WebPage', '@id': SITE + '/#halaman', 'url': SITE + '/', 'name': 'Altora Indonesia | Software House Samarinda & Balikpapan',
@@ -52,7 +52,7 @@ def pages():
     return {
         'index.html': home,
         'beranda.html': home,
-        'contact.html': [org_full()] + offices + [
+        'contact.html': [org_full(), person_node()] + offices + [
             {'@type': 'ContactPage', '@id': SITE + '/contact#halaman', 'url': SITE + '/contact', 'name': 'Konsultasi dengan Altora Indonesia',
              'inLanguage': 'id-ID', 'about': ORG_REF, 'publisher': ORG_REF},
             crumbs(('Beranda', '/'), ('Konsultasi', '/contact'))],
@@ -62,13 +62,6 @@ def pages():
              'mainEntity': {'@type': 'ItemList', 'itemListElement': [
                  {'@type': 'ListItem', 'position': i + 1, 'name': n, 'url': u} for i, (n, u) in enumerate(services_list())]}},
             crumbs(('Beranda', '/'), ('Layanan', '/services'))],
-        'jasa-pembuatan-software-samarinda.html': [org(), office_node(hq),
-            {'@type': 'WebPage', '@id': SITE + '/jasa-pembuatan-software-samarinda#halaman', 'url': SITE + '/jasa-pembuatan-software-samarinda',
-             'name': 'Jasa pembuatan software Samarinda', 'inLanguage': 'id-ID', 'publisher': ORG_REF},
-            {'@type': 'Service', '@id': SITE + '/jasa-pembuatan-software-samarinda#layanan', 'name': 'Jasa pembuatan software Samarinda',
-             'serviceType': 'Software custom', 'url': SITE + '/jasa-pembuatan-software-samarinda',
-             'provider': {'@id': office_id(hq)}, 'areaServed': {'@type': 'City', 'name': 'Samarinda'}},
-            crumbs(('Beranda', '/'), ('Software house Samarinda', '/software-house-samarinda'), ('Jasa pembuatan software Samarinda', '/jasa-pembuatan-software-samarinda'))],
     }
 
 

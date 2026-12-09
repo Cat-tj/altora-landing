@@ -23,7 +23,7 @@ PAGES = {
     'aplikasi.html': ('section.svd-hero', 'div.ap2-hero-hub', 'div.ab-collage', 'flow', 'full', '/assets/img/apps/fieldops-overview.webp',
                       [('grid', '20+ aplikasi', 'Dikembangkan tim Altora'), ('chat', 'Bisa didemokan', 'Minta demo lewat WhatsApp')]),
     'about.html': ('section.ab-hero', 'div.ab-hero-grid', 'div.ab-collage', 'cta', 'full', '/assets/img/apps/teams-overview.webp',
-                   [('pin', '3 kantor', 'Samarinda &amp; Balikpapan'), ('shield', 'Inaproc / LKPP', 'Terdaftar sebagai penyedia')]),
+                   [('pin', '3 kantor', 'Samarinda &amp; Balikpapan'), ('shield', 'Kontrak tertulis', 'Penawaran sampai serah terima')]),
     'careers.html': ('section.ct-hero', 'div.ct-wrap', None, 'stats', 'bust', '/assets/img/apps/control-center-board.webp',
                      [('brief', '3 posisi dibuka', 'Engineering &amp; marketing'), ('pin', 'Balikpapan · Samarinda', 'Kerja bersama tim lokal')]),
     'support.html': ('section.sp-hero', 'div.sp-hero-grid', 'div.sp-hero-grid > div:nth-of-type(2)', 'support', 'bust', '/assets/img/apps/control-center-portfolio.webp',

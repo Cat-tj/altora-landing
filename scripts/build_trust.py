@@ -55,7 +55,7 @@ def stats_block():
     """Strip kepercayaan seperti situs saudara: judul kecil, logo klien abu-abu, tiga kartu angka; legalitas di bawahnya."""
     logos = ''.join(f'<img alt="{e(n)}" height="46" loading="lazy" src="/assets/img/clients/{f}" width="80"/>' for n, f in CLIENTS)
     stats = ''.join(f'<div class="hm-stat"><span class="hm-stat-ico">{ico(i)}</span><div><b>{e(v)}</b><span>{e(k)}</span></div></div>' for v, k, i in STATS)
-    creds = ['Badan usaha resmi, berstatus PKP', 'Terdaftar sebagai penyedia di Inaproc / LKPP']
+    creds = ['Kontrak tertulis di setiap pekerjaan', 'Penawaran, invoice, dan berita acara serah terima']
     return ('<section aria-label="Klien dan angka" class="hm hm-trust"><div class="hm-wrap">'
             '<h2>Dipercaya pemerintahan, kampus, industri, F&amp;B, dan klien internasional</h2>'
             f'<div class="hm-logos">{logos}</div><div class="hm-stats">{stats}</div>'
@@ -209,7 +209,8 @@ def put(s, name, block, anchor=None, before=True, replace_re=None):
 
 if __name__ == '__main__':
     p = root / 'index.html'; s = p.read_text(encoding='utf-8')
-    s = put(s, 'hero-picks', picks_block(), anchor='</div>\n<div class="hero-stage', before=True)
+    # hero lama: di kolom teks hero; hero flat-lay (build_beranda_hero.py): pita tepat di bawah hero (sebelum blok trust)
+    s = put(s, 'hero-picks', picks_block(), anchor='</div>\n<div class="hero-stage' if 'class="hero-stage' in s else '<!-- trust:start -->', before=True)
     s = put(s, 'trust', '')
     s = put(s, 'stats', stats_block(), anchor='<!-- trust:end -->', before=False)
     s = put(s, 'reach', reach_block(), anchor='<!-- stats:end -->', before=False)

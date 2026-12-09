@@ -18,7 +18,7 @@ html.m-on .ap2-home .ap2-card.revealed .ap2-shot img{transform:none}
 /* 2. Judul hero sedikit mengecil dan memudar saat halaman discroll (CSS scroll-driven, tanpa JS). Pakai scroll(root),
    bukan view(): hero ber-overflow:hidden sehingga view() akan mengikuti hero yang tidak pernah bergulir */
 @supports (animation-timeline:scroll()){
-  html.m-on :is(#heroTitle,.pg-copy h1){transform-origin:0 100%;animation:m-h1 linear both;animation-timeline:scroll(root block);animation-range:60px 460px}
+  html.m-on #heroTitle{transform-origin:0 100%;animation:m-h1 linear both;animation-timeline:scroll(root block);animation-range:60px 460px}
 }
 @keyframes m-h1{to{scale:.9;opacity:.3}}
 

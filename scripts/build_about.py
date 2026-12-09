@@ -4,7 +4,8 @@ from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_area import shell, SITE, WA
 from build_trust import STATS
-from site_data import OFFICES, ORG_ID, SITE as _SITE, one_line, maps_link, org_full, office_node, map_html, HOME_FAQ
+from build_makna import makna_html, CSS_LINK as MAKNA_CSS
+from site_data import OFFICES, ORG_ID, SITE as _SITE, one_line, maps_link, org_full, office_node, map_html, HOME_FAQ, person_node
 
 root = pathlib.Path(__file__).resolve().parent.parent
 e = lambda t: html.escape(str(t), quote=True)
@@ -46,7 +47,7 @@ FAKTA = [
     ('Tim', '13 ahli in-house yang menangani analisis, desain, pengembangan, pengujian, pelatihan, dan dukungan.'),
     ('Proyek', 'Lebih dari 50 proyek telah diselesaikan untuk instansi, kampus, dan perusahaan.'),
     ('Klien', 'Antara lain Pemerintah Kota Samarinda, Universitas Mulawarman, Institut Teknologi Kalimantan, STT Migas Balikpapan, dan Diskominfosandi Kabupaten Barito Utara.'),
-    ('Legalitas', 'Badan usaha berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.'),
+    ('Administrasi', 'Setiap pekerjaan memakai kontrak tertulis, invoice, dan berita acara serah terima.'),
     ('Wilayah layanan', 'Samarinda dan Balikpapan langsung dari kantor Altora; kabupaten/kota lain di Kalimantan Timur dari kantor terdekat; software juga dikerjakan jarak jauh untuk seluruh Indonesia.'),
     ('Kontak', 'Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id, situs altora.id.'),
 ]
@@ -74,11 +75,13 @@ def build():
 <div class="ab-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Diskusi dengan tim kami</a><a class="pd-link" href="/aplikasi">Lihat aplikasi kami →</a></div></div>
 <div class="ab-collage">{collage}</div>
 </div></section>
+{makna_html()}
 <section class="ab-sec ab-facts-sec" id="profil"><div class="ct-wrap ab-facts"><div><p class="eyebrow eyebrow-purple">Profil singkat</p><h2>Tentang Altora Indonesia</h2></div>
 <div class="ab-facts-text"><p>Altora Indonesia (Altora) adalah software house yang berkantor pusat di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur. Altora berdiri di Samarinda pada 2019 dan memiliki kantor cabang di Samarinda (Jl. Dayak ASB, Bukuan, Kecamatan Palaran) dan di Bekasi (Kaliabang Tengah, Bekasi Utara, Jawa Barat).</p>
 <p>Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat seperti CCTV, jaringan, server rack, GPS tracker, dan kit Starlink untuk perusahaan dan instansi di Kalimantan Timur. Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan dilayani khusus di Samarinda.</p>
-<p>Selama lebih dari 6 tahun, Altora telah menyelesaikan lebih dari 50 proyek bersama 13 ahli in-house. Klien Altora antara lain Pemerintah Kota Samarinda, Universitas Mulawarman, Institut Teknologi Kalimantan, STT Migas Balikpapan, dan Diskominfosandi Kabupaten Barito Utara. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.</p>
-<p>Kontak: telepon/WhatsApp +62 851-9091-1170, email hello@altora.id, situs <a href="/">altora.id</a>. Halaman kota: <a href="/software-house-samarinda">software house Samarinda</a>, <a href="/software-house-balikpapan">software house Balikpapan</a>, dan <a href="/software-house-kalimantan-timur">software house Kalimantan Timur</a>.</p></div></div></section>
+<p>Selama lebih dari 6 tahun, Altora telah menyelesaikan lebih dari 50 proyek bersama 13 ahli in-house. Klien Altora antara lain Pemerintah Kota Samarinda, Universitas Mulawarman, Institut Teknologi Kalimantan, STT Migas Balikpapan, dan Diskominfosandi Kabupaten Barito Utara.</p>
+<p>Kontak: telepon/WhatsApp +62 851-9091-1170, email hello@altora.id, situs <a href="/">altora.id</a>. Halaman kota: <a href="/software-house-samarinda">software house Samarinda</a>, <a href="/software-house-balikpapan">software house Balikpapan</a>, dan <a href="/software-house-kalimantan-timur">software house Kalimantan Timur</a>.</p>
+<p><b>Diliput media.</b> Pendiri Altora, Richard Chandra Tjiang, menjadi pembicara talkshow &ldquo;Agentic Employee&rdquo; di IDE.IND Samarinda yang diliput sejumlah media. <a href="/liputan">Lihat liputan media</a>.</p></div></div></section>
 <section class="ab-sec" id="fakta"><div class="ct-wrap ab-facts"><div><p class="eyebrow eyebrow-purple">Ringkas untuk dikutip</p><h2>Altora dalam angka &amp; fakta</h2>
 <p class="ab-p">Data resmi perusahaan. Bila Anda menulis tentang Altora, silakan kutip dari sini.</p></div>
 <dl class="ab-kv">{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in FAKTA)}</dl></div></section>
@@ -91,20 +94,20 @@ def build():
 <section class="ab-sec ab-soft"><div class="ct-wrap"><div class="ab-head"><p class="eyebrow eyebrow-purple">Aplikasi buatan sendiri</p><h2>Lebih dari 20 aplikasi, kami pakai sendiri</h2><p class="ab-p">Beberapa yang paling sering kami tunjukkan ke klien. Setiap aplikasi bisa didemokan dan disesuaikan.</p></div>
 <div class="ab-appgrid">{apps}</div><p class="ab-more"><a class="pd-link" href="/aplikasi">Lihat semua aplikasi →</a></p></div></section>
 <section class="ab-sec"><div class="ct-wrap ab-split ab-split-even">
-<div class="ab-legal"><p class="eyebrow eyebrow-purple">Legalitas</p><h2>Resmi dan siap tender</h2>
-<ul><li>Badan usaha resmi berstatus PKP</li><li>Terdaftar sebagai penyedia di Inaproc / LKPP</li><li>Kontrak, faktur pajak, dan berita acara di setiap pekerjaan</li></ul></div>
+<div class="ab-legal"><p class="eyebrow eyebrow-purple">Dokumen</p><h2>Administrasi yang rapi</h2>
+<ul><li>Kontrak tertulis di setiap pekerjaan</li><li>Penawaran dan invoice yang jelas</li><li>Berita acara serah terima</li></ul></div>
 <div><p class="eyebrow eyebrow-purple">Kantor</p><h2>Datang ke kantor kami</h2><div class="ab-offices">{offices}</div>{map_html()}</div></div></section>
 <section class="ab-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan tentang Altora</h2></div><div>{faq}</div></div></section>
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Siap mulai? Ceritakan kebutuhan Anda.</h2><p>Konsultasi gratis, tanpa kewajiban lanjut.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a></div></section>
 </main>'''
-    ld = {'@context': 'https://schema.org', '@graph': [org_full()] + [office_node(o) for o in OFFICES] + [
+    ld = {'@context': 'https://schema.org', '@graph': [org_full(), person_node()] + [office_node(o) for o in OFFICES] + [
           {'@type': 'AboutPage', '@id': SITE + '/about#halaman', 'name': 'Tentang Altora Indonesia', 'url': SITE + '/about', 'inLanguage': 'id-ID',
            'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': ORG_ID}, 'mainEntity': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}},
           {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Beranda', 'item': SITE + '/'},
                                                           {'@type': 'ListItem', 'position': 2, 'name': 'Tentang', 'item': SITE + '/about'}]}]}
     return shell('Tentang Altora Indonesia | Software House Samarinda sejak 2019',
-                 'Altora Indonesia: software house di Samarinda sejak 2019, cabang di Balikpapan dan Bekasi. 50+ proyek, 13 ahli in-house, PKP dan terdaftar di Inaproc/LKPP.',
-                 '/about', SITE + COLLAGE[0], ld, body, extra_head='<link rel="stylesheet" href="/assets/css/local-seo.css?v=20261119a"/>')
+                 'Altora Indonesia: software house di Samarinda sejak 2019, cabang di Balikpapan dan Bekasi. 50+ proyek, 13 ahli in-house, kontrak tertulis.',
+                 '/about', SITE + COLLAGE[0], ld, body, extra_head='<link rel="stylesheet" href="/assets/css/local-seo.css?v=20261119a"/>' + MAKNA_CSS)
 
 
 if __name__ == '__main__':

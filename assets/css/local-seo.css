@@ -1,6 +1,6 @@
 /* Komponen halaman lokal (software house per kota) dan profil /about. Token mengikuti DESIGN.md. */
 .lc-about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.lc-about h2{margin:0 0 12px;color:#10224F;font-size:clamp(1.5rem,1.15rem + 1.2vw,2.1rem);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.lc-about h2{margin:0 0 12px;color:#10224F;font-size:var(--h2);font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .lc-about p{margin:0 0 12px;color:#3B4366;line-height:1.7}
 .lc-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lc-facts>div{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;box-shadow:0 14px 34px -24px rgba(43,30,110,.25)}
@@ -25,7 +25,7 @@
 .lc-remote a{font-weight:600}
 /* /about: profil faktual */
 .ab-facts{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
-.ab-facts h2{margin:10px 0 0;color:#10224F;font-size:clamp(1.5rem,1.15rem + 1.2vw,2.1rem);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.ab-facts h2{margin:10px 0 0;color:#10224F;font-size:var(--h2);font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .ab-facts-text p{margin:0 0 14px;color:#3B4366;line-height:1.75}
 .ab-facts-text a{color:#5B3FC4;font-weight:700}
 @media (max-width:900px){.lc-about,.lc-nap,.ab-facts{grid-template-columns:minmax(0,1fr)}.lc-nap-map .ofc-map iframe{height:260px}}

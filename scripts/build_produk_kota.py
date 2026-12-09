@@ -18,7 +18,7 @@ NAT_DOS = [('Bantu pilih tipe', 'Ceritakan lokasi dan kebutuhan Anda, kami rekom
            ('Dikirim ke {C}', 'Dikemas aman dan dikirim lewat ekspedisi ke alamat Anda. Detail pengiriman kita bahas lewat chat.'),
            ('Disiapkan sebelum dikirim', 'Untuk perangkat yang memungkinkan, akun dan pengaturan dasar kami siapkan lebih dulu.'),
            ('Panduan & bantuan jarak jauh', 'Panduan pemasangan dan bantuan pengaturan lewat WhatsApp atau video call.'),
-           ('Pengadaan instansi', 'Penawaran, faktur, dan dokumen pengadaan untuk perusahaan dan instansi.')]
+           ('Pengadaan instansi', 'Penawaran, invoice, dan dokumen pengadaan untuk perusahaan dan instansi.')]
 NAT_FAQ = [('Apakah bisa dikirim ke {C}?', 'Bisa. Barang dikirim lewat ekspedisi ke alamat Anda di {C}. Detail pengiriman kita bahas lewat chat.'),
            ('Apakah tim Altora ikut memasang di {C}?', 'Kantor dan teknisi kami ada di Kalimantan Timur. Untuk {C}, kami bantu lewat panduan dan pendampingan jarak jauh. Bila butuh pemasangan di lokasi, kami bahas per proyek.'),
            ('Apakah produknya resmi dan bergaransi?', 'Ya. Produk berasal dari distributor dan principal resmi, dengan garansi sesuai ketentuan masing-masing.'),
@@ -140,7 +140,7 @@ def page(pkey, ckey):
     proof_sec = ''
     faq_items = [(fmt(q, c), fmt(a, c)) for q, a in p['faq']] + ([] if nas else [
         (f'Apakah melayani pengadaan dan pemasangan {p.get("noun", p["short"].lower())} di {c["name"]}?', c['base'])]) + [
-        ('Apakah bisa untuk pengadaan instansi pemerintah?', 'Bisa. Altora berstatus PKP dan terdaftar di Inaproc/LKPP, sehingga dapat melayani pengadaan instansi dan BUMN.')]
+        ('Apakah bisa untuk pengadaan instansi pemerintah?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.')]
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq_items)
     near = near_of(ckey)
     same_city = ''.join(f'<a href="/{fmt(PRODUCTS[k]["slug"], c)}">{e(PRODUCTS[k]["short"])} {e(c["name"])}</a>' for k in products_for(ckey) if k != pkey)

@@ -4,7 +4,8 @@ Jalankan dari root repo:  python3 scripts/build_meeting.py"""
 import json, pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / 'contact.html').read_text(encoding='utf-8')
-head, rest = src.split('<main class="ct-page">', 1)
+_m = re.search(r'<main\b[^>]*class="ct-page"[^>]*>', src)   # contact.html bisa sudah diberi id="main" oleh apply_foundation
+head, rest = src[:_m.start()], src[_m.end():]
 footer = rest.split('</main>', 1)[1]
 
 URL = 'https://altora.id/jadwal-meeting'

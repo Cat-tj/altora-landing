@@ -50,7 +50,7 @@ FORM = '''<form class="inquiry-form ct-form sp-form" data-ticket-form="" novalid
 <div class="form-row"><label>Nomor WhatsApp *<input autocomplete="tel" inputmode="tel" maxlength="32" minlength="8" name="whatsapp" placeholder="Contoh: 0812…" required=""/></label><label>Lokasi / cabang *<input maxlength="100" minlength="2" name="city" placeholder="Contoh: Balikpapan Utara" required=""/></label></div>
 <div class="form-row"><label>Instansi / perusahaan<input autocomplete="organization" maxlength="120" name="organization" placeholder="Opsional"/></label><label>Jenis kendala *<select name="service" required=""><option disabled="" selected="" value="">Pilih jenis</option><option value="software">Aplikasi / sistem</option><option value="website">Website</option><option value="seo">SEO</option><option value="integration">Integrasi data</option><option value="other">Lainnya</option></select></label></div>
 <label>Ceritakan kendalanya *<textarea aria-describedby="needs-hint needs-counter" maxlength="1800" minlength="15" name="needs" placeholder="Contoh: kamera CCTV di gudang belakang tidak tampil di aplikasi sejak pagi." required="" rows="4"></textarea><span class="field-hint" id="needs-hint">Minimal 15 karakter. Foto atau screenshot bisa dikirim lewat WhatsApp setelah tiket dibuat.</span><span aria-live="polite" class="field-counter" data-needs-counter="" id="needs-counter"></span></label>
-<div class="form-row"><label>Seberapa mendesak?<input maxlength="120" name="timeline" placeholder="Contoh: operasional terganggu / bisa minggu ini"/></label><div></div></div>
+<label>Seberapa mendesak?<input maxlength="120" name="timeline" placeholder="Contoh: operasional terganggu atau bisa minggu ini"/></label>
 <div aria-live="polite" class="form-result" data-ticket-result=""></div>
 <div class="ct-submit"><button class="btn btn-purple" type="submit">Kirim tiket</button><p class="inquiry-note">Nomor tiket dikirim ke email Anda. Kami lanjutkan lewat WhatsApp.</p></div>
 </form>'''
@@ -59,7 +59,7 @@ FORM = '''<form class="inquiry-form ct-form sp-form" data-ticket-form="" novalid
 def build():
     paths = ''.join(f'<article class="sp-path {cls}"><span class="sp-path-ico">{ico(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
                     '<ul class="sp-check">' + ''.join(f'<li>{e(x)}</li>' for x in pts) + '</ul>'
-                    f'<a class="btn btn-purple" href="{e(href)}"' + (' rel="noopener" target="_blank"' if href.startswith('http') else '') + f'>{e(cta)} →</a></article>'
+                    f'<a class="btn btn-secondary" href="{e(href)}"' + (' rel="noopener" target="_blank"' if href.startswith('http') else '') + f'>{e(cta)} →</a></article>'
                     for i, t, d, pts, cta, href, cls in PATHS)
     prep = ''.join(f'<li><span class="sp-mini-ico">{ico(i)}</span><div><b>{e(t)}</b><p>{e(d)}</p></div></li>' for i, t, d in PREP)
     flow = ''.join(f'<li><span class="sp-flow-ico">{ico(i)}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for i, t, d in FLOW)

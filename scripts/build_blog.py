@@ -178,7 +178,7 @@ def head(title, desc, canonical, og_type='website', image=None, extra=''):
             f'<link rel="stylesheet" href="/assets/css/unify.css?v={CSS_VER}"/>{extra}</head><body class="company-page"><header></header>\n')
 
 
-TAIL = '<footer></footer>\n<script defer="" src="/assets/js/site-shell.js?v=20261010e"></script></body></html>\n'
+TAIL = '<footer></footer>\n<script defer="" src="/assets/js/site-shell.js?v=20261209a"></script></body></html>\n'
 WA = 'https://wa.me/6285190911170?text='
 
 

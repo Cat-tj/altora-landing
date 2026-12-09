@@ -1,0 +1,14 @@
+.lp-page .lp-sec{padding:clamp(36px,5vw,64px) 0}
+.lp-event{max-width:46rem;color:#5A6785;line-height:1.7}
+.lp-event p{margin:0 0 12px}
+.lp-facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 0;padding:0}
+.lp-facts li{padding:6px 14px;border-radius:999px;background:#F3F0FD;color:#3E2A97;font-weight:600;font-size:.875rem}
+.lp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:0;padding:0;list-style:none}
+.lp-card{display:flex;flex-direction:column;gap:10px;height:100%;padding:22px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;box-shadow:0 14px 34px -24px rgba(43,30,110,.25)}
+.lp-outlet{margin:0;color:#7C5CE8;font-size:.8125rem;font-weight:700}
+.lp-card h3{margin:0;color:#10224F;font-size:1.0625rem;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.lp-card time{color:#5A6785;font-size:.875rem}
+.lp-card .lp-read{margin-top:auto;padding-top:6px;color:#5B3FC4;font-weight:700;text-decoration:none}
+.lp-card .lp-read:hover{color:#3E2A97;text-decoration:underline}
+.lp-blog{margin-top:22px}
+.lp-page .lp-sec h2{margin-bottom:14px}

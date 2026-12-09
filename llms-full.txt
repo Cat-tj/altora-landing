@@ -9,7 +9,7 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 - Situs resmi: https://altora.id/
 - Berdiri: 2019, di Samarinda
 - Pengalaman: 6+ tahun, 50+ proyek terdeliver, 13 ahli in-house
-- Legalitas: berstatus PKP, terdaftar sebagai penyedia di Inaproc/LKPP (pengadaan pemerintah)
+- Administrasi: penawaran, kontrak tertulis, invoice, dan berita acara serah terima
 - Telepon/WhatsApp: +62 851-9091-1170 (https://wa.me/6285190911170)
 - Email: hello@altora.id
 
@@ -56,6 +56,7 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 - Jasa pembuatan aplikasi Balikpapan: https://altora.id/jasa-pembuatan-aplikasi-balikpapan
 - Jasa pembuatan website Samarinda: https://altora.id/jasa-pembuatan-website-samarinda
 - Tentang Altora: https://altora.id/about
+- Liputan media tentang Altora dan pendirinya (IDE.IND Samarinda, 28 November 2026): https://altora.id/liputan
 - Kontak: https://altora.id/contact
 - Layanan: https://altora.id/services
 - Pengadaan perangkat: https://altora.id/pengadaan
@@ -73,6 +74,7 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 
 ## Profil resmi di luar situs (sameAs)
 - https://maps.google.com/?cid=7437945514732754993
+- https://www.linkedin.com/company/altora-id/
 
 ## Pertanyaan umum
 
@@ -92,7 +94,7 @@ Ya. Balikpapan dilayani langsung dari kantor pusat kami di Balikpapan Utara, Sam
 Software custom, aplikasi web dan mobile, website, SEO, AI (analitik CCTV, pengenalan wajah), IoT, tracking armada, serta pengadaan dan pemasangan perangkat seperti CCTV, jaringan, server rack, GPS tracker, dan kit Starlink untuk perusahaan dan instansi di Kalimantan Timur. Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus Samarinda.
 
 ### Apakah Altora bisa melayani pengadaan instansi pemerintah?
-Bisa. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP, dengan penawaran, faktur pajak, dan berita acara serah terima.
+Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.
 
 ### Bagaimana cara memulai proyek dengan Altora?
 Hubungi kami lewat WhatsApp +62 851-9091-1170 atau form konsultasi. Diskusi awal gratis; setelah kebutuhan jelas, kami kirim penawaran tertulis.
@@ -162,32 +164,31 @@ Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh
 - Pengadaan Perangkat: CCTV, Starlink, Jaringan & Laptop: https://altora.id/pengadaan
 
 ## Halaman kota (Kalimantan)
-- Jasa Pembuatan Aplikasi Samarinda: https://altora.id/jasa-pembuatan-aplikasi-samarinda
-- Jasa Pembuatan Software Samarinda: https://altora.id/jasa-pembuatan-software-samarinda
+- Jasa Pembuatan Aplikasi & Software Custom Samarinda: https://altora.id/jasa-pembuatan-aplikasi-samarinda
 - Jasa Pembuatan Website Samarinda: https://altora.id/jasa-pembuatan-website-samarinda
-- Software House Samarinda – Pembuatan Aplikasi & Website: https://altora.id/software-house-samarinda
-- Software House Balikpapan – Pembuatan Aplikasi & Website: https://altora.id/software-house-balikpapan
+- Software House Samarinda: https://altora.id/software-house-samarinda
+- Software House Balikpapan: https://altora.id/software-house-balikpapan
 - Software House Kalimantan Timur – Aplikasi & Website: https://altora.id/software-house-kalimantan-timur
 - Jasa Pembuatan Website Balikpapan: https://altora.id/jasa-pembuatan-website-balikpapan
-- Jasa Pembuatan Aplikasi Balikpapan: https://altora.id/jasa-pembuatan-aplikasi-balikpapan
+- Jasa Pembuatan Aplikasi & Software Custom Balikpapan: https://altora.id/jasa-pembuatan-aplikasi-balikpapan
 - Jasa Pembuatan Website Bontang: https://altora.id/jasa-pembuatan-website-bontang
-- Jasa Pembuatan Aplikasi Bontang: https://altora.id/jasa-pembuatan-aplikasi-bontang
+- Jasa Pembuatan Aplikasi & Software Custom Bontang: https://altora.id/jasa-pembuatan-aplikasi-bontang
 - Jasa Pembuatan Website Kutai Kartanegara: https://altora.id/jasa-pembuatan-website-kutai-kartanegara
 - Pembuatan aplikasi Kutai Kartanegara: https://altora.id/jasa-pembuatan-aplikasi-kutai-kartanegara
 - Jasa Pembuatan Website Kutai Timur: https://altora.id/jasa-pembuatan-website-kutai-timur
-- Jasa Pembuatan Aplikasi Kutai Timur: https://altora.id/jasa-pembuatan-aplikasi-kutai-timur
+- Jasa Pembuatan Aplikasi & Software Custom Kutai Timur: https://altora.id/jasa-pembuatan-aplikasi-kutai-timur
 - Jasa Pembuatan Website Kutai Barat: https://altora.id/jasa-pembuatan-website-kutai-barat
-- Jasa Pembuatan Aplikasi Kutai Barat: https://altora.id/jasa-pembuatan-aplikasi-kutai-barat
+- Jasa Pembuatan Aplikasi & Software Custom Kutai Barat: https://altora.id/jasa-pembuatan-aplikasi-kutai-barat
 - Jasa Pembuatan Website Mahakam Ulu: https://altora.id/jasa-pembuatan-website-mahakam-ulu
-- Jasa Pembuatan Aplikasi Mahakam Ulu: https://altora.id/jasa-pembuatan-aplikasi-mahakam-ulu
+- Jasa Pembuatan Aplikasi & Software Custom Mahakam Ulu: https://altora.id/jasa-pembuatan-aplikasi-mahakam-ulu
 - Jasa Pembuatan Website Berau: https://altora.id/jasa-pembuatan-website-berau
-- Jasa Pembuatan Aplikasi Berau: https://altora.id/jasa-pembuatan-aplikasi-berau
+- Jasa Pembuatan Aplikasi & Software Custom Berau: https://altora.id/jasa-pembuatan-aplikasi-berau
 - Jasa Pembuatan Website Paser: https://altora.id/jasa-pembuatan-website-paser
-- Jasa Pembuatan Aplikasi Paser: https://altora.id/jasa-pembuatan-aplikasi-paser
+- Jasa Pembuatan Aplikasi & Software Custom Paser: https://altora.id/jasa-pembuatan-aplikasi-paser
 - Jasa Pembuatan Website Penajam Paser Utara: https://altora.id/jasa-pembuatan-website-penajam-paser-utara
 - Pembuatan aplikasi Penajam Paser Utara: https://altora.id/jasa-pembuatan-aplikasi-penajam-paser-utara
 - Jasa Pembuatan Website IKN Nusantara: https://altora.id/jasa-pembuatan-website-ikn
-- Jasa Pembuatan Aplikasi IKN Nusantara: https://altora.id/jasa-pembuatan-aplikasi-ikn
+- Jasa Pembuatan Aplikasi & Software Custom IKN Nusantara: https://altora.id/jasa-pembuatan-aplikasi-ikn
 - Software House Bontang: https://altora.id/software-house-bontang
 - Software House Kutai Kartanegara: https://altora.id/software-house-kutai-kartanegara
 - Software House Kutai Timur: https://altora.id/software-house-kutai-timur
@@ -203,15 +204,15 @@ Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh
 - Software House Pontianak: https://altora.id/software-house-pontianak
 - Software House Tarakan: https://altora.id/software-house-tarakan
 - Jasa Pembuatan Website Banjarmasin: https://altora.id/jasa-pembuatan-website-banjarmasin
-- Jasa Pembuatan Aplikasi Banjarmasin: https://altora.id/jasa-pembuatan-aplikasi-banjarmasin
+- Jasa Pembuatan Aplikasi & Software Custom Banjarmasin: https://altora.id/jasa-pembuatan-aplikasi-banjarmasin
 - Jasa Pembuatan Website Palangka Raya: https://altora.id/jasa-pembuatan-website-palangka-raya
-- Jasa Pembuatan Aplikasi Palangka Raya: https://altora.id/jasa-pembuatan-aplikasi-palangka-raya
+- Jasa Pembuatan Aplikasi & Software Custom Palangka Raya: https://altora.id/jasa-pembuatan-aplikasi-palangka-raya
 - Jasa Pembuatan Website Barito Utara: https://altora.id/jasa-pembuatan-website-barito-utara
-- Jasa Pembuatan Aplikasi Barito Utara: https://altora.id/jasa-pembuatan-aplikasi-barito-utara
+- Jasa Pembuatan Aplikasi & Software Custom Barito Utara: https://altora.id/jasa-pembuatan-aplikasi-barito-utara
 - Jasa Pembuatan Website Pontianak: https://altora.id/jasa-pembuatan-website-pontianak
-- Jasa Pembuatan Aplikasi Pontianak: https://altora.id/jasa-pembuatan-aplikasi-pontianak
+- Jasa Pembuatan Aplikasi & Software Custom Pontianak: https://altora.id/jasa-pembuatan-aplikasi-pontianak
 - Jasa Pembuatan Website Tarakan: https://altora.id/jasa-pembuatan-website-tarakan
-- Jasa Pembuatan Aplikasi Tarakan: https://altora.id/jasa-pembuatan-aplikasi-tarakan
+- Jasa Pembuatan Aplikasi & Software Custom Tarakan: https://altora.id/jasa-pembuatan-aplikasi-tarakan
 - Jasa SEO Balikpapan: https://altora.id/jasa-seo-balikpapan
 - Jasa SEO Samarinda: https://altora.id/jasa-seo-samarinda
 - Jasa SEO Bontang: https://altora.id/jasa-seo-bontang
@@ -249,7 +250,7 @@ Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh
 - Jasa Pasang CCTV IKN Nusantara untuk Perusahaan: https://altora.id/jasa-pasang-cctv-ikn
 - Software House Bekasi – Aplikasi, Website & SEO: https://altora.id/software-house-bekasi
 - Jasa Pembuatan Website Bekasi: https://altora.id/jasa-pembuatan-website-bekasi
-- Jasa Pembuatan Aplikasi Bekasi: https://altora.id/jasa-pembuatan-aplikasi-bekasi
+- Jasa Pembuatan Aplikasi & Software Custom Bekasi: https://altora.id/jasa-pembuatan-aplikasi-bekasi
 - Jasa SEO Bekasi: https://altora.id/jasa-seo-bekasi
 
 ## Aplikasi buatan Altora
@@ -270,6 +271,7 @@ Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh
 - Aplikasi Perkantoran: Dokumen, Lembar Kerja, Presentasi: https://altora.id/aplikasi-perkantoran
 
 ## Artikel
+- Agentic Employee IDE.IND Samarinda: Agen AI Aman: https://altora.id/blog/ide-ind-samarinda-agentic-employee
 - Software House vs Freelancer untuk Perusahaan di Kaltim: https://altora.id/blog/software-house-vs-freelancer-kaltim
 - Contoh Aplikasi untuk Instansi & Perusahaan di Kaltim: https://altora.id/blog/contoh-aplikasi-instansi-perusahaan-kaltim
 - Vendor Aplikasi Lokal atau Luar Kaltim? Pertimbangannya: https://altora.id/blog/vendor-aplikasi-lokal-atau-luar-kaltim

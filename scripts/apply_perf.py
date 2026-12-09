@@ -17,7 +17,7 @@ BLOCK = (f'<link as="style" data-perf="font" href="{FONT}" rel="preload"/>'
          f'<link data-perf="font" href="{FONT}" media="print" onload="this.media=\'all\'" rel="stylesheet"/>'
          f'<noscript><link href="{FONT}" rel="stylesheet"/></noscript>')
 PRE = '<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>'
-SKIP = {'dist', 'leads', 'outreach', 'ops', 'design', 'partials', 'node_modules', '.claude', '.git', '.wrangler'}
+SKIP = {'dist', 'leads', 'outreach', 'ops', 'design', 'partials', 'node_modules', '.claude', '.git', '.wrangler', 'scripts'}
 LINK = re.compile(r'<link(?![^>]*data-perf)(?=[^>]*rel="stylesheet")[^>]*href="https://fonts\.googleapis\.com/css2\?[^"]*"[^>]*/?>')
 
 

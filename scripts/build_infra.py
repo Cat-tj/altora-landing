@@ -100,9 +100,9 @@ def inject_home():
             assert '<!-- ══════════ HOW WE WORK ══════════ -->' in s, name
             s = s.replace('<!-- ══════════ HOW WE WORK ══════════ -->', block + '\n<!-- ══════════ HOW WE WORK ══════════ -->', 1)
         if 'portofolio.css' in s:
-            s = re.sub(r'/assets/css/portofolio\.css\?v=[0-9a-z]+', '/assets/css/portofolio.css?v=20261118p', s)
+            s = re.sub(r'/assets/css/portofolio\.css\?v=[0-9a-z]+', '/assets/css/portofolio.css?v=20261209b', s)
         else:
-            s = s.replace('</head>', '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261118p"/></head>', 1)
+            s = s.replace('</head>', '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261209b"/></head>', 1)
         p.write_text(s, encoding='utf-8')
     print('beranda: blok infrastruktur + contoh pekerjaan dipasang')
 
@@ -161,7 +161,7 @@ def page():
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}]}
     wa = WA + quote(MSG)
     return f'''<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>{e(TITLE)}</title><meta content="{e(DESC)}" name="description"/><link href="{SITE}{URL}" rel="canonical"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="id_ID" property="og:locale"/><meta content="website" property="og:type"/><meta content="{e(TITLE)}" property="og:title"/><meta content="{e(DESC)}" property="og:description"/><meta content="{SITE}{URL}" property="og:url"/><meta content="{SITE}{HERO}" property="og:image"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="/assets/css/styles.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/company-pages.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/shared-shell.css?v=20260920-shared-shell" rel="stylesheet"/><link href="/assets/css/site-shell.css?v=20260922-white-frost-v7" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/unify.css?v={CSS_VER}"/><link rel="stylesheet" href="/assets/css/portofolio.css?v=20261118p"/><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body class="company-page"><header></header>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>{e(TITLE)}</title><meta content="{e(DESC)}" name="description"/><link href="{SITE}{URL}" rel="canonical"/><meta content="index,follow,max-image-preview:large" name="robots"/><meta content="id_ID" property="og:locale"/><meta content="website" property="og:type"/><meta content="{e(TITLE)}" property="og:title"/><meta content="{e(DESC)}" property="og:description"/><meta content="{SITE}{URL}" property="og:url"/><meta content="{SITE}{HERO}" property="og:image"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="/assets/css/styles.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/company-pages.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/shared-shell.css?v=20260920-shared-shell" rel="stylesheet"/><link href="/assets/css/site-shell.css?v=20260922-white-frost-v7" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/unify.css?v={CSS_VER}"/><link rel="stylesheet" href="/assets/css/portofolio.css?v=20261209b"/><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body class="company-page"><header></header>
 <main class="ct-page svd-page lc-page">
 <section class="svd-hero"><div class="ct-wrap svd-hero-grid">
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/services">Layanan</a><span>/</span><span>Infrastruktur &amp; hardware</span></nav>
@@ -180,7 +180,7 @@ def page():
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Butuh infrastruktur atau hardware di Kaltim?</h2><p>Ceritakan lokasi dan kebutuhan Anda. Diskusi awal gratis.</p></div><a class="btn btn-purple" href="{wa}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
 </main>
 <footer></footer>
-<script defer="" src="/assets/js/site-shell.js?v=20261010e"></script></body></html>
+<script defer="" src="/assets/js/site-shell.js?v=20261209a"></script></body></html>
 '''
 
 

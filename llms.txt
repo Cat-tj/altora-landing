@@ -9,7 +9,7 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 - Situs resmi: https://altora.id/
 - Berdiri: 2019, di Samarinda
 - Pengalaman: 6+ tahun, 50+ proyek terdeliver, 13 ahli in-house
-- Legalitas: berstatus PKP, terdaftar sebagai penyedia di Inaproc/LKPP (pengadaan pemerintah)
+- Administrasi: penawaran, kontrak tertulis, invoice, dan berita acara serah terima
 - Telepon/WhatsApp: +62 851-9091-1170 (https://wa.me/6285190911170)
 - Email: hello@altora.id
 
@@ -56,6 +56,7 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 - Jasa pembuatan aplikasi Balikpapan: https://altora.id/jasa-pembuatan-aplikasi-balikpapan
 - Jasa pembuatan website Samarinda: https://altora.id/jasa-pembuatan-website-samarinda
 - Tentang Altora: https://altora.id/about
+- Liputan media tentang Altora dan pendirinya (IDE.IND Samarinda, 28 November 2026): https://altora.id/liputan
 - Kontak: https://altora.id/contact
 - Layanan: https://altora.id/services
 - Pengadaan perangkat: https://altora.id/pengadaan
@@ -74,3 +75,4 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 
 ## Profil resmi di luar situs (sameAs)
 - https://maps.google.com/?cid=7437945514732754993
+- https://www.linkedin.com/company/altora-id/

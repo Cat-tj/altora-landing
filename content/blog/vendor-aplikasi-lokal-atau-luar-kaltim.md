@@ -9,6 +9,8 @@ image: /assets/img/blog/cover/vendor-aplikasi-lokal-atau-luar-kaltim.webp
 related: /software-house-samarinda | Software house Samarinda
 related: /software-house-balikpapan | Software house Balikpapan
 related: /software-house-kalimantan-timur | Software house Kalimantan Timur
+related: /jasa-pembuatan-aplikasi-samarinda | Jasa pembuatan aplikasi & software custom di Samarinda
+related: /jasa-pembuatan-aplikasi-balikpapan | Jasa pembuatan aplikasi & software custom di Balikpapan
 related: /contact | Konsultasi kebutuhan
 ---
 Perusahaan di Samarinda dan Balikpapan sekarang bisa memilih vendor aplikasi dari mana saja. Rapat bisa lewat video, kode bisa dikirim lewat internet, dan banyak vendor di luar Kalimantan Timur yang berpengalaman.
@@ -47,7 +49,7 @@ Kalimantan Timur berada di zona WITA, satu jam lebih awal dari WIB. Selisihnya k
 
 ### 6. Administrasi pengadaan instansi
 
-Untuk instansi pemerintah, yang menentukan adalah status dan dokumen penyedia: badan usaha, PKP, terdaftar di Inaproc/LKPP, serta penawaran, faktur pajak, dan berita acara serah terima. Ini bisa dipenuhi vendor dari mana saja, tetapi vendor yang terbiasa dengan instansi di daerah Anda biasanya lebih cepat menyiapkannya.
+Untuk instansi pemerintah, yang menentukan adalah status dan dokumen penyedia: badan usaha, serta penawaran, invoice, dan berita acara serah terima. Skema pengadaan tertentu bisa punya syarat tambahan, jadi tanyakan dulu kepada vendor. Ini bisa dipenuhi vendor dari mana saja, tetapi vendor yang terbiasa dengan instansi di daerah Anda biasanya lebih cepat menyiapkannya.
 
 ## Cara memeriksa vendor yang mengaku "lokal"
 

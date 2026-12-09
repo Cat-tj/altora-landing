@@ -13,3 +13,6 @@ ops/
 
 # state pengiriman IndexNow (lokal, lihat scripts/indexnow_ping.py)
 scripts/.indexnow_state.json
+
+# render offline hero konsep beranda (PNG mentah; WebP hasilnya di assets/img/beranda/)
+scripts/render-beranda/out/

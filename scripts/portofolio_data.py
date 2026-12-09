@@ -2,7 +2,11 @@
 Sumber: konten lama Altora (4 proyek perangkat) dan halaman /portfolio perusahaan saudara (17 proyek, termasuk ringkasan,
 fitur utama, teknologi, klien, dan tahun); teks ditulis ulang ke suara Altora. Tanpa harga dan tanpa testimoni.
 Gambar di assets/img/portofolio/: tangkapan layar proyek, ilustrasi ASCII ungu (diwarnai ulang dari aset saudara,
-atau dibuat dengan gaya yang sama untuk proyek khusus Altora), dan foto absensi dengan wajah dipikselkan."""
+atau dibuat dengan gaya yang sama untuk proyek khusus Altora), dan foto absensi dengan wajah dipikselkan.
+Proyek tanpa tangkapan layar asli memakai ilustrasi mockup perangkat (mockup/<slug>.svg, dibuat oleh
+scripts/build_portofolio_mockups.py); ikon ASCII tidak lagi dipakai sebagai sampul. Mockup asli yang latarnya terpanggang
+punya potongan alfa di cutout/<slug>.webp (scripts/build_portofolio_cutouts.py) untuk hero halaman detail."""
+import pathlib
 import html
 
 e = lambda t: html.escape(str(t), quote=True)
@@ -19,6 +23,7 @@ ICONS = {
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'ext': '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     'doc': '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+    'svc': '<path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/>',
     'pin': '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
 }
 icon = lambda n: f'<svg aria-hidden="true" viewBox="0 0 24 24">{ICONS[n]}</svg>'
@@ -42,14 +47,14 @@ SVC = {
 # desc = ringkasan kartu; lead = kalimat pembuka halaman detail; about = paragraf "Tentang proyek ini"; feats = fitur utama.
 PROJECTS = [
     # ── Infrastruktur, IoT & hardware ──
-    dict(slug='rm-payakumbuah', group='infra', title='Jaringan, CCTV, dan POS rumah makan', client='RM Payakumbuah', year='', img='rm-payakumbuah.webp',
+    dict(slug='rm-payakumbuah', group='infra', title='Jaringan, CCTV, dan POS rumah makan', client='RM Payakumbuah', year='', img='mockup/rm-payakumbuah.svg',
          desc='Kasir POS, CCTV multi-sudut, switch 24-port, Wi-Fi pelanggan, dan walkie talkie dapur untuk operasional rumah makan.',
          lead='Perangkat operasional rumah makan, dari kasir sampai dapur, dipasang dan dirapikan satu tim.',
          about='Kami mengadakan dan memasang perangkat operasional RM Payakumbuah: kasir POS, CCTV multi-sudut untuk area makan dan dapur, switch 24-port sebagai inti jaringan, access point untuk pelanggan, dan walkie talkie untuk koordinasi dapur. Kabel dan perangkat ditata supaya mudah dirawat.',
          feats=[('Kasir POS', 'Perangkat kasir untuk transaksi harian.'), ('CCTV multi-sudut', 'Area makan, kasir, dan dapur terpantau.'),
                 ('Jaringan & Wi-Fi', 'Switch 24-port dan access point pelanggan.'), ('Radio dapur', 'Walkie talkie untuk koordinasi tim.')],
          tags=['POS', 'CCTV', 'Jaringan', 'Radio'], svc='infra'),
-    dict(slug='fleet-radio-kapal', group='infra', title='GPS armada dan radio marine VHF', client='Logistik & maritim · Mahakam', year='', img='fleet-radio-kapal.webp',
+    dict(slug='fleet-radio-kapal', group='infra', title='GPS armada dan radio marine VHF', client='Logistik & maritim · Mahakam', year='', img='mockup/fleet-radio-kapal.svg',
          desc='GPS tracker untuk armada logistik tambang di Kaltim dan radio marine VHF untuk komunikasi transportasi perairan Mahakam.',
          lead='Posisi armada darat dan komunikasi kapal di Sungai Mahakam dalam satu pekerjaan lapangan.',
          about='Pemasangan GPS tracker untuk armada logistik tambang di Kalimantan Timur, serta integrasi radio marine VHF untuk komunikasi transportasi perairan di Sungai Mahakam. Pekerjaan mencakup pemasangan perangkat di unit, pengujian sinyal, dan serah terima ke tim operasional.',
@@ -63,14 +68,14 @@ PROJECTS = [
          feats=[('Live fleet monitoring', 'Posisi dan status unit secara langsung.'), ('Riwayat perjalanan', 'Rute dan jam operasi tiap unit.'),
                 ('Alert & geofence', 'Peringatan saat unit keluar area atau berhenti lama.'), ('Laporan operasi', 'Rekap harian untuk pengawas dan manajemen.')],
          tags=['Telematika', 'CAN-Bus', 'Geofence'], svc='tracking', pos='center top'),
-    dict(slug='kios-mandiri-kelurahan', group='infra', title='Anjungan layanan mandiri kelurahan', client='Pemerintahan & pelayanan', year='', img='kios-mandiri-kelurahan.webp',
+    dict(slug='kios-mandiri-kelurahan', group='infra', title='Anjungan layanan mandiri kelurahan', client='Pemerintahan & pelayanan', year='', img='mockup/kios-mandiri-kelurahan.svg',
          desc='Rancangan hardware Anjungan Layanan Mandiri (Kios-K) layar sentuh supaya pengurusan surat kependudukan berjalan tanpa antre.',
          lead='Kios layar sentuh supaya warga bisa mengurus surat sendiri tanpa menunggu di loket.',
          about='Rancangan perangkat Anjungan Layanan Mandiri (Kios-K) untuk kelurahan: layar sentuh, printer, dan casing yang tahan dipakai publik. Warga memilih layanan dan mencetak berkas sendiri, sehingga petugas bisa fokus pada pengurusan yang perlu verifikasi.',
          feats=[('Layar sentuh', 'Menu layanan yang mudah dipakai warga.'), ('Cetak mandiri', 'Berkas dicetak langsung di kios.'),
                 ('Casing publik', 'Dirancang untuk area pelayanan yang ramai.'), ('Antrean berkurang', 'Petugas fokus pada verifikasi.')],
          tags=['Kios-K', 'Layar sentuh', 'Pelayanan publik'], svc='infra'),
-    dict(slug='iot-monitoring-gudang', group='infra', title='Pemantau ruang server dan gudang', client='Industri & pergudangan', year='', img='iot-monitoring-gudang.webp',
+    dict(slug='iot-monitoring-gudang', group='infra', title='Pemantau ruang server dan gudang', client='Industri & pergudangan', year='', img='mockup/iot-monitoring-gudang.svg',
          desc='Sensor suhu, kelembapan, kebocoran, dan asap yang aktif sepanjang waktu, dengan notifikasi WhatsApp dan dashboard pusat.',
          lead='Ruang server dan gudang dipantau sensor sepanjang waktu, dengan peringatan langsung ke WhatsApp.',
          about='Sensor suhu, kelembapan, kebocoran air, dan asap dipasang di ruang server dan gudang. Data dikirim ke dashboard pusat, dan saat nilai melewati batas, tim penanggung jawab menerima notifikasi WhatsApp sehingga masalah tertangani sebelum merusak perangkat atau barang.',
@@ -91,7 +96,7 @@ PROJECTS = [
          feats=[('Access control', 'Hak akses per ruang dan per pengguna.'), ('Monitoring perangkat', 'Status kunci dan baterai terpantau.'),
                 ('Riwayat akses', 'Setiap pembukaan pintu tercatat.'), ('Integrasi IoT', 'Terhubung ke aplikasi dan sistem lain.')],
          tags=['IoT', 'Kontrol akses'], svc='lock', pos='center 30%'),
-    dict(slug='iot-monitoring-lahan-sawit', group='infra', title='Pemantau cuaca dan kelembapan lahan', client='Perkebunan sawit · Kaltim', year='2025', img='iot-monitoring-lahan-sawit.webp',
+    dict(slug='iot-monitoring-lahan-sawit', group='infra', title='Pemantau cuaca dan kelembapan lahan', client='Perkebunan sawit · Kaltim', year='2025', img='mockup/iot-monitoring-lahan-sawit.svg',
          desc='Kelembapan tanah, suhu, dan kelembapan udara dibaca dari sensor lewat jaringan LoRa, lalu tampil di HP petugas lapangan.',
          lead='Kelembapan tanah, suhu, dan kelembapan udara dari sensor, langsung di HP petugas.',
          about='Sensor lahan untuk perkebunan sawit di Kalimantan Timur. Kelembapan tanah, suhu, dan kelembapan udara dikirim lewat jaringan LoRa yang menjangkau area kebun luas, lalu tampil di aplikasi HP petugas lengkap dengan catatan lapangan.',
@@ -113,7 +118,7 @@ PROJECTS = [
          feats=[('Face recognition', 'Wajah dikenali dari kamera CCTV.'), ('Event kehadiran', 'Kehadiran tercatat otomatis.'),
                 ('Integrasi CCTV', 'Memakai kamera yang sudah terpasang.'), ('Audit trail', 'Setiap event bisa ditelusuri.')],
          tags=['Face recognition', 'CCTV', 'Mobile'], svc='ai'),
-    dict(slug='optimasi-rute-armada', group='ai', title='Optimasi rute dan monitoring armada distribusi', client='Operator logistik · Balikpapan', year='2024', img='optimasi-rute-armada.webp',
+    dict(slug='optimasi-rute-armada', group='ai', title='Optimasi rute dan monitoring armada distribusi', client='Operator logistik · Balikpapan', year='2024', img='mockup/optimasi-rute-armada.svg',
          desc='Monitoring distribusi dan pembacaan rute armada untuk operasi logistik: GPS, visibilitas armada, dan pemantauan rute.',
          lead='Dukungan monitoring distribusi dan pembacaan rute armada untuk operasi logistik.',
          about='Untuk operator logistik di Balikpapan: data GPS armada distribusi dibaca untuk memantau rute yang dilalui, membandingkannya dengan rencana, dan memberi visibilitas armada kepada tim operasional.',
@@ -134,7 +139,7 @@ PROJECTS = [
          feats=[('Social listening', 'Percakapan publik terkumpul.'), ('Analisis sentimen', 'Positif, negatif, dan netral.'),
                 ('Pemantauan topik', 'Perkembangan isu dari waktu ke waktu.'), ('Pelaporan', 'Ringkasan siap dibagikan.')],
          tags=['NLP', 'Social listening'], svc='ai', pos='left top'),
-    dict(slug='transkripsi-rapat', group='ai', title='Transkripsi rapat bahasa Indonesia', client='Korporasi & kampus · Kaltim', year='2025', img='transkripsi-rapat.webp',
+    dict(slug='transkripsi-rapat', group='ai', title='Transkripsi rapat bahasa Indonesia', client='Korporasi & kampus · Kaltim', year='2025', img='mockup/transkripsi-rapat.svg',
          desc='Transkripsi rapat berbahasa Indonesia yang berjalan di server sendiri, untuk catatan rapat dan pencarian informasi kembali.',
          lead='Transkripsi bahasa Indonesia untuk dokumentasi rapat dan pencarian kembali informasi.',
          about='Untuk korporasi dan kampus di Kalimantan Timur: rekaman rapat diubah menjadi teks bahasa Indonesia di server milik organisasi sendiri, lalu dirangkum menjadi catatan rapat yang bisa dicari kembali.',
@@ -164,14 +169,14 @@ PROJECTS = [
          feats=[('Attendance', 'Absensi karyawan dari aplikasi.'), ('Payroll workflow', 'Gaji dihitung dari data kehadiran.'),
                 ('Akses karyawan', 'Slip gaji dan pengumuman di HP.'), ('Pengalaman mobile', 'Dirancang untuk dipakai di lapangan.')],
          tags=['HRIS', 'Mobile', 'Payroll'], svc='software', pos='left top'),
-    dict(slug='antrian-poliklinik', group='software', title='Sistem antrian dan pendaftaran poliklinik', client='Klinik & RS swasta · Samarinda', year='2024', img='antrian-poliklinik.webp',
+    dict(slug='antrian-poliklinik', group='software', title='Sistem antrian dan pendaftaran poliklinik', client='Klinik & RS swasta · Samarinda', year='2024', img='mockup/antrian-poliklinik.svg',
          desc='Alur pendaftaran dan antrian yang membuat layanan klinik lebih tertata, dengan display operasional.',
          lead='Alur pendaftaran dan antrian yang membantu operasional layanan klinik lebih tertata.',
          about='Untuk klinik dan rumah sakit swasta di Samarinda: pasien mendaftar dan mengambil nomor antrean, layar display memanggil sesuai poli, dan petugas melihat alur layanan dari meja masing-masing.',
          feats=[('Manajemen antrian', 'Nomor antrean per poli.'), ('Alur pendaftaran', 'Pendaftaran pasien lebih cepat.'),
                 ('Display operasional', 'Layar panggilan di ruang tunggu.'), ('Workflow layanan', 'Status pasien terlihat petugas.')],
          tags=['Web', 'Antrian', 'EMR'], svc='software'),
-    dict(slug='lentera-koperasi', group='software', title='Lentera: penilaian kesehatan keuangan koperasi', client='BPR & koperasi · Kaltim', year='2023', img='lentera-koperasi.webp',
+    dict(slug='lentera-koperasi', group='software', title='Lentera: penilaian kesehatan keuangan koperasi', client='BPR & koperasi · Kaltim', year='2023', img='mockup/lentera-koperasi.svg',
          desc='Platform web dan mobile untuk membaca indikator dan kondisi keuangan koperasi secara terstruktur, dengan monitoring dan pelaporan.',
          lead='Platform untuk membaca indikator dan kondisi keuangan koperasi secara terstruktur.',
          about='Lentera membantu BPR dan koperasi di Kalimantan Timur menilai kesehatan keuangan. Indikator dihitung dari data keuangan, kondisinya dipantau berkala, dan hasilnya disusun menjadi laporan, dari web maupun aplikasi mobile.',
@@ -209,6 +214,23 @@ HOME_SLUGS = ['fleet-management-tambang', 'pompy-batara', 'dashboard-geospasial-
               'lentera-koperasi', 'iot-monitoring-lahan-sawit', 'optimasi-rute-armada', 'kios-mandiri-kelurahan', 'iot-monitoring-gudang']
 INFRA_SLUGS = ['rm-payakumbuah', 'kios-mandiri-kelurahan', 'fleet-radio-kapal', 'iot-monitoring-gudang', 'deteksi-apd-ai', 'cctv-ai-farmasi-unmul',
                'smartlock-farmasi-unmul', 'iot-monitoring-lahan-sawit', 'fleet-management-tambang']
+
+
+_CUT = pathlib.Path(__file__).resolve().parent.parent / 'assets/img/portofolio/cutout'
+
+
+def og_img(p):
+    """Gambar raster untuk og:image / primaryImageOfPage (SVG mockup -> pasangan .webp)."""
+    return p['img'][:-4] + '.webp' if p['img'].endswith('.svg') else p['img']
+
+
+def hero_img(p):
+    """(path relatif IMG, transparan?) untuk hero detail: mockup SVG / potongan alfa bila ada, selain itu gambar biasa."""
+    if p['img'].endswith('.svg'):
+        return p['img'], True
+    if (_CUT / f'{p["slug"]}.webp').exists():
+        return f'cutout/{p["slug"]}.webp', True
+    return p['img'], False
 
 
 def short_title(p):

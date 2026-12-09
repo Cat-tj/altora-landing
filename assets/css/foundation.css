@@ -1,0 +1,74 @@
+/* Fondasi halaman dalam Altora (dipasang paling akhir oleh scripts/apply_foundation.py; bukan untuk beranda 3D).
+   Token sumbernya ada di :root unify.css: --h1 --h2 --r-card --r-panel --r-pill --sec-y --hero-top --col.
+   Berkas ini hanya menyeragamkan apa yang masih dibawa CSS per halaman (radius, tombol sekunder, area sentuh, gerak). */
+
+/* 1. Lompat ke konten */
+.skip-link{position:absolute;left:12px;top:-120px;z-index:200;padding:12px 20px;border-radius:var(--r-pill,999px);background:#fff;color:#3E2A97;border:2px solid #7C5CE8;
+  font:700 .9rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 14px 34px -18px rgba(43,30,110,.5)}
+.skip-link:focus,.skip-link:focus-visible{top:12px;outline:0}
+main[id]{scroll-margin-top:84px}
+:target{scroll-margin-top:84px}
+
+/* 2. Radius: kartu 18, panel 24, bagian dalam kartu 12, pil 999 */
+:is(.svc2-card,.services-pattern-list>article,.sp-path,.sp-flow>li,.sp-form-card,.ct-card,.bl-card,.bl-topic-grid>a,.bl-cta,.bl-related,.bl-toc,
+  .cr-jobnav-item,.cr-job,.sp-prep li,.sp-offices a,.altora-diagram,.cr-area,.ab-app,.ab-office,.ab-legal,.ts-stats,.ti-card,.ind-stack-item,.svd-do,.lc-facts,.lc-nap-card,.ofc-map){border-radius:var(--r-card,18px)!important}
+:is(.pd-cta-inner,.services-local aside,.bl-feature,.ct-form-card,.ap2-more-panel,.ap-hero-pic,.ind-hero-pic){border-radius:var(--r-panel,24px)!important}
+:is(.pg-win,.ap2-shot,.ab-app-pic,.ab-legal li,.cr-job-cols>div,textarea){border-radius:12px!important}
+.svd-hero img,.svd-sec>.ct-wrap>img{border-radius:var(--r-panel,24px)}
+
+/* 2b. Skala judul: H2 section = --h2; judul di dalam kartu = --h-card; judul isi artikel = --h-article */
+main[id] h2{font-size:var(--h2)!important;letter-spacing:var(--h2-track,-.03em)!important;line-height:1.12!important}
+main[id] :is(.ap2-card-body,.pgd-area-card,.ct-card,.sp-path,.cr-area,.ti-card,.svd-do,.ind-card,.bl-card,.bl-feature,.pgd-svc,.lc-nap-card,.ab-app,.ab-office,.cr-job) h2{font-size:var(--h-card)!important;letter-spacing:-.02em!important;line-height:1.2!important}
+main[id] :is(.bl-body,.bl-article .bl-narrow) h2{font-size:var(--h-article)!important;letter-spacing:-.02em!important;line-height:1.2!important}
+
+/* 3. Tombol sekunder: putih berborder #E4DEFA (satu tombol ungu terisi per section) */
+.btn-secondary{background:#fff!important;color:#3E2A97!important;border:1.5px solid #E4DEFA!important;box-shadow:none!important}
+@media (hover:hover) and (pointer:fine){
+  .btn-secondary:hover{background:#FBF9FF!important;border-color:#BBA2FF!important;color:#3E2A97!important;box-shadow:0 10px 24px -16px rgba(43,30,110,.35)!important}
+}
+.btn:active,.pgd-ask:active,.pf-btn:active{transform:scale(.97)}
+.btn-secondary:focus-visible{outline:2px solid #7C5CE8!important;outline-offset:2px!important}
+
+/* 4. Gerak: tidak ada reveal per section/kartu; konten langsung terlihat tanpa JS */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.pg-chip{animation:none!important}}
+
+/* 5. Gambar yang diberi width/height oleh apply_foundation.py tetap mengikuti CSS halaman (tinggi otomatis bila CSS tidak mengatur) */
+:where(img[width][height]){height:auto}
+
+/* 6. 404: tautan populer ringkas */
+.nf-page .ct-quick{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+.nf-page .ct-hero{padding-bottom:var(--sec-y)}
+
+/* 7. Area sentuh >= 44px di HP (ukuran visual teks tidak berubah) */
+@media (max-width:760px){
+  .universal-shell .brand,.universal-shell .burger,.universal-shell .nav-cta .btn,.universal-shell .mobile-menu a,.universal-shell .nav-link{min-height:44px}
+  .universal-shell .burger{min-width:44px}
+  .universal-shell .mobile-menu a{display:flex;align-items:center}
+  /* remah roti */
+  .bl-crumb,.vg-crumb{display:flex;flex-wrap:wrap;align-items:center;column-gap:4px}
+  .bl-crumb a,.vg-crumb a,nav[aria-label="Remah roti"] a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;margin-inline:-4px}
+  /* tautan sekunder kartu/aksi */
+  .svd-link,.pd-link,.ind-link,.cr-cta-wa,.lc-more a,.svd-actions>a:not(.btn),.pgd-rel a,.pgd-area-card a,.pgd-area-links a,.lc-nap-card a,.ct-card p a,.pgd-ask{
+    display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .ap2-card-body h2 a{display:inline-flex;align-items:center;min-height:44px}
+  /* chip filter & chip tautan */
+  .pf-filters button,.bl-filter button,.pd-chips a,.svd-related a{min-height:44px;display:inline-flex;align-items:center}
+  .cr-jobnav-item{min-height:44px}
+  .pf-filters,.bl-filter,.pd-chips,.svd-related{gap:8px}
+  /* daftar tautan artikel/terkait */
+  .bl-related a,.bl-toc a,.bl-topic-grid a{min-height:44px;display:flex;align-items:center}
+  /* footer */
+  .ft .ft-logo,.ft .ft-reach a,.ft .ft-wa,.ft .ft-offices a,.ft .ft-col a,.ft .ft-base a{min-height:44px;min-width:44px}
+  .ft-logo,.ft-reach a,.ft-wa,.ft-col a,.ft-base a{display:inline-flex;align-items:center}
+  .ft-col{gap:0}.ft-reach{gap:0}.ft-inline{gap:0}.ft-area,.ft-legal{gap:0 14px}
+  .ft-inline a{padding-inline:2px}
+  .ft-offices a{align-items:center}
+  .nf-page .ct-quick{grid-template-columns:1fr 1fr;gap:10px}
+  .nf-page .ct-quick a{padding:12px 14px}.nf-page .ct-ico{display:none}
+}
+
+/* 8. Formulir: >= 16px di HP supaya iOS tidak zoom saat fokus */
+@media (max-width:760px){
+  .ct-form :is(input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea){font-size:1rem!important}
+}

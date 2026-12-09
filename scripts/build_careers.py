@@ -75,7 +75,7 @@ def opening_card(o):
     return (f'<article class="cr-job" id="{o["id"]}"><div class="cr-job-head"><span class="cr-tag">{e(o["tag"])}</span><h3>{e(o["title"])}</h3>'
             f'<p class="cr-job-meta"><span>{e(o["type"])}</span><span>{e(o["location"])}</span><span>Dibuka sampai {e(o["until_label"])}</span></p></div><p class="cr-job-sum">{e(o["summary"])}</p>'
             f'<div class="cr-job-cols"><div><b>Yang dikerjakan</b><ul>{duties}</ul></div><div><b>Yang kami cari</b><ul>{reqs}</ul></div></div>'
-            f'<div class="cr-job-actions"><a class="btn btn-purple" href="{mail("Lamaran: " + o["title"], TEMPLATE_BODY)}">Lamar via email</a>'
+            f'<div class="cr-job-actions"><a class="btn btn-secondary" href="{mail("Lamaran: " + o["title"], TEMPLATE_BODY)}">Lamar via email</a>'
             f'<a class="cr-cta-wa" href="{wa}" rel="noopener" target="_blank">atau lewat WhatsApp</a></div></article>')
 
 
@@ -134,7 +134,7 @@ page = f'''<!DOCTYPE html>
 <div class="cr-cta-actions"><a class="btn btn-purple" href="{mail('Talent Network Altora', TEMPLATE_BODY)}">Kirim lewat email</a><a class="cr-cta-wa" href="{WA}{quote('Halo Altora, saya ingin bergabung dengan talent network. Bidang keahlian saya: ')}" rel="noopener" target="_blank">atau lewat WhatsApp</a></div></div></section>
 </main>
 <footer></footer>
-<script defer="" src="/assets/js/site-shell.js?v=20261010e"></script></body></html>
+<script defer="" src="/assets/js/site-shell.js?v=20261209a"></script></body></html>
 '''
 (root / 'careers.html').write_text(page, encoding='utf-8')
 print(f'careers.html dibuat: {len(OPENINGS)} lowongan, {len(AREAS)} bidang')

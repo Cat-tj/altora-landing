@@ -30,3 +30,53 @@
 .universal-shell .mobile-menu .mm-group{display:flex;flex-direction:column}
 .universal-shell .mobile-menu .mm-sub{position:relative;padding-left:32px;font-weight:500}
 .universal-shell .mobile-menu .mm-sub::before{content:"";position:absolute;left:17px;top:50%;width:6px;height:6px;border-radius:50%;background:#C9BDF2;transform:translateY(-50%)}
+/* ============================================================
+   TOP BAR (gaya hasil pencarian Google): bar datar selebar layar, logo di kiri, tab menu langsung di kanan logo,
+   tab aktif = teks tinta tebal + garis ungu 3px di bawahnya. Konsultasi = satu-satunya tombol, kecil, di kanan.
+   Selektor sengaja panjang karena unify.css (dimuat setelahnya) memakai !important untuk gaya lama.
+   ============================================================ */
+@media(min-width:1001px){
+html body header.universal-shell.nav-wrap{position:sticky;top:0;z-index:80;margin:0;padding:0;max-width:none;
+  background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);
+  border:0;border-bottom:1px solid #E9E5F6;box-shadow:none;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+html body header.universal-shell.nav-wrap::before{content:none!important;display:none!important}
+html body .universal-shell .nav{display:flex;align-items:stretch;gap:0;width:100%;max-width:1320px;min-height:64px;margin:0 auto;padding:0 24px;
+  border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .universal-shell .brand{display:flex;align-items:center;gap:8px;flex:none;margin-right:28px;font-size:1.2rem;font-weight:800;letter-spacing:.02em;color:#10224F;border-radius:10px}
+html body .universal-shell .nav-links{display:flex;align-items:stretch;gap:0;margin:0;padding:0;list-style:none;min-width:0}
+html body .universal-shell .nav-links>li{display:flex;position:relative;align-items:stretch}
+html body .universal-shell .nav-links .nav-link{position:relative;display:inline-flex;align-items:center;gap:5px;height:100%;padding:0 14px;border:0;border-radius:0;
+  background:none!important;box-shadow:none!important;color:#5A6785!important;font:600 .94rem/1 "Plus Jakarta Sans",system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:color .15s}
+html body .universal-shell .nav-links .nav-link::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:#7C5CE8;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
+html body .universal-shell .nav-links .nav-link:hover{color:#10224F!important}
+html body .universal-shell .nav-links .nav-link[aria-current="page"]{color:#10224F!important;font-weight:700}
+html body .universal-shell .nav-links .nav-link[aria-current="page"]::after{transform:scaleX(1)}
+html body .universal-shell .nav-links .nav-link:focus-visible,html body .universal-shell .brand:focus-visible{outline:2px solid #7C5CE8;outline-offset:-4px;border-radius:10px}
+html body .universal-shell .nav-links .nav-link:focus-visible::after{display:none}
+html body .universal-shell .nav-cta{display:flex;align-items:center;margin-left:auto;padding-left:20px;flex:none}
+html body .universal-shell .nav-cta .btn{padding:8px 16px;min-height:0;font-size:.875rem;line-height:1.2;border-radius:999px;gap:6px}
+html body .universal-shell .nav-cta .btn:focus-visible{outline:2px solid #7C5CE8;outline-offset:2px}
+/* dropdown: rata kiri di bawah tab, seperti menu "Lainnya" Google */
+html body .universal-shell .nav-dd-menu{top:calc(100% + 2px);left:0;transform:translateY(6px);border-radius:16px}
+html body .universal-shell .nav-dd:hover .nav-dd-menu,html body .universal-shell .nav-dd:focus-within .nav-dd-menu,html body .universal-shell .nav-dd.open .nav-dd-menu{transform:translateY(0)}
+html body .universal-shell .nav-dd-menu::before{top:-6px;height:6px}
+/* tab cadangan: Lainnya (lebar menengah) disembunyikan di lebar penuh; Karier/Liputan hanya ada di menu HP */
+html body .universal-shell .nav-links>li.nav-more,html body .universal-shell .nav-links>li.nav-m{display:none}
+/* lebar menengah (laptop kecil): tab yang dipromosikan masuk ke "Lainnya" */
+@media(max-width:1099px){
+  html body .universal-shell .nav-links>li.nav-x{display:none}
+  html body .universal-shell .nav-links>li.nav-more{display:flex}
+  html body .universal-shell .nav-links .nav-link{padding:0 11px}
+  html body .universal-shell .nav-links .nav-link::after{left:11px;right:11px}
+  html body .universal-shell .brand{margin-right:14px}
+  html body .universal-shell .nav{padding:0 16px}
+}
+}
+/* HP (<=1000px): header lama (pil + hamburger) tidak diubah; hanya transisi untuk menyembunyikannya di tower */
+html body header.universal-shell.nav-wrap{transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+/* Beranda 3D (tower): top bar disembunyikan selama adegan gedung tampil (semua lebar), muncul lagi begitu pengunjung keluar dari gedung
+   atau 3D tidak jalan (?3d=0, lite, tanpa WebGL, reduced motion = kelas gd-3d-on tidak pernah dipasang).
+   Tetap bisa dijangkau keyboard: tidak display:none/visibility; saat ada fokus di dalam, bar turun lagi. */
+html:has(.gd2.gd-3d-on) body header.universal-shell.nav-wrap:not(:focus-within){transform:translateY(-150%);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html body header.universal-shell.nav-wrap{transition:none}}

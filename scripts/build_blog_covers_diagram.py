@@ -1,10 +1,13 @@
 """Sampul artikel (1200x630 webp) dari diagram hero artikel: judul pendek di kiri, diagram di kartu putih di kanan.
-Dipakai untuk artikel yang punya diagram di assets/img/blog/<slug>/. Jalankan: python3 scripts/build_blog_covers_diagram.py
+Dipakai untuk artikel yang punya diagram di assets/img/blog/<slug>/. Jalankan: python3 scripts/build_blog_covers_diagram.py [slug ...]
 Butuh Google Chrome atau Microsoft Edge (headless) dan cwebp. Hasil: assets/img/blog/cover/<slug>.webp"""
-import pathlib, subprocess, tempfile, html, shutil
+import pathlib, subprocess, tempfile, html, shutil, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 BROWSERS = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge']
 BR = next(b for b in BROWSERS if pathlib.Path(b).exists())
+# Sampul berupa foto asli (dibuat manual, JANGAN dibuat ulang di sini):
+#   ide-ind-samarinda-agentic-employee -> foto panggung talkshow IDE.IND (assets/img/blog/<slug>/talkshow-ide-ind-samarinda.jpg)
+PHOTO_COVERS = {'ide-ind-samarinda-agentic-employee'}
 # slug: (kategori, judul pendek, file diagram)
 COVERS = {
  'tanda-bisnis-perlu-pos': ('Operasional', 'Tanda bisnis perlu sistem POS, bukan buku kas', 'alur-buku-kas-ke-pos.svg'),
@@ -32,6 +35,10 @@ h1{font-size:46px;line-height:1.12;letter-spacing:-.03em;font-weight:800}.b{marg
 <div class="ring"></div><div class="t"><div class="e">%CAT%</div><h1>%TITLE%</h1><div class="b">Altora Indonesia</div></div>
 <div class="card"><img src="%IMG%"></div>'''
 for slug, (cat, title, svg) in COVERS.items():
+    if slug in PHOTO_COVERS:
+        continue
+    if sys.argv[1:] and slug not in sys.argv[1:]:
+        continue
     img = (root / 'assets/img/blog' / slug / svg).resolve()
     h = TPL.replace('%CAT%', html.escape(cat)).replace('%TITLE%', html.escape(title)).replace('%IMG%', img.as_uri())
     with tempfile.TemporaryDirectory() as d:

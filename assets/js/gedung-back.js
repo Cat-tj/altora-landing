@@ -60,15 +60,26 @@
   btn.setAttribute('aria-label', 'Kembali ke gedung Altora di beranda');
   btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></svg><span>Kembali ke gedung</span>';
-  btn.style.cssText = 'position:fixed;left:16px;bottom:24px;z-index:59;display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:#fff;color:#3E2A97;' +
-    'border:1px solid #E4DEFA;border-radius:999px;padding:10px 16px;' + FONT + 'box-shadow:0 14px 34px -24px rgba(43,30,110,.45);' +
+  btn.style.cssText = 'position:fixed;left:16px;bottom:24px;z-index:59;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#fff;color:#3E2A97;' +
+    'border:1px solid #E4DEFA;border-radius:999px;padding:10px 16px;min-height:44px;' + FONT + 'box-shadow:0 14px 34px -24px rgba(43,30,110,.45);' +
     'opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s';
   btn.addEventListener('click', go);
+  // tombol hanya muncul saat menggulir ke atas supaya tidak menutupi isi halaman; di HP ringkas (ikon saja, 44px) di dalam area aman
+  var small = matchMedia('(max-width:760px)'), lastY = scrollY, up = false;
+  function fit() {
+    var m = small.matches, lab = btn.querySelector('span');
+    lab.style.cssText = m ? 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap' : '';
+    btn.style.left = m ? 'max(12px,env(safe-area-inset-left))' : '16px';
+    btn.style.bottom = m ? 'calc(12px + env(safe-area-inset-bottom))' : '24px';
+    btn.style.padding = m ? '0' : '10px 16px'; btn.style.width = m ? '44px' : 'auto';
+  }
   function vis() {
-    var on = scrollY > innerHeight * 0.6 && innerHeight + scrollY < document.documentElement.scrollHeight - 140;   // tidak menutupi tautan footer
+    var y = scrollY; if (Math.abs(y - lastY) > 6) { up = y < lastY; lastY = y; }
+    var on = y > innerHeight * 0.6 && innerHeight + y < document.documentElement.scrollHeight - 140;   // tidak menutupi tautan footer
+    if (!up) on = false;                                               // hanya saat menggulir ke atas: tidak menutupi isi saat membaca
     btn.style.opacity = on ? 1 : 0; btn.style.transform = on ? 'none' : 'translateY(12px)'; btn.style.pointerEvents = on ? 'auto' : 'none';
   }
-  function mount() { document.body.appendChild(btn); vis(); }
+  function mount() { document.body.appendChild(btn); fit(); vis(); small.addEventListener('change', function () { fit(); vis(); }); }
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
   addEventListener('scroll', vis, { passive: true });
 })();

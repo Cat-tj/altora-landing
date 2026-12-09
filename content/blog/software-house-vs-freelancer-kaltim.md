@@ -21,7 +21,7 @@ Freelancer biasanya pilihan yang masuk akal bila:
 - **Lingkupnya kecil dan jelas.** Misalnya landing page, perbaikan tampilan website, skrip otomasi, atau prototipe untuk menguji ide.
 - **Penggunanya sedikit.** Sistem dipakai satu bagian, bukan seluruh perusahaan.
 - **Ada orang internal yang bisa merawat.** Anda punya staf IT yang memahami kode dan bisa melanjutkan bila freelancer tidak lagi tersedia.
-- **Tidak ada kebutuhan administrasi khusus.** Tidak perlu kontrak badan usaha, faktur pajak, atau dokumen pengadaan.
+- **Tidak ada kebutuhan administrasi khusus.** Tidak perlu kontrak badan usaha, invoice resmi, atau dokumen pengadaan.
 
 Dalam kondisi ini, bekerja dengan freelancer bisa lebih ringkas dan komunikasinya lebih langsung.
 
@@ -31,7 +31,7 @@ Software house lebih masuk akal ketika salah satu kondisi berikut berlaku:
 
 - **Sistem dipakai lintas divisi atau lintas lokasi.** Approval, absensi, stok, atau pelaporan yang melibatkan kantor, gudang, dan site.
 - **Ada perangkat yang harus terhubung.** Kamera CCTV, GPS tracker, mesin absensi, sensor, atau jaringan. Pekerjaan seperti ini butuh orang yang menguasai aplikasi *dan* perangkat, sering kali sekaligus di lapangan.
-- **Organisasi membutuhkan dokumen resmi.** Kontrak dengan badan usaha, faktur pajak dari pengusaha kena pajak (PKP), berita acara serah terima, atau pengadaan instansi lewat Inaproc/LKPP.
+- **Organisasi membutuhkan dokumen resmi.** Kontrak dengan badan usaha, invoice resmi, berita acara serah terima, atau dokumen pengadaan instansi.
 - **Sistem harus dirawat lama.** Pembaruan, backup, keamanan, dan penyesuaian ketika proses kerja berubah.
 - **Anda tidak ingin bergantung pada satu orang.** Bila satu anggota tim berhalangan, pekerjaan tetap berjalan karena analisis, desain, pengembangan, dan pengujian ditangani tim.
 
@@ -64,7 +64,7 @@ Beberapa hal membuat keputusan ini sedikit berbeda di Kaltim dibanding kota besa
 
 - **Banyak pekerjaan berlangsung di lapangan.** Tambang, logistik sungai, perkebunan, dan layanan publik. Aplikasi sering harus tetap berjalan saat sinyal lemah lalu menyinkronkan data begitu terhubung.
 - **Perangkat dan aplikasi sering datang bersamaan.** CCTV, GPS armada, atau sensor perlu dipasang dan diuji di lokasi, bukan hanya diprogram dari jauh.
-- **Instansi membutuhkan administrasi pengadaan.** Penawaran, faktur pajak, dan berita acara harus lengkap supaya proses pembayaran berjalan.
+- **Instansi membutuhkan administrasi pengadaan.** Penawaran, invoice, dan berita acara harus lengkap supaya proses pembayaran berjalan.
 
 Contoh pekerjaan seperti ini di Kaltim bisa Anda lihat di [contoh aplikasi untuk instansi dan perusahaan di Kalimantan Timur](/blog/contoh-aplikasi-instansi-perusahaan-kaltim).
 
@@ -79,7 +79,7 @@ Kuncinya tetap sama: kode, akun, dan dokumentasi harus bisa berpindah tangan tan
 
 ## Tentang Altora
 
-Altora Indonesia adalah software house yang berdiri di Samarinda sejak 2019 dan kini berkantor pusat di Balikpapan, dengan cabang di Samarinda dan Bekasi. Tim in-house kami terdiri dari 13 ahli yang menangani analisis, desain, pengembangan, pengujian, pelatihan, dan dukungan. Altora berstatus PKP dan terdaftar sebagai penyedia di Inaproc/LKPP.
+Altora Indonesia adalah software house yang berdiri di Samarinda sejak 2019 dan kini berkantor pusat di Balikpapan, dengan cabang di Samarinda dan Bekasi. Tim in-house kami terdiri dari 13 ahli yang menangani analisis, desain, pengembangan, pengujian, pelatihan, dan dukungan.
 
 Bila Anda di Samarinda, lihat [software house Samarinda](/software-house-samarinda); bila di Balikpapan, lihat [jasa pembuatan aplikasi Balikpapan](/software-house-balikpapan). Kalau pekerjaan Anda ternyata cukup ditangani freelancer, kami akan mengatakannya. [Ceritakan kebutuhan Anda](/contact).
 

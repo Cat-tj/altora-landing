@@ -27,14 +27,14 @@ INDUSTRIES = {
              ('Apakah bisa terhubung dengan sistem yang sudah ada?', 'Umumnya bisa. Kami cek dulu sistem yang Anda pakai, lalu tentukan cara menghubungkannya.')]),
     'pemerintahan': dict(name='Pemerintahan & layanan publik', h1='Website dan aplikasi layanan untuk instansi pemerintah', tone='ti-pemerintahan',
         title='Website & Aplikasi untuk Pemerintahan | Altora',
-        desc='Website resmi, portal informasi, dan aplikasi layanan untuk pemerintah daerah. Terdaftar Inaproc/LKPP, siap tender.',
-        lead='Website resmi yang mudah diperbarui dan aplikasi layanan yang mudah dipakai warga. Altora terdaftar sebagai penyedia Inaproc/LKPP, dengan dokumen administrasi yang lengkap.',
+        desc='Website resmi, portal informasi, dan aplikasi layanan untuk pemerintah daerah. Dokumen administrasi lengkap.',
+        lead='Website resmi yang mudah diperbarui dan aplikasi layanan yang mudah dipakai warga. Penawaran, kontrak, invoice, dan berita acara kami siapkan sesuai kebutuhan instansi.',
         hero=IMG + 'apps/control-center-portfolio.webp', sectors={'Pemerintahan'},
         pains=['Website resmi jarang diperbarui.', 'Layanan masih lewat loket dan formulir kertas.', 'Data antar bagian tidak terhubung.', 'Pengadaan butuh dokumen yang lengkap dan rapi.'],
         stack=[('/services/website-seo', 'Website & portal instansi', 'Dengan CMS yang mudah diisi'), ('/services/software-custom', 'Aplikasi pelayanan', 'Dibuat sesuai alur layanan'),
                ('/services/seo', 'SEO instansi', 'Informasi layanan mudah ditemukan warga'), ('/software-house-samarinda', 'Software house Samarinda', 'Tim lokal di Kaltim'),
                ('/jasa-pembuatan-website-samarinda', 'Jasa pembuatan website', 'Untuk dinas dan kelurahan'), ('/contact', 'Konsultasi', 'Diskusi awal gratis')],
-        faq=[('Apakah bisa untuk pengadaan instansi?', 'Bisa. Altora berstatus PKP dan terdaftar di Inaproc/LKPP, dengan penawaran, faktur, dan berita acara serah terima.'),
+        faq=[('Apakah bisa untuk pengadaan instansi?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.'),
              ('Apakah website bisa diperbarui admin sendiri?', 'Bisa. Website dilengkapi CMS sehingga admin dapat memperbarui berita dan informasi tanpa developer.')]),
     'pendidikan': dict(name='Kampus & sekolah', h1='Website dan aplikasi untuk kampus dan sekolah', tone='ti-pendidikan',
         title='Website & Aplikasi untuk Kampus dan Sekolah | Altora',
@@ -60,6 +60,11 @@ INDUSTRIES = {
              ('Apakah bisa terhubung dengan aplikasi yang sudah kami pakai?', 'Umumnya bisa. Kami cek dulu aplikasi yang Anda pakai, lalu tentukan cara menghubungkannya.')]),
 }
 
+SHOTS = {'pertambangan': ('apps/fieldops-overview.webp', 'Altora FieldOps: ringkasan lapangan tambang dengan izin kerja, HSE, kru, dan aset'),
+    'pemerintahan': ('apps/control-center-portfolio.webp', 'Altora Control Center: portofolio proyek dan status layanan dalam satu layar'),
+    'pendidikan': ('apps/teams-calendar.webp', 'Altora Teams: kalender cuti dan jadwal tim untuk administrasi rutin'),
+    'korporasi': ('apps/office-project.webp', 'Altora Office: proyek dan operasional perusahaan dalam satu papan kerja')}
+
 
 def page(key, d):
     url = f'/industri/{key}'
@@ -68,7 +73,7 @@ def page(key, d):
     steps = ''.join(f'<li><span>{i:02d}</span><b>{e(t)}</b><p>{e(x)}</p></li>' for i, (t, x) in enumerate(STEPS, 1))
     logos = ''.join(logo_tile(*c) for c in CLIENTS if c[2] in d['sectors'])
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in d['faq'])
-    others = ''.join(f'<a class="ti-card ti-{k}" href="/industri/{k}"><b>{e(o["name"])}</b><small>{e(o["lead"][:80])}…</small></a>' for k, o in INDUSTRIES.items() if k != key)
+    others = ''.join(f'<a class="ti-card ti-{k}" href="/industri/{k}"><b>{e(o["name"])}</b><small>{e(o["lead"].split(". ")[0].rstrip("."))}.</small></a>' for k, o in INDUSTRIES.items() if k != key)
     msg = f'Halo Altora, saya dari sektor {d["name"].lower()} dan ingin konsultasi.'
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', 'name': d['h1'], 'description': d['desc'], 'url': SITE + url},
@@ -77,14 +82,17 @@ def page(key, d):
             {'@type': 'ListItem', 'position': 2, 'name': 'Industri', 'item': SITE + '/industri'},
             {'@type': 'ListItem', 'position': 3, 'name': d['name'], 'item': SITE + url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': x}} for q, x in d['faq']]}]}
+    right = d.get("extra", "") + (f'<h2>Klien di sektor ini</h2><ul class="tl-grid ind-logos">{logos}</ul>' if logos else '')
+    left = f'<h2>Tantangan yang sering kami temui</h2><ul class="ap-pains">{pains}</ul>'
+    pain_sec = (f'<section class="ap-sec"><div class="ct-wrap ap-two"><div>{left}</div><div>{right}</div></div></section>' if right
+                else f'<section class="ap-sec"><div class="ct-wrap">{left}</div></section>')
     body = f'''<main class="ct-page ind-page">
-<section class="ind-hero {d["tone"]}"><div class="ct-wrap ind-hero-grid"><div>
+<section class="svd-hero ind-hero"><div class="ct-wrap ind-hero-grid"><div>
 <nav aria-label="Breadcrumb" class="vg-crumb"><a href="/beranda">Beranda</a> / <a href="/industri">Industri</a> / <span>{e(d["name"])}</span></nav>
 <h1>{e(d["h1"])}</h1><p class="ct-lead">{e(d["lead"])}</p>
-<div class="ap-actions"><a class="btn btn-white" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="ind-link" href="#solusi">Lihat solusi</a></div></div>
+<div class="ap-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="ind-link" href="#solusi">Lihat solusi</a></div></div>
 <figure class="ind-hero-pic"><img alt="{e(d["name"])}" src="{d["hero"]}"/></figure></div></section>
-<section class="ap-sec"><div class="ct-wrap ap-two"><div><h2>Tantangan yang sering kami temui</h2><ul class="ap-pains">{pains}</ul></div>
-<div>{d.get("extra", "")}{f'<h2>Klien di sektor ini</h2><ul class="tl-grid ind-logos">{logos}</ul>' if logos else ''}</div></div></section>
+{pain_sec}
 <section class="ap-sec" id="solusi"><div class="ct-wrap"><h2>Solusi yang kami rakit</h2><div class="ind-stack">{stack}</div></div></section>
 <section class="ap-sec"><div class="ct-wrap"><h2>Cara kami bekerja</h2><ol class="tp-steps">{steps}</ol></div></section>
 <section class="ap-sec"><div class="ct-wrap svd-faq"><h2>Pertanyaan umum</h2><div>{faq}</div></div></section>
@@ -95,10 +103,27 @@ def page(key, d):
 
 
 def hub():
-    cards = ''.join(f'<a class="ti-card ti-{k}" href="/industri/{k}"><b>{e(d["name"])}</b><small>{e(d["lead"])}</small></a>' for k, d in INDUSTRIES.items())
-    body = ('<main class="ct-page ind-page"><section class="ap-hero"><div class="ct-wrap"><nav aria-label="Breadcrumb" class="vg-crumb"><a href="/beranda">Beranda</a> / <span>Industri</span></nav>'
-            '<h1>Solusi per industri</h1><p class="ct-lead">Aplikasi, website, dan SEO, disesuaikan untuk konteks yang berbeda: tambang, pemerintahan, pendidikan, dan korporasi.</p></div></section>'
-            f'<section class="ap-sec"><div class="ct-wrap"><div class="ti-grid ind-hub">{cards}</div></div></section></main>')
+    def card(k, d):
+        img, alt = SHOTS[k]
+        chips = ''.join(f'<li>{e(t)}</li>' for _, t, _ in d['stack'][:3])
+        return (f'<a class="ind-card" href="/industri/{k}"><span class="ind-card-pic"><span class="ap2-shot"><span class="ap2-bar"><i></i><i></i><i></i></span>'
+                f'<img alt="{e(alt)}" src="{IMG}{img}"/></span></span>'
+                f'<span class="ind-card-body"><b>{e(d["name"])}</b><span class="ind-card-lead">{e(d["lead"])}</span><ul class="ind-card-chips">{chips}</ul>'
+                f'<span class="ind-card-go">Lihat solusinya <i aria-hidden="true">→</i></span></span></a>')
+    cards = ''.join(card(k, d) for k, d in INDUSTRIES.items())
+    steps = ''.join(f'<li><span>{i:02d}</span><b>{e(t)}</b><p>{e(x)}</p></li>' for i, (t, x) in enumerate(STEPS, 1))
+    msg = 'Halo Altora, saya ingin konsultasi dan belum yakin sektor saya masuk yang mana.'
+    body = (f'''<main class="ct-page ind-page">
+<section class="svd-hero ind-hero"><div class="ct-wrap ind-hero-grid"><div>
+<nav aria-label="Breadcrumb" class="vg-crumb"><a href="/beranda">Beranda</a> / <span>Industri</span></nav>
+<h1>Solusi per industri</h1><p class="ct-lead">Aplikasi, website, dan SEO yang disesuaikan untuk konteks yang berbeda: tambang, pemerintahan, pendidikan, dan korporasi.</p>
+<div class="ap-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="ind-link" href="#sektor">Pilih sektor Anda</a></div></div>
+<figure class="ind-hero-pic"><img alt="Altora Control Center: papan kerja proyek dan status layanan" src="{IMG}apps/control-center-board.webp"/></figure></div></section>
+<section class="ap-sec" id="sektor"><div class="ct-wrap"><h2>Pilih sektor Anda</h2><p class="ind-sub">Setiap sektor punya proses dan kendalanya sendiri. Pilih yang paling dekat, lihat contoh solusinya.</p>
+<div class="ind-hub-grid">{cards}</div></div></section>
+<section class="ap-sec"><div class="ct-wrap"><h2>Cara kami bekerja</h2><ol class="tp-steps">{steps}</ol></div></section>
+<section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Sektor Anda belum tercantum?</h2><p>Ceritakan kebutuhan Anda. Konsultasi awal gratis, tanpa komitmen.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi lewat WhatsApp</a></div></section>
+</main>''')
     ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Solusi per industri', 'url': SITE + '/industri'}
     return shell('Solusi per Industri | Tambang, Pemerintahan, Kampus | Altora', 'Aplikasi, website, dan pengadaan perangkat Altora per sektor: tambang & industri berat, pemerintahan, kampus & sekolah, serta korporasi di Kalimantan Timur.',
                  '/industri', SITE + '/assets/img/altora-logo-600.png', ld, body)
