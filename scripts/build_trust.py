@@ -95,10 +95,6 @@ def _view(cls, img, label, hq, hq_lbl, pins, hq_name='Kalimantan Timur'):
 
 def reach_block():
     """'Dari Kalimantan Timur, sejak 2019' + peta titik Kalimantan/dunia dengan tab Hardware/Software (perilaku: home-sections.js)."""
-    checks = [('Hardware &amp; software, satu tim', 'Dari kamera dan sensor di lapangan sampai aplikasi dan dashboard, dikerjakan tim in-house yang sama.'),
-              ('AI yang berjalan di server Anda', 'CCTV analytics, computer vision, dan AI lokal bisa berjalan on-premise, jadi data tidak keluar dari kantor Anda.'),
-              ('Pilot dulu, baru skala', 'Mulai dari pilot 2–4 minggu dengan indikator yang jelas sebelum rollout penuh.')]
-    li = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in checks)
     hw = _view('hw', 'borneo.svg', 'Peta Kalimantan: area layanan hardware Altora di Kalimantan Timur', HQ_PIN, 'l', [p + (_arc(HQ_PIN, p[1], p[2]),) for p in HW_PINS],
                'Balikpapan · Kantor pusat')
     sw = _view('sw', 'world.svg', 'Peta dunia: software dan AI Altora dikerjakan dari Kalimantan Timur untuk klien di mana saja', (50.05, 55.40), 'b', SW_PINS)
@@ -106,7 +102,7 @@ def reach_block():
             '<h2>Dari Kalimantan Timur, <span class="hm-hl">sejak 2019</span></h2>'
             '<p class="hm-lead">Altora Indonesia berdiri di Samarinda pada 2019 dan kini berkantor pusat di Balikpapan. Tim lapangan kami memasang dan merawat perangkat di Kalimantan Timur. '
             'Software dan AI kami kerjakan dari Balikpapan dan Samarinda untuk klien di dalam dan luar negeri.</p>'
-            f'<ul class="hm-checks">{li}</ul>{nap_block()}'
+            f'{nap_block()}'
             '<div class="hm-nap-act"><a class="hm-btn hm-btn-primary" href="/software-house-balikpapan">Software house Balikpapan</a>'
             '<a class="hm-btn hm-btn-ghost" href="/software-house-samarinda">Software house Samarinda</a></div></div>'
             '<div class="reach" data-mode="hw"><div aria-label="Jangkauan layanan Altora" class="reach-tabs" role="tablist">'
