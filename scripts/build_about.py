@@ -14,6 +14,8 @@ TIMELINE = [
     ('2024', 'Sistem terpadu untuk perguruan tinggi', 'Fakultas Farmasi Universitas Mulawarman mempercayakan software custom dan sistem absensi AI berbasis kamera kepada Altora.',
      [('Absensi AI', '/portofolio/smart-attendance-unmul'), ('Website Farmasi', '/portofolio/website-farmasi-unmul'), ('CCTV AI', '/portofolio/cctv-ai-farmasi-unmul')]),
     ('Awal 2025', 'Pemerintah Kota Samarinda', 'Pengadaan hardware custom, komputer, dan kebutuhan kantor untuk 9 kelurahan di Samarinda.', [('Kios mandiri kelurahan', '/portofolio/kios-mandiri-kelurahan')]),
+    ('2025', 'Universitas Mulawarman kembali mempercayakan', 'Fakultas Ekonomi dan Bisnis serta Fakultas Farmasi Universitas Mulawarman mempercayakan pembaruan sistem surat-menyurat dan administrasi internal kampus, beserta landing page untuk kedua fakultas.',
+     [('Website FEB', '/portofolio/website-feb-unmul'), ('Website Farmasi', '/portofolio/website-farmasi-unmul')]),
     ('Pertengahan 2025', 'Pemerintah Kabupaten Barito Utara', 'Kerja sama pengembangan aplikasi untuk Pemerintah Kabupaten Barito Utara, memperluas layanan ke luar Kalimantan Timur.', []),
     ('Akhir 2025', 'Divisi riset dan pengembangan AI', 'Riset dan pengembangan AI secara internal, lalu menerapkannya langsung di software yang dipakai klien.', []),
     ('2026', 'ERP dengan Raphael, AI Assistant Altora', 'Berbagai software ERP buatan Altora kini terintegrasi dengan Raphael, AI Assistant yang dikembangkan sendiri oleh Altora.', []),
