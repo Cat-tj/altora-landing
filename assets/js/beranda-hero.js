@@ -1,4 +1,4 @@
-/* Hero beranda: token "A" (tautan /about) naik sambil berdiri menghadap kamera saat hover / fokus keyboard.
+/* Hero beranda: token "A" (tautan /about) yang rebah di lantai naik sambil berdiri menghadap kamera saat hover / fokus keyboard.
    Tanpa WebGL: urutan bingkai pra-render (scripts/render-beranda/, ?layer=qa|qs). Bingkai 0 = gambar diam (a0/s0, dimuat
    bersama halaman), bingkai tengah = sprite mendatar qa/qs (latar CSS), bingkai terakhir = pose akhir a1/s1 (resolusi penuh).
    Hanya desktop >= 1024px dengan pointer halus; semua gambar hover baru diunduh sesudah halaman selesai dimuat (idle).
@@ -9,7 +9,7 @@
   var mq = matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');
   var rm = matchMedia('(prefers-reduced-motion: reduce)');
   var N = +a.getAttribute('data-n'), M = N - 2;          // M bingkai tengah di sprite
-  var T = 420;                                            // ms untuk jalur penuh (maju); mundur sedikit lebih cepat
+  var T = 480;                                            // ms untuk jalur penuh (15 bingkai, naik 25 cm + berdiri); mundur sedikit lebih cepat
   var t0 = a.querySelector('.bk-t0'), t1 = a.querySelector('.bk-t1'), qa = a.querySelector('.bk-qa');
   var s0 = a.querySelector('.bk-s0'), s1 = a.querySelector('.bk-s1'), qs = a.querySelector('.bk-qs');
   var started = false, seq = false, pos = 0, from = 0, to = 0, ts = 0, dur = 0, raf = 0, cur = -1, hov = false, foc = false;

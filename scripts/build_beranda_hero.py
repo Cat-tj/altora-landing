@@ -8,19 +8,25 @@ SEBELUM build_gedung.py (dan sesudah build_trust.py yang mengisi blok hero-picks
 Gambar dibuat ulang lewat scripts/render-beranda/ (serve.py -> index.html?shot=..&layer=.. -> encode.sh):
   desktop (>= 1024px): latar tanpa A (LCP) + lapisan transparan A diam + bayangannya, ditumpuk dengan <img> berposisi %
           dari koordinat piksel render (scripts/render-beranda/layers.json), di dalam bingkai yang meniru object-fit:cover
-          sehingga tetap sejajar di semua lebar. Hover/fokus token A (pointer halus): A naik sambil berdiri menghadap kamera
+          sehingga tetap sejajar di semua lebar. Hover/fokus token A (pointer halus): A yang rebah di lantai naik sambil berdiri menghadap kamera
           (urutan bingkai pra-render: sprite qa/qs + pose akhir a1/s1), diputar maju/mundur oleh assets/js/beranda-hero.js;
           gambar hover baru dimuat sesudah halaman siap (requestIdleCallback). Sebelum sprite siap / gerak dikurangi: crossfade
           diam -> pose akhir. CSS: beranda-hero.css.
   HP/tablet (< 1024px): satu gambar penuh (A ikut di dalamnya), statis.
 Token A = tautan ke /about (Tentang Altora).
 Jalankan dari root repo:  python3 scripts/build_beranda_hero.py"""
-import json, pathlib, re
+import hashlib, json, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
-CSS_V = '2'
-JS_V = '1'
+CSS_V = '3'
+JS_V = '2'
 IMG = '/assets/img/beranda'
+
+
+def img(name):   # URL gambar + ?v=<hash isi>: gambar baru (render ulang) = URL baru, jadi cache CDN/browser tidak memakai bingkai lama
+    f = root / 'assets/img/beranda' / f'hero-flatlay-{name}.webp'
+    return f'{IMG}/hero-flatlay-{name}.webp?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}'
+
 WA = 'https://wa.me/6285190911170?text=Halo%20Altora%2C%20saya%20ingin%20konsultasi%20kebutuhan%20aplikasi%20dan%20perangkat%20IT.'
 ALT = ('Laptop, monitor kasir, keyboard, mouse, mini PC, tablet, HP, router, switch jaringan, access point, NAS, printer struk, '
        'kamera CCTV, dan perekam CCTV tertata rapi di sekitar logo Altora berbentuk huruf A')
@@ -42,15 +48,15 @@ UP_VARS = (f'--ux:{pc((UP["x"] - A["x"]) / A["w"] * 100)};--uy:{pc((UP["y"] - A[
 
 def still(cls, name, B):     # bingkai diam (dimuat bersama halaman; HP: gambar kosong, tidak diunduh)
     return (f'<picture class="{cls}"><source media="(max-width: 1023px)" srcset="{NOIMG}"/>'
-            f'<img alt="" decoding="async" height="{B["h"]}" src="{IMG}/hero-flatlay-{name}.webp" width="{B["w"]}"/></picture>')
+            f'<img alt="" decoding="async" height="{B["h"]}" src="{img(name)}" width="{B["w"]}"/></picture>')
 
 
 def final(cls, name, B):     # pose akhir: src diisi beranda-hero.js sesudah halaman siap (hanya desktop + pointer halus)
-    return f'<img alt="" class="{cls}" data-src="{IMG}/hero-flatlay-{name}.webp" decoding="async" height="{B["h"]}" src="{NOIMG}" width="{B["w"]}"/>'
+    return f'<img alt="" class="{cls}" data-src="{img(name)}" decoding="async" height="{B["h"]}" src="{NOIMG}" width="{B["w"]}"/>'
 
 
 def seq(cls, name, q):       # sprite bingkai tengah (latar CSS, diisi beranda-hero.js)
-    return f'<span class="bk-q {cls}" data-sprite="{IMG}/hero-flatlay-{name}.webp" style="background-size:{q["frames"] * 100}% 100%"></span>'
+    return f'<span class="bk-q {cls}" data-sprite="{img(name)}" style="background-size:{q["frames"] * 100}% 100%"></span>'
 
 
 HERO_INNER = f'''
@@ -58,8 +64,8 @@ HERO_INNER = f'''
 <div class="bk-stage">
 <div class="bk-frame">
 <picture class="bk-bg">
-<source height="1000" media="(max-width: 1023px)" srcset="{IMG}/hero-flatlay-m.webp" width="1170"/>
-<img alt="{ALT}" fetchpriority="high" height="{H}" sizes="100vw" src="{IMG}/hero-flatlay-d-bg.webp" srcset="{IMG}/hero-flatlay-d-bg-1440.webp 1440w, {IMG}/hero-flatlay-d-bg.webp 2880w" width="{W}"/>
+<source height="1000" media="(max-width: 1023px)" srcset="{img('m')}" width="1170"/>
+<img alt="{ALT}" fetchpriority="high" height="{H}" sizes="100vw" src="{img('d-bg')}" srcset="{img('d-bg-1440')} 1440w, {img('d-bg')} 2880w" width="{W}"/>
 </picture>
 <a aria-label="Tentang Altora" class="bk-a" data-n="{N}" href="/about" style="{A_BOX};{UP_VARS}">
 <span class="bk-l bk-ls" style="{FS_BOX}">{still('bk-s0', 's0', FS)}{final('bk-s1', 's1', FS)}{seq('bk-qs', 'qs', L['qs'])}</span>

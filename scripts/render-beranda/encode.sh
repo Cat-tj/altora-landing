@@ -2,13 +2,14 @@
 # PNG hasil render (scripts/render-beranda/out/) -> WebP untuk situs (assets/img/beranda/). Butuh cwebp (brew install webp).
 # Lapisan desktop (lihat ?layer= di index.html):
 #   hero-flatlay-d-bg.webp (+ -1440)  latar tanpa token A (elemen LCP)
-#   hero-flatlay-a0.webp / -a1.webp   token A diam / pose akhir hover (berdiri menghadap kamera), resolusi penuh
+#   hero-flatlay-a0.webp / -a1.webp   token A diam (rebah sejajar grid) / pose akhir hover (terangkat 25 cm, berdiri menghadap kamera), resolusi penuh
 #   hero-flatlay-s0.webp / -s1.webp   bayangan A diam / pose akhir
 #   hero-flatlay-qa.webp / -qs.webp   sprite mendatar bingkai tengah hover (A / bayangan; diperkecil, lihat ?layer=qa|qs)
 #   Semua lapisan A dipotong ke kotak gabungan semua bingkai (fa), semua lapisan bayangan ke kotak fs.
 # HP: hero-flatlay-m.webp (render penuh, A ikut di dalam gambar, statis).
 # Posisi potongan ditulis ke scripts/render-beranda/layers.json; scripts/build_beranda_hero.py membacanya untuk posisi % di HTML.
-# Target: awal desktop <= ~300 KB; tambahan hover (a1+s1+qa+qs, dimuat sesudah halaman siap) <= ~150 KB. Ubah Q_D / Q_M bila ukuran meleset.
+# Target: awal desktop <= ~300 KB; tambahan hover (a1+s1+qa+qs, dimuat sesudah halaman siap) <= ~160 KB.
+# URL gambar di HTML diberi ?v=<hash isi> oleh build_beranda_hero.py (gambar boleh di-cache lama; isi baru = URL baru). Ubah Q_D / Q_M bila ukuran meleset.
 set -e
 cd "$(dirname "$0")/../.."
 Q_D="${Q_D:-88}"; Q_M="${Q_M:-88}"; Q_L="${Q_L:-90}"

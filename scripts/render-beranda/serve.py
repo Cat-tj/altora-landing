@@ -7,8 +7,8 @@ Cara render ulang:
   1. Pastikan three@0.160.0 terpasang di folder temp: sh scripts/build_gedung_bundle.sh (sekali; memasang ke $TMPDIR/altora-gedung-bundle)
      atau set THREE_DIR=/path/ke/node_modules/three.
   2. python3 scripts/render-beranda/serve.py           -> http://127.0.0.1:4330/scripts/render-beranda/
-  3. Buka  http://127.0.0.1:4330/scripts/render-beranda/?shot=d&layer=<L>  untuk L = bg, lalu qa&sc=0.625 dan qs&sc=0.25
-     (urutan hover token A: 13 bingkai; sekaligus menulis a0/a1 atau s0/s1 + sprite bingkai tengah; desktop 2880x1800;
+  3. Buka  http://127.0.0.1:4330/scripts/render-beranda/?shot=d&layer=<L>  untuk L = bg, lalu qa&sc=0.55 dan qs&sc=0.25
+     (urutan hover token A: 15 bingkai, n=15 default; bg hanya perlu dirender ulang bila perangkat/lampu/kamera berubah; sekaligus menulis a0/a1 atau s0/s1 + sprite bingkai tengah; desktop 2880x1800;
      tab browser harus di depan supaya requestAnimationFrame tidak diperlambat), lalu ?shot=m (mobile 1170x1000, layer=full: A ikut di gambar). Halaman merender 96 sampel (bayangan lembut + antialias)
      lalu otomatis mengirim PNG (+ JSON kotak pembatas untuk a*/s*) ke server (POST /__save/), tersimpan di
      scripts/render-beranda/out/hero-flatlay-{shot}[-{layer}].{png,json}. Tambah &nosave=1 untuk sekadar melihat, &spp=16 untuk cepat.

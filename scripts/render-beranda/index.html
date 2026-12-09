@@ -8,8 +8,9 @@
 
   Cara render ulang (lengkap di scripts/render-beranda/serve.py):
     python3 scripts/render-beranda/serve.py
-    buka http://127.0.0.1:4330/scripts/render-beranda/?shot=d&layer=bg  lalu layer=qa dan layer=qs (urutan hover; sekaligus
-    menulis a0/a1/s0/s1); terakhir ?shot=m
+    buka http://127.0.0.1:4330/scripts/render-beranda/?shot=d&layer=bg  lalu layer=qa&sc=0.55 dan layer=qs&sc=0.25 (urutan hover,
+    15 bingkai; sekaligus menulis a0/a1/s0/s1); terakhir ?shot=m. Latar (bg) tidak memuat token A sama sekali, jadi cukup
+    dirender ulang bila perangkat/lampu/kamera berubah, bukan bila pose A berubah
     (PNG + JSON otomatis ke scripts/render-beranda/out/), lalu  sh scripts/render-beranda/encode.sh
   Parameter: shot=d|m, layer=full|bg|a0|a1|s0|s1|qa|qs (lihat LAYER), spp=<sampel, default 96>, nosave=1, fit=1 (perkecil kanvas agar muat jendela).
   Semua tata letak ada di LAYOUT dan SHOTS di bawah; jalur gerak token A saat hover: LIFT / pose().
@@ -584,46 +585,61 @@ const FACT = { nvr, laptop, monitor, miniPC, keyboard, mouse, tablet, phone, dom
 // Urutan bingkai hover (sprite): qa = token A, qs = bayangannya. Merender NSEQ pose (u = 0..1) sekali jalan, lalu menyimpan
 //   bingkai pertama/terakhir penuh sebagai a0/a1 (atau s0/s1) + JSON kotaknya, dan bingkai tengah (1..NSEQ-2) dipotong ke kotak
 //   gabungan semua bingkai, diperkecil SC, dijajar mendatar -> hero-flatlay-d-q{a,s}-sprite.png + .json (kotak, n, sc).
-//   Parameter: n=<jumlah bingkai, default 13>, sc=<skala sprite, default 0.5>, sppm=<sampel bingkai tengah, default 48>.
+//   Parameter: n=<jumlah bingkai, default 15>, sc=<skala sprite, default 0.5>, sppm=<sampel bingkai tengah, default 48>.
 const LAYER = Q.get('layer') || 'full';
 const SEQ = LAYER === 'qa' || LAYER === 'qs';
 const KIND = SEQ ? LAYER[1] : LAYER[0];     // a | s | f(ull) | b(g)
-const NSEQ = +(Q.get('n') || 13), SC = +(Q.get('sc') || 0.5), SPPM = +(Q.get('sppm') || 48);
-// jalur gerak hover: pusat token naik LIFT cm sambil berputar pada sumbu mendatarnya sampai bidang huruf tegak lurus garis
-// pandang kamera (normal muka huruf menunjuk ke kamera), yaw ikut dikoreksi sedikit. Naik sedikit mendahului putaran.
-const LIFT = 24;
+const NSEQ = +(Q.get('n') || 15), SC = +(Q.get('sc') || 0.5), SPPM = +(Q.get('sppm') || 48);
+// jalur gerak hover. Diam: token REBAH di lantai, sejajar grid (yaw REST_YAW, sama seperti perangkat lain), jadi tampak
+// terpendekkan oleh kamera 44 derajat dan tebal/bevelnya terlihat di tepi dekat. Hover: pusat token naik LIFT cm (celah jelas
+// antara A dan bayangannya di lantai) sambil berputar pada sumbu mendatarnya sampai bidang huruf tegak lurus garis pandang
+// kamera (normal muka huruf menunjuk ke kamera), yaw berputar dari REST_YAW ke arah kamera dengan sedikit lewat lalu kembali
+// (YAW_SWING), sehingga bingkai tengah memperlihatkan sisi tebal huruf (benda padat berputar, bukan gambar yang ditarik).
+// Bingkai diambil merata (u = i/(n-1)); perlambatan (ease-out) diberikan saat diputar oleh assets/js/beranda-hero.js.
+const LIFT = 25, REST_YAW = 0, YAW_SWING = 9;
 let A, aRoot, aPivot, aBlob, POSE_END;
 const A_DEPTH = 8, A_Y0 = -0.7;
 function pose(u) {
-  const h = LIFT * (1 - Math.pow(1 - u, 1.6)), r = u * u * (3 - 2 * u) * 0.35 + u * 0.65;   // naik: ease-out; putar: hampir linear
-  aRoot.rotation.y = S.az * D2R + (POSE_END.yaw - S.az * D2R) * r;
+  const h = LIFT * (1 - Math.pow(1 - u, 1.35));               // naik sedikit mendahului putaran
+  const r = Math.pow(u, 1.12);                                  // putar berdiri: hampir linear, sedikit tertinggal
+  const k = u * u * (3 - 2 * u);
+  const yaw = REST_YAW * D2R + (POSE_END.yaw - REST_YAW * D2R) * k + YAW_SWING * D2R * Math.sin(Math.PI * k) * k;   // lewat sedikit, lalu mapan
+  aRoot.rotation.y = yaw;
   aPivot.position.y = A_Y0 + A_DEPTH / 2 + h;
   aPivot.rotation.x = POSE_END.pitch * r;
-  // bayangan kontak tetap di lantai: membesar + memudar saat token menjauh
-  aBlob.scale.setScalar(1 + 0.45 * u); aBlob.material.opacity = 0.5 - 0.36 * Math.pow(u, 0.8);
+  // bayangan kontak tetap di lantai: mengecil + memudar saat token menjauh (bayangan lampu utama melembut sendiri karena jarak)
+  aBlob.rotation.z = yaw; aBlob.scale.setScalar(1 - 0.38 * u); aBlob.material.opacity = 0.5 - 0.3 * Math.pow(u, 0.8);
 }
 async function build() {
   A = await tokenA(45, A_DEPTH);
-  // token A di tengah grid, diputar menghadap kamera supaya huruf terbaca utuh. Pivot di pusat token (putaran berdiri).
-  aRoot = new THREE.Group(); aRoot.position.set(4, 0, 14); aRoot.rotation.y = S.az * D2R;
+  // token A di tengah grid, rebah sejajar grid (REST_YAW). Pivot di pusat token (putaran berdiri).
+  aRoot = new THREE.Group(); aRoot.position.set(4, 0, 14); aRoot.rotation.y = REST_YAW * D2R;
   aPivot = new THREE.Group(); aRoot.add(aPivot); A.position.y = -A_DEPTH / 2; aPivot.add(A); scene.add(aRoot);
-  aBlob = blob(52, 48, 0.5); aBlob.position.set(4, 0.02, 14); aBlob.rotation.z = S.az * D2R; scene.add(aBlob);
+  aBlob = blob(52, 48, 0.5); aBlob.position.set(4, 0.02, 14); aBlob.rotation.z = REST_YAW * D2R; scene.add(aBlob);
   {   // pose akhir: normal muka huruf (sumbu +y lokal sebelum putaran) menunjuk tepat ke posisi kamera
     const c = new THREE.Vector3(4, A_Y0 + A_DEPTH / 2 + LIFT, 14), d = cam.position.clone().sub(c);
     POSE_END = { yaw: Math.atan2(d.x, d.z), pitch: Math.atan2(Math.hypot(d.x, d.z), d.y) };
     console.log('pose akhir: yaw', (POSE_END.yaw / D2R).toFixed(2), 'pitch', (POSE_END.pitch / D2R).toFixed(2));
   }
   pose(Q.has('u') ? +Q.get('u') : LAYER === 'a1' || LAYER === 's1' ? 1 : 0);   // u=<0..1>: pratinjau pose (mis. layer=full&u=1&nosave=1)
-  const devices = [];
+  const devices = [], blobs = [];
   for (const [name, x, z, ry, [bw, bd], round] of LAYOUT) {
     const o = FACT[name](); o.position.set(x, -(SINK[name] ?? 0.2), z); o.rotation.y = ry * D2R; scene.add(o);
     const b = blob(bw, bd, round ? 0.55 : 0.5, round); b.position.set(x, 0.02, z); b.rotation.z = ry * D2R; scene.add(b);
-    devices.push(o, b);
+    devices.push(o); blobs.push(b);
   }
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.ShadowMaterial({ color: '#2B1E6E', opacity: 0.3 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   if (LAYER === 'bg') { aRoot.visible = false; aBlob.visible = false; }
-  if (/^[as]/.test(KIND)) { scene.background = null; devices.forEach(o => (o.visible = false)); }
+  // lapisan transparan a*/s*: perangkat tidak digambar warnanya (sudah ada di latar), tetapi tetap ikut menutup (depth):
+  //   a* = hanya penutup kedalaman (bagian A di belakang perangkat yang lebih dekat ke kamera tidak tergambar);
+  //   s* = penerima bayangan saja (ShadowMaterial), jadi bayangan A yang terangkat jatuh di atas perangkat di dekatnya
+  //        (mis. switch), bukan tergambar "di lantai" menembus perangkat. Perangkat tidak melempar bayangan di lapisan ini.
+  if (/^[as]/.test(KIND)) {
+    scene.background = null; blobs.forEach(o => (o.visible = false));
+    const occ = KIND === 'a' ? new THREE.MeshBasicMaterial({ colorWrite: false }) : new THREE.ShadowMaterial({ color: '#2B1E6E', opacity: 0.3 });
+    devices.forEach(d => d.traverse(o => { if (o.isMesh) { o.material = occ; o.castShadow = false; o.receiveShadow = KIND === 's'; } }));
+  }
   if (KIND === 'a') { ground.visible = false; aBlob.visible = false; }
   if (KIND === 's') A.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.colorWrite = false; o.material.depthWrite = false; } });
 }
