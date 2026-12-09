@@ -9,15 +9,15 @@ from site_data import OFFICES, ORG_ID, SITE as _SITE, one_line, maps_link, org_f
 
 # Perjalanan Altora (urutan waktu, dari yang paling awal). Tautan opsional ke halaman portofolio yang ada.
 TIMELINE = [
-    ('2019', 'Awal mula', 'Richard Chandra Tjiang mulai mendalami software development, AI, dan IoT. Ia memenangkan banyak kompetisi skala nasional dan internasional, serta menerbitkan sejumlah jurnal akademik tentang AI dan software.', []),
-    ('2021', 'Jaringan di Balikpapan dan IKN', 'Pengadaan dan instalasi jaringan di Kota Balikpapan dan IKN.', []),
-    ('2024', 'Proyek besar pertama', 'Fakultas Farmasi Universitas Mulawarman: software custom dan absensi AI berbasis kamera.',
+    ('2019', 'Fondasi riset dan rekayasa', 'Tim Altora membangun keahlian di software development, AI, dan IoT. Karya tim meraih penghargaan di kompetisi tingkat nasional dan internasional, dan risetnya terbit di sejumlah jurnal akademik tentang AI dan software.', []),
+    ('2021', 'Infrastruktur jaringan Balikpapan dan IKN', 'Menangani pengadaan dan instalasi jaringan di Kota Balikpapan dan kawasan IKN.', []),
+    ('2024', 'Sistem terpadu untuk perguruan tinggi', 'Fakultas Farmasi Universitas Mulawarman mempercayakan software custom dan sistem absensi AI berbasis kamera kepada Altora.',
      [('Absensi AI', '/portofolio/smart-attendance-unmul'), ('Website Farmasi', '/portofolio/website-farmasi-unmul'), ('CCTV AI', '/portofolio/cctv-ai-farmasi-unmul')]),
-    ('Awal 2025', 'Pemerintah Kota Samarinda', 'Pengadaan hardware custom serta komputer dan kebutuhan kantor di 9 kelurahan Samarinda.', [('Kios mandiri kelurahan', '/portofolio/kios-mandiri-kelurahan')]),
-    ('Pertengahan 2025', 'Pemerintah Kabupaten Barito Utara', 'Kerja sama pengembangan aplikasi untuk Pemerintah Kabupaten Barito Utara.', []),
-    ('Akhir 2025', 'Riset dan R&D AI', 'Riset dan R&D AI, lalu mulai menerapkan AI di software klien.', []),
-    ('2026', 'ERP terintegrasi dengan Raphael', 'Banyak software ERP yang terintegrasi dengan Raphael, AI Assistant Altora.', []),
-    ('2026', 'Rumah Makan Nasi Padang Payakumbuah', 'Dipercaya untuk pengadaan dan instalasi infrastruktur serta keamanan Rumah Makan Nasi Padang Payakumbuah.', [('Lihat proyeknya', '/portofolio/rm-payakumbuah')]),
+    ('Awal 2025', 'Pemerintah Kota Samarinda', 'Pengadaan hardware custom, komputer, dan kebutuhan kantor untuk 9 kelurahan di Samarinda.', [('Kios mandiri kelurahan', '/portofolio/kios-mandiri-kelurahan')]),
+    ('Pertengahan 2025', 'Pemerintah Kabupaten Barito Utara', 'Kerja sama pengembangan aplikasi untuk Pemerintah Kabupaten Barito Utara, memperluas layanan ke luar Kalimantan Timur.', []),
+    ('Akhir 2025', 'Divisi riset dan pengembangan AI', 'Riset dan pengembangan AI secara internal, lalu menerapkannya langsung di software yang dipakai klien.', []),
+    ('2026', 'ERP dengan Raphael, AI Assistant Altora', 'Berbagai software ERP buatan Altora kini terintegrasi dengan Raphael, AI Assistant yang dikembangkan sendiri oleh Altora.', []),
+    ('2026', 'Rumah Makan Nasi Padang Payakumbuah', 'Kembali dipercaya menangani pengadaan dan instalasi infrastruktur serta sistem keamanan untuk Rumah Makan Nasi Padang Payakumbuah.', [('Lihat proyeknya', '/portofolio/rm-payakumbuah')]),
 ]
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -97,7 +97,7 @@ def build():
 <p>Selama lebih dari 6 tahun, Altora telah menyelesaikan lebih dari 50 proyek bersama 13 ahli in-house. Klien Altora antara lain Pemerintah Kota Samarinda, Universitas Mulawarman, Institut Teknologi Kalimantan, STT Migas Balikpapan, dan Diskominfosandi Kabupaten Barito Utara.</p>
 <p>Kontak: telepon/WhatsApp +62 851-9091-1170, email hello@altora.id, situs <a href="/">altora.id</a>. Halaman kota: <a href="/software-house-samarinda">software house Samarinda</a>, <a href="/software-house-balikpapan">software house Balikpapan</a>, dan <a href="/software-house-kalimantan-timur">software house Kalimantan Timur</a>.</p>
 <p><b>Diliput media.</b> Pendiri Altora, Richard Chandra Tjiang, menjadi pembicara talkshow &ldquo;Agentic Employee&rdquo; di IDE.IND Samarinda yang diliput sejumlah media. <a href="/liputan">Lihat liputan media</a>.</p></div></div></section>
-<section aria-labelledby="perjalananTitle" class="ab-sec tl-sec" id="perjalanan"><div class="ct-wrap"><div class="ab-head"><p class="eyebrow eyebrow-purple">Perjalanan Altora</p><h2 id="perjalananTitle">Dari riset sampai proyek pemerintahan</h2></div>
+<section aria-labelledby="perjalananTitle" class="ab-sec tl-sec" id="perjalanan"><div class="ct-wrap"><div class="ab-head"><p class="eyebrow eyebrow-purple">Perjalanan Altora</p><h2 id="perjalananTitle">Dari riset ke sistem yang dipakai instansi dan bisnis</h2></div>
 <ol class="tl">{timeline}</ol></div></section>
 <section class="ab-sec ab-stats-sec"><div class="ct-wrap"><div class="ts-stats">{stats}</div></div></section>
 <section class="ab-sec"><div class="ct-wrap"><div class="ab-head"><p class="eyebrow eyebrow-purple">Yang kami kerjakan</p><h2>Dari ide sampai aplikasi yang dipakai</h2><p class="ab-p">Layanan software, perangkat, dan dukungan IT, bisa diambil satu per satu atau digabung dalam satu proyek.</p></div>
