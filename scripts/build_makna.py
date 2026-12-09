@@ -4,7 +4,7 @@
 CSS: assets/css/makna.css (token dari unify.css)."""
 import re, pathlib
 
-MK_V = '4'
+MK_V = '5'
 root = pathlib.Path(__file__).resolve().parent.parent
 CSS_LINK = f'<link href="/assets/css/makna.css?v={MK_V}" rel="stylesheet"/>'
 

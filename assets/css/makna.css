@@ -30,3 +30,23 @@
 .mk-tile>span:last-child{margin-top:6px;font-size:.875rem;line-height:1.5;color:var(--mk-muted)}
 @media (max-width:980px){.mk-roots{grid-template-columns:repeat(2,1fr)}.mk-tiles{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.mk-roots{grid-template-columns:1fr}.mk-tiles{grid-template-columns:repeat(2,1fr);gap:10px}.mk-tile{padding:16px 14px 18px}}
+
+/* Perjalanan Altora: timeline vertikal di /about (token brand: ink #10224F, aksen #7C5CE8, border #E9E5F6, tint #F3F0FD) */
+.tl{--tl-ink:#10224F;--tl-muted:#5A6785;--tl-line:#E9E5F6;--tl-acc:#7C5CE8;--tl-tint:#F3F0FD;position:relative;list-style:none;margin:clamp(28px,4vw,48px) auto 0;padding:0;max-width:880px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.tl:before{content:"";position:absolute;top:8px;bottom:8px;left:7px;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--tl-line),#CFC3F5 12%,#CFC3F5 88%,var(--tl-line))}
+.tl-item{position:relative;display:grid;gap:6px;padding:0 0 clamp(24px,3.5vw,36px) 40px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item:before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:var(--tl-acc);border:3px solid #fff;box-shadow:0 0 0 2px var(--tl-acc),0 0 0 6px var(--tl-tint)}
+.tl-year{align-self:start;justify-self:start;padding:4px 12px;border-radius:999px;background:var(--tl-tint);color:#5B3FC4;font-size:.8125rem;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tl-body h3{margin:0;color:var(--tl-ink);font-size:1.125rem;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.tl-body p{margin:6px 0 0;max-width:62ch;color:var(--tl-muted);font-size:.9375rem;line-height:1.65;text-wrap:pretty}
+.tl-body .tl-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.tl-links a{display:inline-flex;align-items:center;min-height:32px;color:#5B3FC4;font-size:.875rem;font-weight:700;text-decoration:none}
+.tl-links a:hover{text-decoration:underline}
+.tl-links a:focus-visible{outline:2px solid var(--tl-acc);outline-offset:2px;border-radius:6px}
+@media(min-width:900px){
+  .tl:before{left:150px}
+  .tl-item{grid-template-columns:128px 1fr;column-gap:56px;padding-left:0;align-items:start}
+  .tl-item:before{left:143px;top:6px}
+  .tl-year{justify-self:end;background:none;padding:2px 0;font-size:1rem;color:var(--tl-ink)}
+}

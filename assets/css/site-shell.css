@@ -41,6 +41,9 @@ html body header.universal-shell.nav-wrap{position:sticky;top:0;z-index:80;margi
   border:0;border-bottom:1px solid #E9E5F6;box-shadow:none;
   transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 html body header.universal-shell.nav-wrap::before{content:none!important;display:none!important}
+/* Saat di-scroll (.stuck) .nav lama (pil putih + bayangan, styles.css) tidak boleh muncul hanya di tengah: latar & bayangan ada di header selebar layar */
+html body header.universal-shell.nav-wrap.stuck{background:rgba(255,255,255,.94);box-shadow:0 10px 30px -22px rgba(43,30,110,.35)}
+html body header.universal-shell.nav-wrap .nav,html body header.universal-shell.nav-wrap.stuck .nav{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body .universal-shell .nav{display:flex;align-items:stretch;gap:0;width:100%;max-width:1320px;min-height:64px;margin:0 auto;padding:0 24px;
   border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 html body .universal-shell .brand{display:flex;align-items:center;gap:8px;flex:none;margin-right:28px;font-size:1.2rem;font-weight:800;letter-spacing:.02em;color:#10224F;border-radius:10px}

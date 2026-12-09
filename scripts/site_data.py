@@ -201,7 +201,32 @@ def map_html(o=None):
 
 
 # FAQ entitas di beranda (HTML statis + FAQPage). Jawaban ditulis sebagai kalimat lengkap yang bisa dikutip mesin AI.
+# FAQ yang dipakai beranda (tampilan + FAQPage schema): pertanyaan calon klien, bukan info alamat (sudah ada di footer).
 HOME_FAQ = [
+    ('Saya belum tahu fitur apa yang dibutuhkan. Bisa mulai dari mana?',
+     'Tidak masalah. Ceritakan dulu masalah dan alur kerja Anda saat ini. Di diskusi awal yang gratis, kami bantu memetakan kebutuhan, '
+     'menyarankan solusi yang paling masuk akal, lalu mengirim penawaran tertulis setelah ruang lingkupnya jelas.'),
+    ('Apakah Altora bisa melanjutkan atau menghubungkan sistem yang sudah ada?',
+     'Bisa. Kami cek dulu sistem yang berjalan, lalu memutuskan bersama Anda: diperbaiki, dikembangkan, atau dihubungkan dengan aplikasi baru '
+     'lewat integrasi data, supaya pekerjaan yang sudah ada tidak terbuang.'),
+    ('Berapa lama pembuatan aplikasi custom?',
+     'Tergantung ruang lingkupnya. Proyek kami pecah menjadi tahap-tahap kecil yang bisa dicoba lebih awal, dan jadwal tiap tahap '
+     'tertulis di penawaran sebelum pekerjaan dimulai.'),
+    ('Siapa yang memegang source code dan data aplikasi?',
+     'Kepemilikan source code, data, dan akses server dituliskan dengan jelas di kontrak sebelum proyek dimulai, jadi Anda tahu persis apa yang Anda terima di akhir proyek.'),
+    ('Bisakah software dan perangkatnya dikerjakan sekaligus?',
+     'Bisa. Selain aplikasi, kami menyiapkan dan memasang perangkat yang menjalankannya, seperti jaringan, CCTV, server rack, GPS tracker, dan kit Starlink, '
+     'jadi Anda cukup berurusan dengan satu tim.'),
+    ('Apakah Altora melayani instansi pemerintah?',
+     'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.'),
+    ('Apakah bisa dikerjakan untuk klien di luar Kalimantan Timur?',
+     'Bisa. Pekerjaan lapangan kami tangani langsung di Kalimantan Timur, sedangkan pengembangan software bisa dikerjakan jarak jauh untuk klien di seluruh Indonesia.'),
+    ('Bagaimana pendampingan setelah proyek selesai?',
+     'Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh, serta kunjungan ke lokasi bila perlu, sesuai kontrak.'),
+]
+
+# Pertanyaan identitas perusahaan: tidak ditampilkan di beranda, tetap dipakai llms.txt agar mesin AI mendapat fakta dasar.
+ORG_FAQ = [
     ('Apa itu Altora?',
      'Altora Indonesia (Altora) adalah software house dan penyedia solusi teknologi asal Kalimantan Timur yang berdiri sejak 2019 dan berkantor pusat di Balikpapan. '
      'Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat. '
@@ -209,20 +234,4 @@ HOME_FAQ = [
     ('Di mana kantor Altora?',
      'Kantor pusat Altora Indonesia di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur. '
      'Cabang di Samarinda (Jl. Dayak ASB, Bukuan, Kec. Palaran) dan di Bekasi (Kaliabang Tengah, Bekasi Utara, Jawa Barat). Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.'),
-    ('Apakah Altora software house di Samarinda?',
-     'Ya. Altora Indonesia punya kantor cabang di Samarinda (Jl. Dayak ASB, Bukuan, Palaran), dengan kantor pusat di Balikpapan. '
-     'Klien kami di Samarinda antara lain Pemerintah Kota Samarinda dan Universitas Mulawarman.'),
-    ('Apakah Altora juga melayani Balikpapan dan kota lain di Kalimantan Timur?',
-     'Ya. Balikpapan dilayani langsung dari kantor pusat kami di Balikpapan Utara, Samarinda dari cabang Samarinda, dan kabupaten/kota lain di Kalimantan Timur (Bontang, Kutai Kartanegara, Kutai Timur, Berau, Paser, '
-     'Penajam Paser Utara, IKN, dan lainnya) dilayani dari kantor terdekat. Software juga dikerjakan jarak jauh untuk klien di seluruh Indonesia.'),
-    ('Layanan apa saja yang dikerjakan Altora?',
-     'Software custom, aplikasi web dan mobile, website, SEO, AI (analitik CCTV, pengenalan wajah), IoT, tracking armada, serta pengadaan dan pemasangan perangkat '
-     'seperti CCTV, jaringan, server rack, GPS tracker, dan kit Starlink untuk perusahaan dan instansi di Kalimantan Timur. '
-     'Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus Samarinda.'),
-    ('Apakah Altora bisa melayani pengadaan instansi pemerintah?',
-     'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.'),
-    ('Bagaimana cara memulai proyek dengan Altora?',
-     'Hubungi kami lewat WhatsApp +62 851-9091-1170 atau form konsultasi. Diskusi awal gratis; setelah kebutuhan jelas, kami kirim penawaran tertulis.'),
-    ('Bagaimana pendampingan setelah proyek selesai?',
-     'Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh, serta kunjungan ke lokasi bila perlu, sesuai kontrak.'),
 ]

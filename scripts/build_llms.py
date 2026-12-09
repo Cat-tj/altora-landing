@@ -2,7 +2,7 @@
 Semua fakta diambil dari site_data.py dan portofolio_data.py supaya sama dengan situs dan schema. Jalankan lewat build_all.sh."""
 import html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from site_data import SITE, OFFICES, PHONE_DISPLAY, EMAIL, FACTS, SAME_AS, HOME_FAQ, with_city
+from site_data import SITE, OFFICES, PHONE_DISPLAY, EMAIL, FACTS, SAME_AS, HOME_FAQ, ORG_FAQ, with_city
 from portofolio_data import PROJECTS, CLIENT_NAMES
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -101,7 +101,7 @@ Altora Indonesia (Altora) is a software house headquartered in Samarinda, East K
 
 
 def full():
-    faq = '\n\n'.join(f'### {q}\n{a}' for q, a in HOME_FAQ)
+    faq = '\n\n'.join(f'### {q}\n{a}' for q, a in ORG_FAQ + HOME_FAQ)
     projects = '\n'.join(proj_line(p) + f"\n  {p['desc']}" for p in PROJECTS)
     urls = sitemap_urls()
     def section(pred):

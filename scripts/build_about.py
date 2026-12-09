@@ -5,7 +5,20 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_area import shell, SITE, WA
 from build_trust import STATS
 from build_makna import makna_html, CSS_LINK as MAKNA_CSS
-from site_data import OFFICES, ORG_ID, SITE as _SITE, one_line, maps_link, org_full, office_node, map_html, HOME_FAQ, person_node
+from site_data import OFFICES, ORG_ID, SITE as _SITE, one_line, maps_link, org_full, office_node, map_html, HOME_FAQ, ORG_FAQ, person_node
+
+# Perjalanan Altora (urutan waktu, dari yang paling awal). Tautan opsional ke halaman portofolio yang ada.
+TIMELINE = [
+    ('2019', 'Awal mula', 'Richard Chandra Tjiang mulai mendalami software development, AI, dan IoT. Ia memenangkan banyak kompetisi skala nasional dan internasional, serta menerbitkan sejumlah jurnal akademik tentang AI dan software.', []),
+    ('2021', 'Jaringan di Balikpapan dan IKN', 'Pengadaan dan instalasi jaringan di Kota Balikpapan dan IKN.', []),
+    ('2024', 'Proyek besar pertama', 'Fakultas Farmasi Universitas Mulawarman: software custom dan absensi AI berbasis kamera.',
+     [('Absensi AI', '/portofolio/smart-attendance-unmul'), ('Website Farmasi', '/portofolio/website-farmasi-unmul'), ('CCTV AI', '/portofolio/cctv-ai-farmasi-unmul')]),
+    ('Awal 2025', 'Pemerintah Kota Samarinda', 'Pengadaan hardware custom serta komputer dan kebutuhan kantor di 9 kelurahan Samarinda.', [('Kios mandiri kelurahan', '/portofolio/kios-mandiri-kelurahan')]),
+    ('Pertengahan 2025', 'Pemerintah Kabupaten Barito Utara', 'Kerja sama pengembangan aplikasi untuk Pemerintah Kabupaten Barito Utara.', []),
+    ('Akhir 2025', 'Riset dan R&D AI', 'Riset dan R&D AI, lalu mulai menerapkan AI di software klien.', []),
+    ('2026', 'ERP terintegrasi dengan Raphael', 'Banyak software ERP yang terintegrasi dengan Raphael, AI Assistant Altora.', []),
+    ('2026', 'Rumah Makan Nasi Padang Payakumbuah', 'Dipercaya untuk pengadaan dan instalasi infrastruktur serta keamanan Rumah Makan Nasi Padang Payakumbuah.', [('Lihat proyeknya', '/portofolio/rm-payakumbuah')]),
+]
 
 root = pathlib.Path(__file__).resolve().parent.parent
 e = lambda t: html.escape(str(t), quote=True)
@@ -58,6 +71,8 @@ def build():
     stats = ''.join(f'<div><b>{e(v)}</b><span>{e(k)}</span></div>' for v, k, *_ in STATS)
     work = ''.join(f'<article class="ab-div"><span class="ab-div-ico">{ico(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
                    '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in pts) + '</ul></article>' for t, d, i, pts in WORK)
+    timeline = ''.join(f'<li class="tl-item"><span class="tl-year">{e(y)}</span><div class="tl-body"><h3>{e(t)}</h3><p>{e(d)}</p>'
+                       + (('<p class="tl-links">' + ''.join(f'<a href="{u}">{e(n)} →</a>' for n, u in L) + '</p>') if L else '') + '</div></li>' for y, t, d, L in TIMELINE)
     steps = ''.join(f'<li><span class="ab-tl-year">{n}</span><div><b>{e(t)}</b><p>{e(d)}</p></div></li>' for n, (t, d) in enumerate(STEPS, 1))
     values = ''.join(f'<div><b>{e(t)}</b><p>{e(d)}</p></div>' for t, d in VALUES)
     apps = ''.join(f'<a class="ab-app" href="/aplikasi/{k}"><span class="ab-app-pic"><img alt="{e(n)}" loading="lazy" src="/assets/img/apps/{im}.webp"/></span><b>{e(n)}</b><span>{e(d)}</span></a>' for k, n, d, im in APPS)
@@ -65,7 +80,7 @@ def build():
     collage = ''.join(f'<figure class="ap2-shot ab-c{i}"><div class="ap2-bar"><i></i><i></i><i></i></div><img alt="" {"" if i == 1 else "loading=lazy "}src="{u}"/></figure>' for i, u in enumerate(COLLAGE, 1))
     offices = ''.join(f'<a class="ab-office" href="{e(maps_link(o))}" rel="noopener" target="_blank"><span class="ab-office-ico">{ico("pin")}</span>'
                       f'<span><small>{"Kantor pusat" if o["hq"] else "Cabang"}</small><b>{e(o["label"])}</b><span>{e(one_line(o))}</span><em>Buka di Google Maps →</em></span></a>' for o in OFFICES)
-    faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in HOME_FAQ[:4])
+    faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in ORG_FAQ + HOME_FAQ[:2])
     msg = 'Halo Altora, saya ingin berdiskusi tentang kebutuhan software, website, atau SEO.'
     body = f'''<main class="ct-page ab-page">
 <section class="ab-hero"><div class="ct-wrap ab-hero-grid">
@@ -82,9 +97,8 @@ def build():
 <p>Selama lebih dari 6 tahun, Altora telah menyelesaikan lebih dari 50 proyek bersama 13 ahli in-house. Klien Altora antara lain Pemerintah Kota Samarinda, Universitas Mulawarman, Institut Teknologi Kalimantan, STT Migas Balikpapan, dan Diskominfosandi Kabupaten Barito Utara.</p>
 <p>Kontak: telepon/WhatsApp +62 851-9091-1170, email hello@altora.id, situs <a href="/">altora.id</a>. Halaman kota: <a href="/software-house-samarinda">software house Samarinda</a>, <a href="/software-house-balikpapan">software house Balikpapan</a>, dan <a href="/software-house-kalimantan-timur">software house Kalimantan Timur</a>.</p>
 <p><b>Diliput media.</b> Pendiri Altora, Richard Chandra Tjiang, menjadi pembicara talkshow &ldquo;Agentic Employee&rdquo; di IDE.IND Samarinda yang diliput sejumlah media. <a href="/liputan">Lihat liputan media</a>.</p></div></div></section>
-<section class="ab-sec" id="fakta"><div class="ct-wrap ab-facts"><div><p class="eyebrow eyebrow-purple">Ringkas untuk dikutip</p><h2>Altora dalam angka &amp; fakta</h2>
-<p class="ab-p">Data resmi perusahaan. Bila Anda menulis tentang Altora, silakan kutip dari sini.</p></div>
-<dl class="ab-kv">{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in FAKTA)}</dl></div></section>
+<section aria-labelledby="perjalananTitle" class="ab-sec tl-sec" id="perjalanan"><div class="ct-wrap"><div class="ab-head"><p class="eyebrow eyebrow-purple">Perjalanan Altora</p><h2 id="perjalananTitle">Dari riset sampai proyek pemerintahan</h2></div>
+<ol class="tl">{timeline}</ol></div></section>
 <section class="ab-sec ab-stats-sec"><div class="ct-wrap"><div class="ts-stats">{stats}</div></div></section>
 <section class="ab-sec"><div class="ct-wrap"><div class="ab-head"><p class="eyebrow eyebrow-purple">Yang kami kerjakan</p><h2>Dari ide sampai aplikasi yang dipakai</h2><p class="ab-p">Layanan software, perangkat, dan dukungan IT, bisa diambil satu per satu atau digabung dalam satu proyek.</p></div>
 <div class="ab-svcs">{svcs}</div></div></section>

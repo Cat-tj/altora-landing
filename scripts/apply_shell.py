@@ -8,7 +8,7 @@ footer = (root / 'partials/footer.html').read_text(encoding='utf-8').strip()
 skip = ('id/', 'admin/', 'leads/', 'outreach/', 'design/', 'partials/', 'ops/', 'dist/', 'node_modules/', 'scripts/')
 # versi site-shell.css (gaya menu atas & footer) disamakan di semua halaman; naikkan saat site-shell.css berubah
 SHELL_JS = '/assets/js/site-shell.js?v=20261209d'
-SHELL_CSS = '/assets/css/site-shell.css?v=20261209-bar3'
+SHELL_CSS = '/assets/css/site-shell.css?v=20261210-bar4'
 
 def section_of(rel):
     route = '/' + rel[:-5]  # buang .html

@@ -31,9 +31,9 @@ PATHS = [
     ('chat', 'Sebelum mulai', 'Sedang mempertimbangkan bekerja sama dengan Altora.', ['Pertanyaan layanan', 'Diskusi kebutuhan', 'Integrasi dengan sistem lama', 'Penawaran'],
      'Mulai konsultasi', wa('Halo Altora, saya ingin konsultasi sebelum mulai.'), 'sp-purple'),
     ('tool', 'Sudah jadi klien', 'Ada kendala teknis atau pertanyaan pemakaian.', ['Aplikasi atau website bermasalah', 'Perlu bantuan ke lokasi', 'Tambah pengguna atau fitur', 'Perawatan berkala'],
-     'Laporkan kendala', '#tiket', 'sp-green'),
+     'Laporkan kendala', '#tiket', 'sp-purple'),
     ('book', 'Informasi layanan', 'Ingin melihat layanan dan aplikasi kami.', ['Halaman layanan', 'Aplikasi buatan Altora', 'Artikel & panduan', 'Area layanan'],
-     'Lihat layanan', '/services', 'sp-blue'),
+     'Lihat layanan', '/services', 'sp-purple'),
 ]
 PREP = [('box', 'Aplikasi atau website', 'Aplikasi, fitur, atau halaman yang bermasalah.'), ('pin', 'Lokasi', 'Kantor atau cabang tempat masalah terjadi.'),
         ('target', 'Yang diharapkan', 'Apa yang seharusnya terjadi.'), ('image', 'Yang terjadi', 'Ceritakan, sertakan foto atau screenshot bila ada.')]
@@ -59,8 +59,8 @@ FORM = '''<form class="inquiry-form ct-form sp-form" data-ticket-form="" novalid
 def build():
     paths = ''.join(f'<article class="sp-path {cls}"><span class="sp-path-ico">{ico(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p>'
                     '<ul class="sp-check">' + ''.join(f'<li>{e(x)}</li>' for x in pts) + '</ul>'
-                    f'<a class="btn btn-secondary" href="{e(href)}"' + (' rel="noopener" target="_blank"' if href.startswith('http') else '') + f'>{e(cta)} →</a></article>'
-                    for i, t, d, pts, cta, href, cls in PATHS)
+                    f'<a class="btn {"btn-purple" if n == 0 else "btn-secondary"}" href="{e(href)}"' + (' rel="noopener" target="_blank"' if href.startswith('http') else '') + f'>{e(cta)} →</a></article>'
+                    for n, (i, t, d, pts, cta, href, cls) in enumerate(PATHS))
     prep = ''.join(f'<li><span class="sp-mini-ico">{ico(i)}</span><div><b>{e(t)}</b><p>{e(d)}</p></div></li>' for i, t, d in PREP)
     flow = ''.join(f'<li><span class="sp-flow-ico">{ico(i)}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for i, t, d in FLOW)
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)

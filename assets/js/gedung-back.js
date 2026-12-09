@@ -65,7 +65,7 @@
     'opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s';
   btn.addEventListener('click', go);
   // tombol hanya muncul saat menggulir ke atas supaya tidak menutupi isi halaman; di HP ringkas (ikon saja, 44px) di dalam area aman
-  var small = matchMedia('(max-width:760px)'), lastY = scrollY, up = false;
+  var small = matchMedia('(max-width:760px)'), lastY = scrollY, up = false, idleT = 0;
   function fit() {
     var m = small.matches, lab = btn.querySelector('span');
     lab.style.cssText = m ? 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap' : '';
@@ -74,7 +74,7 @@
     btn.style.padding = m ? '0' : '10px 16px'; btn.style.width = m ? '44px' : 'auto';
   }
   function vis() {
-    var y = scrollY; if (Math.abs(y - lastY) > 6) { up = y < lastY; lastY = y; }
+    var y = scrollY; if (Math.abs(y - lastY) > 6) { up = y < lastY; lastY = y; clearTimeout(idleT); idleT = setTimeout(function () { up = false; vis(); }, 2200); }   // hilang lagi saat berhenti menggulir
     var on = y > innerHeight * 0.6 && innerHeight + y < document.documentElement.scrollHeight - 140;   // tidak menutupi tautan footer
     if (!up) on = false;                                               // hanya saat menggulir ke atas: tidak menutupi isi saat membaca
     btn.style.opacity = on ? 1 : 0; btn.style.transform = on ? 'none' : 'translateY(12px)'; btn.style.pointerEvents = on ? 'auto' : 'none';
