@@ -16,3 +16,6 @@ scripts/.indexnow_state.json
 
 # render offline hero konsep beranda (PNG mentah; WebP hasilnya di assets/img/beranda/)
 scripts/render-beranda/out/
+
+# cache CLI cf (berisi ID/nama akun Cloudflare) - jangan di-commit, tidak ikut dist/
+.cloudflare/
