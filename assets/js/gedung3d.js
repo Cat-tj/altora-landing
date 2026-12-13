@@ -44,9 +44,11 @@ async function init() {
   const coverEl = root.querySelector('[data-gd-cover]');              // hero beranda = isi layar proyektor
   const mobile = innerWidth < 900;
   if (mobile) root.classList.add('gd-m');
-  // tingkat kualitas HP/tablet (layar sempit atau layar sentuh); desktop tetap kualitas penuh seperti semula.
+  // tingkat kualitas HP/tablet (layar sempit atau layar sentuh); desktop tetap material & detail penuh.
   // LOW: resolusi s.d. 1,6x (dinamis turun ke 1,2x), bayangan dirender sekali lalu dibekukan, material Lambert tanpa peta
   // lingkungan PMREM, perabot digabung per warna, objek bergerak lebih sedikit, latar menu tanpa blur, 30 fps saat diam.
+  // Desktop: anggaran piksel kanvas (PX_BUDGET) + resolusi dinamis (dynDesk), bayangan juga dibekukan (objek kecil yang
+  // bergerak tanpa bayangan), dan dikunci 30 fps bila 60 fps tidak sanggup dijaga di resolusi 1x (ritme frame rata).
   const LOW = !/[?&]gdhq/.test(location.search) && (mobile || matchMedia('(pointer:coarse)').matches);   // ?gdhq: paksa kualitas desktop (pembanding)
 
   // ── ukuran gedung (meter) ──
@@ -60,13 +62,19 @@ async function init() {
   const BG = 0xFBF9FE;
   const gl = new THREE.WebGLRenderer({ antialias: true });
   const PR_LOW = Math.min(devicePixelRatio, 1.6);
-  let PR = LOW ? PR_LOW : Math.min(devicePixelRatio, 1.75);
+  // desktop: biaya frame ~ jumlah piksel kanvas (M1, 1440x900 @1,75x = 4 juta piksel -> ~20 fps). Rasio piksel awal dibatasi
+  // anggaran piksel; dynDesk() menurunkannya bila tetap lambat. Batas bawah 1x (lebih rendah hanya bila sudah dikunci 30 fps).
+  const PR_TOP = Math.min(devicePixelRatio, 1.75), PR_FLOOR = Math.min(1, PR_TOP), PX_BUDGET = 3e6;
+  let pxBudget = PX_BUDGET, prFloor = PR_FLOOR;
+  const prDesk = (w, h) => Math.max(prFloor, Math.min(PR_TOP, Math.sqrt(pxBudget / (w * h))));
+  let PR = LOW ? PR_LOW : prDesk(document.documentElement.clientWidth || innerWidth, innerHeight);
   gl.setPixelRatio(PR);
   gl.setClearColor(BG, 1);
   gl.shadowMap.enabled = true;
   gl.shadowMap.type = LOW ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
-  if (LOW) gl.shadowMap.autoUpdate = false;                          // HP: peta bayangan hanya dirender ulang bila ada yang berubah (shadowDirty)
+  gl.shadowMap.autoUpdate = false;                                   // peta bayangan hanya dirender ulang bila ada yang berubah (shadowDirty), HP & desktop
   let shadowDirty = true;
+  gl.domElement.addEventListener('webglcontextrestored', () => { shadowDirty = true; });   // konteks pulih: isi peta bayangan hilang, render ulang
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = 1.05;
   gl.outputColorSpace = THREE.SRGBColorSpace;
@@ -93,6 +101,10 @@ async function init() {
   const BLUR = 0.1;                                                    // kekuatan blur latar di menu lantai (1 = penuh); 10% = sedikit lembut
   function renderScene() {
     if (LOW || blurK < 0.02) { gl.render(scene, camera); return; }   // HP: latar menu tidak diburamkan (blur 10% nyaris tak terlihat, biayanya 2x render)
+    if (gl.shadowMap.needsUpdate) {                                      // 0) peta bayangan (beku) diisi semua layer (gedung + kota): render 1 piksel.
+      gl.setScissorTest(true); gl.setScissor(0, 0, 1, 1);                //    Pass 1/4 di bawah hanya memuat satu layer, padahal pemberi bayangan ikut layer kamera
+      gl.render(scene, camera); gl.setScissorTest(false);
+    }
     camera.layers.set(0);                                                // 1) latar tanpa gedung -> tekstur setengah resolusi
     gl.setRenderTarget(rtA); gl.render(scene, camera);
     quad.material = blurMat;
@@ -627,7 +639,7 @@ async function init() {
       const geo = new THREE.ExtrudeGeometry(SVGLoader.createShapes(pth), { depth: ribbon ? 150 : 110, bevelEnabled: true, bevelThickness: 14, bevelSize: 10, bevelSegments: 2, curveSegments: 6 });
       if (ribbon) geo.translate(0, 0, -20);                                     // pita sedikit lebih tebal di depan & belakang
       geo.computeBoundingBox(); all.union(geo.boundingBox);
-      const m = new THREE.Mesh(geo, ribbon ? signMat : logoNavy); m.castShadow = !LOW; return m;   // HP: logo berayun tidak membuat bayangan (bayangan dibekukan)
+      const m = new THREE.Mesh(geo, ribbon ? signMat : logoNavy); m.castShadow = false; return m;   // logo berayun tidak membuat bayangan (bayangan dibekukan, HP & desktop)
     });
     const c = all.getCenter(new THREE.Vector3()), size = all.getSize(new THREE.Vector3());
     const sc = 30 / Math.max(size.x, size.y);
@@ -1016,12 +1028,16 @@ async function init() {
   const halo = new THREE.Mesh(new THREE.CircleGeometry(30, 40), new THREE.MeshBasicMaterial({ color: 0xFFE9A8, transparent: true, opacity: 0.25, fog: false, depthWrite: false }));
   halo.position.z = -0.5; orb.add(halo);
   orb.position.set(5, 150, -250); scene.add(orb);
-  const CYCLE = [7, 12, 17.9, 22];
+  const CYCLE = [7, 12, 17.9, 22];                                       // pagi, siang, senja, malam
+  // klik matahari/bulan: maju melingkar mulai suasana sesudah jam sekarang (lewat 22 -> 7); setelah keempatnya tampil -> jam asli
+  let skyIdx = -1, skySteps = 0;
   function nextSky() {
-    const d = new Date(), cur = skyHour !== null ? skyHour : d.getHours() + d.getMinutes() / 60;
-    if (skyHour !== null && skyHour === CYCLE[CYCLE.length - 1]) skyHour = null;      // setelah malam kembali ke jam asli
-    else skyHour = CYCLE.find(x => x > cur + 0.1) ?? CYCLE[0];
-    applySky();
+    if (skyHour === null) {
+      const d = new Date(), cur = d.getHours() + d.getMinutes() / 60;
+      skyIdx = CYCLE.findIndex(x => x > cur + 0.1); if (skyIdx < 0) skyIdx = 0; skySteps = 1;
+    } else if (skySteps >= CYCLE.length) { skyHour = null; applySky(); return; }
+    else { skyIdx = (skyIdx + 1) % CYCLE.length; skySteps++; }
+    skyHour = CYCLE[skyIdx]; applySky();                                  // applySky menandai bayangan untuk dirender ulang
   }
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   gl.domElement.addEventListener('click', e => {
@@ -1058,11 +1074,14 @@ async function init() {
     g.scale.setScalar(1.6);
     scene.add(g); birds.push({ g, wl, wr, off: i * 0.55, r: 55 + (i % 3) * 6, y: 62 + (i % 4) * 3, ph: i * 1.3 });
   }
+  let cloudT = 0;
   function animateSky(now) {
     const sec = now / 1000;
     orb.lookAt(camera.position);
     logo3d.rotation.y = Math.sin(sec * 0.6) * 0.4;                         // logo berayun pelan supaya bentuk 3D-nya terlihat
-    clouds.forEach(c => { c.g.position.x += c.speed * 0.016; if (c.g.position.x > 260) c.g.position.x = -260; });
+    // awan: HP per frame (seperti semula); desktop per waktu (sama dengan 60 fps, tidak melambat saat dikunci 30 / cepat di 144 Hz)
+    const cs = LOW ? 0.016 : 0.96 * Math.min(0.1, cloudT ? (now - cloudT) / 1000 : 1 / 60); cloudT = now;
+    clouds.forEach(c => { c.g.position.x += c.speed * cs; if (c.g.position.x > 260) c.g.position.x = -260; });
     cloudMat.color.setRGB(1 - night.v * 0.62, 1 - night.v * 0.6, 1 - night.v * 0.45);
     birds.forEach(b => {
       const a = sec * 0.18 + b.off;
@@ -1167,14 +1186,20 @@ async function init() {
 
   // ── tinggi adegan & ukuran layar ──
   let ready = false;
+  const rtFit = () => { const ds = gl.getDrawingBufferSize(new THREE.Vector2()); rtA.setSize(Math.ceil(ds.x / 2), Math.ceil(ds.y / 2)); rtB.setSize(Math.ceil(ds.x / 2), Math.ceil(ds.y / 2)); };
   function resize() {
     VW = document.documentElement.clientWidth || innerWidth; VH = innerHeight;
     if (VW < 2 || VH < 2) return;                                          // tab tersembunyi / belum punya ukuran: tunggu
     Z = parseFloat(getComputedStyle(document.body).zoom) || 1;               // situs memakai zoom .9 di desktop
     const cw = VW / Z, ch = VH / Z;                                          // ukuran dalam px CSS halaman
     root.style.setProperty('--vhp', ch + 'px');
-    gl.setSize(VW, VH, false);
-    { const ds = gl.getDrawingBufferSize(new THREE.Vector2()); rtA.setSize(Math.ceil(ds.x / 2), Math.ceil(ds.y / 2)); rtB.setSize(Math.ceil(ds.x / 2), Math.ceil(ds.y / 2)); }
+    if (LOW) gl.setSize(VW, VH, false);
+    else {                                                                 // desktop: rasio piksel mengikuti anggaran piksel; layar konten berubah ukuran -> bayangan baru
+      PR = prDesk(VW, VH);
+      const s = gl.getSize(new THREE.Vector2());                           // kanvas hanya diubah bila ukuran/rasio berubah (mengubahnya = kanvas kosong)
+      if (s.x !== VW || s.y !== VH || gl.getPixelRatio() !== PR) { gl.setDrawingBufferSize(VW, VH, PR); shadowDirty = true; drawNow = true; }   // frame berikutnya wajib digambar
+    }
+    rtFit();
     css.domElement.style.zoom = String(1 / Z);                               // lapisan 3D bekerja di px layar, tanpa zoom halaman
     css.setSize(VW, VH);
     camera.aspect = VW / VH; camera.updateProjectionMatrix();
@@ -1383,7 +1408,7 @@ async function init() {
   }
 
   const t0 = performance.now();
-  let skyTick = 0, drawn = 0, cssWas = false, posterOff = false, live = false, raf = 0;
+  let skyTick = 0, skyAt = 0, drawn = 0, cssWas = false, posterOff = false, live = false, raf = 0;
   let stopped = false;
   window.__gdStop = () => { stopped = true; };
   // jeda total saat tab tersembunyi; lanjut saat kembali
@@ -1393,7 +1418,7 @@ async function init() {
   // (ritme frame rata lebih terasa mulus daripada 35-45 fps yang tersendat).
   let dynT = 0, dynRaf = 0, dynDraw = 0, dynBusy = false, cap30 = false, prRecovered = false;
   function dynRes(now) {
-    if (!LOW) return;
+    if (!LOW) return dynDesk(now);
     if (!dynT) { dynT = now; dynRaf = 0; dynDraw = drawn; dynBusy = false; return; }
     dynRaf++; if (now < busyUntil || auto || visit) dynBusy = true;
     if (now - dynT < 2000) return;
@@ -1407,7 +1432,81 @@ async function init() {
     }
     dynT = now; dynRaf = 0; dynDraw = drawn; dynBusy = false;
   }
-  let lastDraw = 0, busyUntil = 0, lastRaf = 0, frameMs = 16, perfFrom = 0, perfDone = false, perfWin = 0, perfN = 0, perfLast = 0, perfLowRes = false;
+  // Desktop: resolusi dinamis + kunci 30 fps. Dinilai per jendela 1 detik selama gedung tampil (pemanasan 1,5 detik setelah hidup),
+  // dari rata-rata jarak antar-frame yang digambar tanpa 10% terpanjang (hentakan sesaat: unggah tekstur, GC). Biaya frame =
+  // durasi callback bila callback yang menahan frame (median >= 60% jarak frame), selain itu jarak frame itu sendiri.
+  // Model biaya: DYN_FIX ms + sebanding piksel kanvas (terukur di M1). Lambat 2 jendela berturut-turut (1 bila sangat lambat):
+  //  - bebas (60 fps): resolusi turun ke perkiraan muat 14,5 ms; bila 60 fps tak terjangkau di 1x -> kunci 30 fps dengan resolusi
+  //    perkiraan muat 27 ms (60 Hz; maks. anggaran awal, satu-satunya kemungkinan naik; turun paling jauh 0,6x piksel bila GPU yang
+  //    menahan). Kunci 30 fps tidak dilepas lagi: tidak naik-turun.
+  //  - dikunci 30 fps: resolusi turun bertahap (layar sangat besar boleh sampai 0,85x).
+  //  Penurunan yang tidak mempercepat (dibatasi CPU, bukan piksel): resolusi dikembalikan (bila belum pernah naik), lalu berhenti.
+  // "30 fps" = tiap rafN refresh layar (60 Hz: 2, 75: 2, 100: 3, 120: 4, 144: 5); ambang & target memakai periode itu (capMs).
+  const DYN_FIX = 4;                                                     // ms per frame yang tidak bergantung piksel
+  let dWin = 0, dLast = 0, dSlow = 0, dLock = false, dUp = false, dCut = null, liveAt = 0, prDirty = false, drawNow = false;
+  let rafMs = 1000 / 60, rafN = 2, skipAt = 0;                           // periode refresh layar (desktop), diukur saat ada rAF tanpa gambar
+  const dIv = [], dCb = [], dynLog = [], rafIv = [];
+  const capMs = () => rafN * rafMs;
+  function rafSample(d) {                                                // jarak rAF sesudah rAF tanpa gambar = kelipatan periode refresh:
+    if (d > 3 && d < 100) rafIv.push(d);                                 // terkecil kedua dari 8 sampel (rAF yang telat terbuang), 4-20 ms
+    if (rafIv.length >= 8) {                                            // (< 50 Hz dianggap 50 Hz). Salah ukur tetap aman: celah ~30 ms seperti semula
+      rafIv.sort((a, b) => a - b); rafMs = Math.min(20, Math.max(4, rafIv[1])); rafN = Math.round(32 / rafMs); rafIv.length = 0;
+    }
+  }
+  function deskSample(now, cb) {                                         // tiap frame desktop yang benar-benar digambar
+    if (dLock) return;                                                   // penilaian sudah berhenti: tidak perlu dicatat
+    if (dLast && now - dLast < 250) { dIv.push(now - dLast); dCb.push(cb); }   // jeda panjang (tab tersembunyi, di luar gedung) tidak dihitung
+    dLast = now;
+  }
+  function setPR(why, ft, cost) {                                        // anggaran baru; kanvas diubah tepat sebelum frame berikutnya digambar
+    prDirty = true; dWin = 0; dSlow = 0;                                 // (mengubah ukuran kanvas setelah menggambar = satu frame kosong)
+    dynLog.push({ t: Math.round(performance.now() - liveAt), why, ft: +ft.toFixed(1), cost: +cost.toFixed(1), PR: +prDesk(VW, VH).toFixed(3), cap30 });
+  }
+  function dynDesk(now) {
+    if (dLock || !on3d || now < liveAt + 1500) { dWin = 0; return; }
+    if (!dWin) { dWin = now; dIv.length = dCb.length = 0; return; }
+    if (now - dWin < 1000) return;
+    dWin = now;
+    const n = dIv.length, all = dIv.splice(0).sort((a, b) => a - b), iv = all.slice(0, Math.ceil(n * 0.9)), cbs = dCb.splice(0).sort((a, b) => a - b);
+    if (n < 8) return;                                                   // terlalu sedikit frame (jendela terputus)
+    const ft = iv.reduce((s, x) => s + x, 0) / iv.length, cbMed = cbs[n >> 1], hold = cbMed >= ft * 0.6;
+    const ftAll = all.reduce((s, x) => s + Math.min(x, 50), 0) / n;      // termasuk frame yang meleset (untuk ruang sisa)
+    const cost = hold ? cbMed : ft;
+    // lambat: jarak frame > 1,1x periode kunci (60 Hz: < ~27 fps) saat dikunci 30, < ~55 fps saat bebas; bila callback yang menahan
+    // dan sudah ada frame meleset, sisakan ruang >= 1,5 ms sebelum vsync (callback yang hanya menunggu vsync tanpa meleset tidak dihitung lambat)
+    const cm = capMs();
+    const slow = cap30 ? ft > cm * 1.095 || (hold && cbMed > cm - 1.8 && ftAll > cm + 0.7) : ft > 18.2 || (hold && cbMed > 15.2 && ftAll > 17);
+    if (dCut) {                                                          // penilaian pertama setelah resolusi turun (mode sama)
+      const c = dCut; dCut = null;
+      if (slow && c.cap30 === cap30 && cost > c.cost * 0.9) {
+        cap30 = true; dLock = true;
+        if (!dUp) { dUp = true; pxBudget = c.budget; }
+        return setPR('tanpa-efek', ft, cost);
+      }
+    }
+    dSlow = slow ? dSlow + 1 : 0;
+    if (!slow || (dSlow < 2 && ft < (cap30 ? cm * 1.5 : 25))) return;    // sangat lambat (60 Hz: < 20 / < 40 fps): langsung ditindak
+    const pix = gl.domElement.width * gl.domElement.height, perPx = Math.max(1e-9, (cost - DYN_FIX) / pix);
+    const fit = ms => (ms - DYN_FIX) / perPx, px = VW * VH, budget = pxBudget;
+    if (!cap30 && PR > PR_FLOOR + 0.01 && fit(14.5) >= px * PR_FLOOR * PR_FLOOR) {
+      pxBudget = Math.max(fit(14.5), pix * 0.36);                        // 60 fps masih terjangkau di >= 1x: resolusi turun (maks. 0,6x per langkah)
+      dCut = { cost, budget, cap30 };
+      return setPR('turun-60', ft, cost);
+    }
+    if (!cap30) {                                                        // 60 fps tidak terjangkau di 1x: kunci 30 fps
+      cap30 = true;
+      // target ~81% periode kunci (60 Hz: 27 ms). Bila GPU yang menahan, jarak frame terkuantisasi vsync (38 ms terbaca 50):
+      // perkiraan terlalu pesimis, jadi turun paling jauh ke 0,6x piksel; bila masih lambat, turun-30 melanjutkan
+      pxBudget = Math.min(PX_BUDGET, Math.max(fit(cm * 0.81), hold ? 0 : pix * 0.6));
+      if (pxBudget > pix) dUp = true;
+      return setPR('kunci-30', ft, cost);
+    }
+    if (px * PR_FLOOR * PR_FLOOR > PX_BUDGET) prFloor = Math.min(prFloor, 0.85 * PR_FLOOR);   // layar sangat besar: boleh sedikit di bawah 1x
+    pxBudget = pix * Math.max(0.5, Math.min(0.8, fit(cm * 0.81) / pix));
+    dCut = { cost, budget, cap30 };
+    setPR('turun-30', ft, cost);
+  }
+  let lastDraw = 0, busyUntil = 0, lastRaf = 0, frameMs = 16, perfFrom = 0, perfDone = false, perfWin = 0, perfN = 0, perfLast = 0, perfLowRes = false, perfDrawn = 0;
   ['scroll', 'wheel', 'touchmove'].forEach(ev => addEventListener(ev, () => { busyUntil = performance.now() + 500; }, { passive: true }));
   function loop(now = performance.now()) {
     raf = 0;
@@ -1420,7 +1519,10 @@ async function init() {
     // < 18 fps adegan dimatikan untuk kunjungan ini. Kunci lite 24 jam hanya bila tersendat di 2 kunjungan berbeda dalam 7 hari.
     if (ready && !perfDone) {
       if (!perfFrom) { perfFrom = now + 4000; perfWin = 0; }
-      else if (now > perfFrom) {
+      // desktop: yang dihitung frame yang digambar (bisa dikunci 30 fps), bukan rAF; di luar gedung tiap rAF (tidak ada yang
+      // dirender = lancar), supaya sesi lancar yang meninggalkan gedung sebelum ~17 detik tetap menghapus catatan gd-slow
+      else if (now > perfFrom && (LOW || drawn !== perfDrawn || !on3d)) {
+        perfDrawn = drawn;
         if (!perfWin || now - perfLast > 1000) { perfWin = now; perfN = 0; }
         perfN++; perfLast = now;
         if (now - perfWin >= 3000) {
@@ -1428,7 +1530,10 @@ async function init() {
           // HP: rAF tetap 60 walau gambar dibatasi 30 fps, jadi ambangnya sama; resolusi turun ke 0,75x dulu (bukan 1x)
           if (fps < 22 && !/[?&]3d=1/.test(location.search)) {
             if (!perfLowRes) {                                                // coba dulu dengan resolusi lebih rendah
-              perfLowRes = true; PR = LOW ? 1.1 : 1; prRecovered = true; gl.setPixelRatio(PR); perfWin = 0; perfFrom = now + 1500;
+              perfLowRes = true;
+              if (LOW) { PR = 1.1; prRecovered = true; gl.setPixelRatio(PR); }
+              else { cap30 = true; dLock = true; prFloor = Math.min(PR_FLOOR, PR * 0.8); pxBudget = 0; setPR('penjaga', 1000 / fps, 1000 / fps); }   // desktop: <= 1x (selalu di bawah resolusi sekarang) + 30 fps
+              perfWin = 0; perfFrom = now + 1500;
             } else if (fps < (LOW ? 16 : 18)) {
               try {
                 let st = JSON.parse(localStorage.getItem('gd-slow') || '{"n":0,"t":0}');
@@ -1445,11 +1550,21 @@ async function init() {
       }
     }
     // HP: saat diam cukup 30 fps (mobil/awan tetap mulus, GPU & baterai separuh); saat scroll/animasi penuh, kecuali cap30.
+    // Desktop: penuh, kecuali cap30 (frame mahal): 30 fps juga saat scroll/animasi agar ritme frame rata.
     // Di luar gedung (sudah di beranda) tidak ada yang dirender: cukup cek posisi scroll tiap 250 ms atau saat ada scroll.
     const busy = auto || visit || now < busyUntil || (menuP > 0 && menuP < 1);
-    const idle = LOW && (cap30 || !busy);
-    const gap = !on3d && !busy ? 250 : idle ? 30 : LOW ? 14 : 0;     // HP 120 Hz: paling banyak 60 fps
-    if (!gap || now - lastDraw > gap) { lastDraw = now; try { step(); } catch (e) { fail(e); return; } }
+    const idle = LOW ? cap30 || !busy : cap30;
+    // desktop dikunci: digambar tiap rafN rAF (60 Hz 33 ms, 75 Hz 27, 100 Hz 30, 144 Hz 35), toleransi setengah periode refresh
+    const gap = !on3d && !busy ? 250 : idle ? (LOW ? 30 : (rafN - 0.5) * rafMs) : LOW ? 14 : 0;     // HP 120 Hz: paling banyak 60 fps
+    if (!LOW && skipAt) { rafSample(now - skipAt); skipAt = 0; }        // desktop: ukur periode refresh dari rAF tanpa gambar
+    if (!gap || now - lastDraw > gap || drawNow) {
+      lastDraw = now;
+      if (prDirty) { prDirty = false; const p = prDesk(VW, VH); if (Math.abs(p - PR) >= 0.01) { PR = p; gl.setPixelRatio(PR); rtFit(); } }
+      const d0 = drawn, c0 = performance.now();
+      try { step(); } catch (e) { fail(e); return; }
+      drawNow = false;                                                   // (kanvas yang diubah ukurannya di dalam step() sudah langsung digambar)
+      if (!LOW && drawn !== d0) deskSample(now, performance.now() - c0);
+    } else if (!LOW) skipAt = now;
     dynRes(now);
     raf = requestAnimationFrame(loop);
   }
@@ -1464,9 +1579,9 @@ async function init() {
       beacon.material.emissiveIntensity = 1.2 + Math.sin(tt * 3.3);
       moveCars(performance.now());
       animateSky(performance.now());
-      if (++skyTick % 600 === 1) applySky();                                    // perbarui langit tiap ~10 detik
+      if (LOW ? ++skyTick % 600 === 1 : !skyAt || performance.now() - skyAt >= 1e4) { skyAt = performance.now(); applySky(); }   // langit tiap ~10 detik (HP per 600 frame, desktop per waktu)
       ledSets.forEach(st => { st.idx.forEach((i, j) => st.im.setMatrixAt(j, Math.sin(tt * 4 + i * 1.7) > -0.3 ? st.on[j] : ZERO4)); st.im.instanceMatrix.needsUpdate = true; });
-      if (LOW && shadowDirty) { gl.shadowMap.needsUpdate = true; shadowDirty = false; }   // HP: bayangan hanya saat lantai/atap/matahari bergeser
+      if (shadowDirty) { gl.shadowMap.needsUpdate = true; shadowDirty = false; }   // bayangan hanya saat lantai/atap/matahari/layar bergeser
       renderScene();
       drawn++;
       // lapisan HTML 3D (salinan hero di layar proyektor) hanya dihitung saat ada yang tampil: tanpa itu tiap frame menulis transform DOM
@@ -1578,7 +1693,7 @@ async function init() {
   // tiap objek bergerak digabung jadi satu mesh per material (bergerak sebagai satu kesatuan), struktur lantai & atap juga
   walkers.forEach(w => bakeColor(w.p)); cars.forEach(k => bakeColor(k.c)); farCars.forEach(k => bakeColor(k.c)); crowd.forEach(c => bakeColor(c.p));
   bakeColor(train); balloons.forEach(b => bakeColor(b.g)); clouds.forEach(c => bake(c.g));
-  if (LOW) [...walkers.map(w => w.p), ...cars.map(k => k.c)].forEach(g => g.traverse(o => { o.castShadow = false; }));   // HP: yang bergerak tanpa bayangan (peta bayangan dibekukan)
+  [...walkers.map(w => w.p), ...cars.map(k => k.c)].forEach(g => g.traverse(o => { o.castShadow = false; }));   // yang bergerak tanpa bayangan (peta bayangan dibekukan, HP & desktop)
   for (let k = 1; k <= N; k++) bake(floors[k].g, new Set(floors[k].g.children.filter(o => !o.isMesh)));
   bake(roof, new Set([logoHolder]));
   // gedung di layer 1 (dirender tajam terpisah saat menu lantai), sisanya layer 0; cahaya menyinari keduanya
@@ -1592,13 +1707,14 @@ async function init() {
   sizeScreens(VW / VH); buildPoses(); placeOrb(); applySky(); blend(far(), far(), 0);
   performance.mark('gd-build-end');
   if (/[?&]gddebug/.test(location.search)) window.__gd = { gl, scene, camera, renderScene, LOW, hemi, sun, get PR() { return PR; }, get cap30() { return cap30; },
+    get dyn() { return { pxBudget, prFloor, lock: dLock, log: dynLog, rafMs, rafN }; },   // desktop: riwayat resolusi dinamis
     hour(h) { skyHour = h; applySky(); gl.shadowMap.needsUpdate = true; }, hint(on) { scan = on ? scan : null; hintOn = on; },
     still() { clouds.forEach(c => { c.g.position.x = c.x0; }); } };   // poster: awan di posisi awal (= frame pertama)
   let back = 0; try { back = +sessionStorage.getItem('gdBack') || 0; sessionStorage.removeItem('gdBack'); } catch (e) {}
   if (back < 1 || back > N) back = 0;
   function goLive() {
     if (live || stopped) return;
-    live = true;
+    live = true; liveAt = performance.now();
     document.documentElement.classList.remove('gd-boot', 'gd-boot-night', 'gd-loading', 'gd-tap3d');
     root.classList.add('gd-live', 'gd-3d');
     navBeranda(false);
@@ -1617,6 +1733,11 @@ async function init() {
     if (atTop()) return goLive();
     const on = () => { if (atTop()) { removeEventListener('scroll', on); goLive(); } };
     addEventListener('scroll', on, { passive: true });
+  }
+  if (!LOW) {                                                            // desktop: ukur periode refresh selama menunggu kompilasi (poster masih tampil)
+    let pt = 0, pn = 0;
+    const probe = t => { if (live || stopped || ++pn > 40) return; if (pt) rafSample(t - pt); pt = t; requestAnimationFrame(probe); };
+    requestAnimationFrame(probe);
   }
   const pre = gl.compileAsync ? gl.compileAsync(scene, camera) : Promise.resolve();   // KHR_parallel_shader_compile bila ada: tidak membekukan halaman
   pre.catch(() => {}).then(() => { if (!document.hidden) return whenTop(); const v = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', v); whenTop(); } }; document.addEventListener('visibilitychange', v); });
