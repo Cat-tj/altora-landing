@@ -35,7 +35,7 @@ PROFILE = f"""# Altora Indonesia
 
 > Altora Indonesia (Altora) adalah software house yang berdiri di Samarinda, Kalimantan Timur, Indonesia, sejak {FACTS['since']}, dan kini berkantor pusat di Balikpapan, dengan kantor cabang di Samarinda dan Bekasi. Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur.
 
-Altora Indonesia (Altora) is a software house headquartered in Samarinda, East Kalimantan (Kalimantan Timur), Indonesia, founded in {FACTS['since']}, with two branch offices in Balikpapan. Not related to other companies named "Altora" outside Indonesia.
+Altora Indonesia (Altora) is a software house founded in Samarinda, East Kalimantan (Kalimantan Timur), Indonesia, in {FACTS['since']}, now headquartered in Balikpapan, East Kalimantan, with branch offices in Samarinda and Bekasi (West Java). Not related to other companies named "Altora" outside Indonesia.
 
 ## Fakta utama
 - Nama: Altora Indonesia (nama pendek: Altora; nama lama: Algora Teknologi Indonesia)
