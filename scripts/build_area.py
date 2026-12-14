@@ -107,8 +107,8 @@ SERVICES = {
              ('Bagaimana dengan keamanan data?', 'Kami bantu mengatur akses, backup, dan pembaruan sistem. Akses ke data Anda hanya dipakai untuk pekerjaan yang disepakati.')],
         main='/services/it-support', main_label='IT support bulanan'),
     'website': dict(slug='jasa-pembuatan-website-{c}', h1='Jasa pembuatan website di {C}', short='Pembuatan website',
-        title='Jasa Pembuatan Website {C} | Altora Indonesia',
-        desc='Jasa pembuatan website di {C}: company profile, website instansi, dan landing page yang cepat di HP, mudah diperbarui, dan disusun agar mudah ditemukan di Google.',
+        title='Jasa Pembuatan Website {C}: Company Profile | Altora', title_alt=('Jasa Pembuatan Website {C} | Altora',),
+        desc='Jasa pembuatan website di {C}: company profile, website instansi, dan landing page yang cepat di HP, mudah diperbarui, dan ramah SEO.',
         lead='Website company profile, website instansi, dan landing page untuk bisnis dan organisasi di {C}. Cepat dibuka di HP, isinya bisa diperbarui sendiri, dan disusun supaya mudah ditemukan di Google.',
         hero='/assets/img/services/website.webp',
         dos=[('Company profile', 'Menjelaskan layanan, portofolio, dan kontak dengan jelas.'),
@@ -124,8 +124,8 @@ SERVICES = {
         proof=[],
         main='/services/website-seo', main_label='Layanan website & SEO'),
     'aplikasi': dict(slug='jasa-pembuatan-aplikasi-{c}', h1='Jasa pembuatan aplikasi dan software custom di {C}', short='Pembuatan aplikasi',
-        title='Jasa Pembuatan Aplikasi & Software Custom {C} | Altora',
-        desc='Jasa pembuatan aplikasi dan software custom di {C}: web dan Android untuk approval, antrian, stok, dan laporan, dibuat khusus sesuai proses kerja Anda.',
+        title='Jasa Pembuatan Aplikasi {C}: Software Custom | Altora', title_alt=('Jasa Pembuatan Aplikasi {C} | Altora',),
+        desc='Jasa pembuatan aplikasi dan software custom di {C}: web dan Android untuk approval, antrian, stok, dan laporan, dibuat sesuai proses kerja Anda.',
         lead='Software custom berupa aplikasi web dan HP untuk perusahaan, instansi, dan usaha di {C}: approval, antrian, stok, dan laporan. Dibuat khusus mengikuti proses kerja Anda, bukan paket jadi.',
         hero='/assets/img/apps/office-project.webp',
         dos=[('Aplikasi web', 'Dibuka dari browser di komputer maupun HP.'),
@@ -140,8 +140,8 @@ SERVICES = {
         proof=[],
         main='/services/software-custom', main_label='Layanan software custom'),
     'seo': dict(slug='jasa-seo-{c}', h1='Jasa SEO di {C}', short='Jasa SEO',
-        title='Jasa SEO {C} | Website Mudah Ditemukan di Google | Altora',
-        desc='Jasa SEO di {C}: audit website, riset kata kunci, perbaikan on-page dan teknis, serta SEO lokal supaya bisnis Anda muncul saat orang mencari di Google.',
+        title='Jasa SEO {C}: Audit, On-Page & SEO Lokal | Altora', title_alt=('Jasa SEO {C}: Audit & SEO Lokal | Altora', 'Jasa SEO {C} | Altora'),
+        desc='Jasa SEO di {C}: audit website, riset kata kunci, perbaikan on-page dan teknis, serta SEO lokal supaya bisnis Anda muncul di pencarian Google.',
         lead='SEO untuk website bisnis dan organisasi di {C}: dari audit dan riset kata kunci sampai perbaikan halaman, kecepatan, dan SEO lokal, supaya calon pelanggan menemukan Anda saat mencari di Google.',
         hero='/assets/img/services/seo.webp',
         dos=[('Audit website', 'Cek masalah teknis, kecepatan, struktur halaman, dan konten yang menghambat peringkat.'),
@@ -203,8 +203,12 @@ def page(skey, ckey):
     s = SERVICES[skey]; c = dict(CITIES[ckey], key=ckey)
     url = '/' + fmt(s['slug'], c)
     h1 = fmt(s['h1'], c); title = fmt(s['title'], c); desc = fmt(s['desc'], c)
-    if len(title) > 65:
-        title = f'{s["short"]} {c["name"]} | Altora Indonesia'
+    for alt in s.get('title_alt', ()):       # nama kota panjang: judul cadangan supaya tetap <= 60 karakter (tidak terpotong di Google)
+        if len(title) <= 60:
+            break
+        title = fmt(alt, c)
+    if len(title) > 60:
+        title = f'{s["short"]} {c["name"]} | Altora'
     if len(desc) > 160:
         desc = desc[:157].rsplit(' ', 1)[0].rstrip(',.:;') + '.'
     dos = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(fmt(d, c))}</p></article>' for t, d in s['dos'])

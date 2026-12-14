@@ -1,5 +1,6 @@
 ---
 title: Integrasi Sistem ERP untuk Perusahaan Logistik Maritim dan Tongkang di Kalimantan Timur
+seo_title: Integrasi ERP Logistik Maritim & Tongkang di Kaltim
 description: Arsitektur ERP untuk pelayaran, tugboat, dan tongkang di Kaltim: kendali solar bunker, biaya per voyage, perhitungan demurrage, dan penagihan yang lebih cepat.
 date: 2026-11-17
 order: 1

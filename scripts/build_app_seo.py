@@ -117,7 +117,7 @@ PAGES = {
         cta='Lihat Control Center langsung', link='Untuk monitoring server'),
     'suite': dict(
         url='/aplikasi-perkantoran', apps=['word', 'sheets', 'slides'], crumb='Aplikasi perkantoran', sub='Office suite',
-        title='Aplikasi Perkantoran: Dokumen, Lembar Kerja, Presentasi | Altora',
+        title='Aplikasi Perkantoran: Dokumen, Lembar Kerja & Presentasi',
         desc='Aplikasi perkantoran berbahasa Indonesia: Altora Word (.docx), Altora Sheets (.xlsx), dan Altora Slides (.pptx), dengan ekspor PDF.',
         eyebrow='Altora Word, Sheets & Slides · perkantoran',
         h1='Aplikasi perkantoran native untuk dokumen, lembar kerja, dan presentasi.',

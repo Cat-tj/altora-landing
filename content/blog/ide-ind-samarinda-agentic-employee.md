@@ -1,7 +1,7 @@
 ---
 title: Agentic Employee di IDE.IND Samarinda: Cara Aman Memakai Agen AI untuk Bisnis
 seo_title: Agentic Employee IDE.IND Samarinda: Agen AI Aman
-description: Rangkuman talkshow Agentic Employee di IDE.IND Samarinda, plus panduan praktis pemilik usaha memakai agen AI dengan izin terbatas, data terlindungi, dan jejak log.
+description: Rangkuman talkshow Agentic Employee di IDE.IND Samarinda, plus panduan pemilik usaha memakai agen AI dengan izin terbatas, data terlindungi, dan jejak log.
 date: 2026-12-09
 category: Cerita Altora
 image: /assets/img/blog/cover/ide-ind-samarinda-agentic-employee.webp

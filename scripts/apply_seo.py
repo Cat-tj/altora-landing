@@ -46,9 +46,9 @@ for f in sorted(root.rglob('*.html')):
     if not noindex:
         titles[html.unescape(title)].append(rel)
         if not desc: report['tanpa meta description'].append(rel)
-        elif not 70 <= len(desc) <= 170: report[f'description {len(desc)} karakter'].append(rel)
+        elif not 120 <= len(html.unescape(desc)) <= 160: report[f'description {len(html.unescape(desc))} karakter (target 120-160)'].append(rel)
         if not url: report['tanpa canonical'].append(rel)
-        if len(html.unescape(title)) > 65: report['title > 65 karakter'].append(f'{rel} ({len(html.unescape(title))})')
+        if len(html.unescape(title)) > 60: report['title > 60 karakter'].append(f'{rel} ({len(html.unescape(title))})')   # Google memotong judul panjang
         # Open Graph & Twitter
         if not meta(s, 'property', 'og:site_name'): s = add_head(s, '<meta content="Altora Indonesia" property="og:site_name"/>')
         if not meta(s, 'property', 'og:title'): s = add_head(s, f'<meta content="{html.escape(html.unescape(title))}" property="og:title"/>')

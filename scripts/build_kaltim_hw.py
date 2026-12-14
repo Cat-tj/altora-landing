@@ -169,9 +169,9 @@ def starlink_page(k):
     o = office_of(c)
     url = f'/jual-starlink-{k}'
     name = c['name']
-    title = f'Starlink {name}: Jual Kit & Jasa Pasang | Altora'
-    if len(title) > 65:
-        title = f'Starlink {name}: Kit & Pemasangan | Altora'
+    title = f'Jual Starlink {name}: Kit & Jasa Pasang | Altora'
+    if len(title) > 60:                                              # Google memotong judul > 60 karakter
+        title = f'Jual Starlink {name}: Kit & Pasang | Altora'
     desc = f'Kit Starlink di {name}: pengadaan kit, survei, mounting, grounding, Wi-Fi, dan daya surya oleh tim Altora dari {o["city"]}. Khusus Kalimantan Timur.'
     h1 = f'Jual kit Starlink dan pemasangan di {name}'
     lead = (f'Pengadaan kit Starlink beserta pemasangannya di {name}: untuk {d["where"]}. Tim kami dari {label_lc(o)} '

@@ -50,6 +50,7 @@ SERVICES = [
     dict(slug='software-custom', name='Software Custom', kicker='Aplikasi & sistem internal',
          h1='Aplikasi yang mengikuti cara kerja tim Anda.',
          lead='Web app, aplikasi mobile, dan sistem internal untuk proses yang tidak cocok dengan software jadi, seperti approval, absensi, dan laporan yang masih dikumpulkan manual.',
+         meta='Web app, aplikasi mobile, dan sistem internal untuk proses yang tidak cocok dengan software jadi, seperti approval, absensi, dan laporan yang masih manual.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/apps/office-project.webp', hero_pos='60% 55%', chips=['Approval berjenjang', 'Laporan otomatis', 'Akses per peran'],
          pains=[('Data tersebar di banyak file', 'Spreadsheet, chat, dan kertas membuat satu angka bisa punya beberapa versi.'),
                 ('Approval tertahan', 'Pengajuan menunggu tanda tangan karena orangnya sedang di lapangan atau di kota lain.'),
@@ -104,6 +105,7 @@ SERVICES = [
     dict(slug='web-custom', name='Web Custom', kicker='Aplikasi web sesuai proses Anda',
          h1='Aplikasi web yang dibuat khusus untuk cara kerja Anda.',
          lead='Portal, dashboard, sistem internal, dan platform online yang dibangun dari nol untuk proses yang tidak terlayani software jadi, lengkap dengan hak akses, laporan, dan integrasi.',
+         meta='Portal, dashboard, sistem internal, dan platform online yang dibangun dari nol untuk proses yang tidak terlayani software jadi, dengan hak akses dan laporan.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/apps/office-board.webp', hero_pos='50% 30%', chips=['Dashboard & laporan', 'Hak akses per peran', 'Integrasi API'],
          pains=[('Software jadi tidak pas', 'Fitur berlebih di satu sisi, tetapi proses khusus Anda tetap dikerjakan manual.'), ('Data terpisah-pisah', 'Setiap tim punya spreadsheet sendiri sehingga angka sulit disatukan.'), ('Sulit dikembangkan', 'Sistem lama tidak bisa ditambah fitur tanpa merusak bagian lain.')],
          dos=[('layout', 'Portal & dashboard', 'Tampilan ringkas untuk pimpinan dan tim, sesuai data yang mereka butuhkan.'), ('flow', 'Workflow & approval', 'Alur pengajuan sampai persetujuan berjalan di satu sistem.'), ('users', 'Peran & hak akses', 'Setiap pengguna hanya melihat dan mengubah bagiannya.'), ('plug', 'Integrasi sistem', 'Terhubung dengan aplikasi akuntansi, API, atau perangkat yang sudah ada.'), ('chart', 'Laporan & ekspor', 'Rekap otomatis, bisa diekspor ke Excel atau PDF.'), ('shield', 'Keamanan & log', 'Jejak perubahan tercatat dan data dicadangkan.')],
@@ -149,6 +151,7 @@ SERVICES = [
     dict(slug='tracking', name='Tracking', kicker='Pelacakan kendaraan, aset, dan armada',
          h1='Pelacakan armada dan aset dalam satu peta.',
          lead='Perangkat lunak pelacakan untuk kendaraan, alat, dan aset: posisi waktu nyata, riwayat perjalanan, geofence, dan laporan, terhubung ke aplikasi operasional Anda.',
+         meta='Perangkat lunak pelacakan kendaraan, alat, dan aset: posisi waktu nyata, riwayat perjalanan, geofence, dan laporan, terhubung ke aplikasi operasional Anda.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/services/tracking.webp', hero_pos='50% 40%', chips=['Posisi waktu nyata', 'Geofence', 'Riwayat perjalanan'],
          pains=[('Posisi armada tidak diketahui', 'Sulit memastikan kendaraan ada di mana dan apakah sesuai rute.'), ('Laporan perjalanan manual', 'Jarak, waktu berhenti, dan pemakaian dicatat dengan tangan.'), ('Aset berpindah tanpa jejak', 'Alat dan aset sulit dilacak antar lokasi.')],
          dos=[('map', 'Peta waktu nyata', 'Posisi dan status kendaraan atau aset terkini di satu peta.'), ('route', 'Riwayat perjalanan', 'Rute, kecepatan, dan waktu berhenti dapat diputar ulang.'), ('zone', 'Geofence & peringatan', 'Notifikasi saat masuk atau keluar area, atau melewati batas kecepatan.'), ('truck', 'Manajemen armada', 'Data kendaraan, pengemudi, dan penugasan.'), ('chart', 'Laporan', 'Rekap jarak, waktu operasi, dan kejadian per periode.'), ('plug', 'Integrasi', 'Terhubung ke perangkat pelacak dan aplikasi operasional Anda.')],
@@ -158,6 +161,7 @@ SERVICES = [
     dict(slug='cctv', name='Pasang CCTV', kicker='CCTV · Samarinda',
          h1='Pasang CCTV di Samarinda, yang benar-benar terlihat saat dibutuhkan.',
          lead='Survei titik kamera, kamera IP dan NVR dari principal resmi, pemasangan rapi, pantau dari HP, sampai CCTV tenaga surya dan 4G untuk lokasi tanpa listrik. Saat ini melayani Samarinda dan sekitarnya.',
+         meta='Survei titik kamera, kamera IP dan NVR dari principal resmi, pemasangan, pantau dari HP, sampai CCTV tenaga surya dan 4G. Melayani Samarinda dan sekitarnya.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/services/cctv.webp', hero_pos='50% 40%', chips=['Survei titik', 'Pantau dari HP', 'Tenaga surya & 4G'],
          pains=[('Kamera ada, tapi tidak menangkap yang penting', 'Posisi kamera asal pasang sehingga wajah atau plat nomor tidak terbaca.'),
                 ('Rekaman hilang saat dibutuhkan', 'Penyimpanan penuh atau perekam mati tanpa ada yang tahu.'),
@@ -177,6 +181,7 @@ SERVICES = [
     dict(slug='smart-lock', name='Smart Lock', kicker='Smart lock · Samarinda',
          h1='Smart lock untuk rumah, kantor, kos, dan gudang di Samarinda.',
          lead='Kunci pintu digital yang dibuka dengan aplikasi, PIN, kartu, sidik jari, atau wajah. Kami bantu pilih tipe yang pas dengan pintu Anda, pasang rapi, atur pengguna dan akses tamu, lalu rawat setelahnya. Saat ini melayani Samarinda dan sekitarnya.',
+         meta='Kunci pintu digital: buka dengan aplikasi, PIN, kartu, sidik jari, atau wajah. Kami bantu pilih, pasang, dan atur aksesnya. Melayani Samarinda dan sekitarnya.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/hardware/smartlock.webp', hero_pos='50% 50%', chips=['Aplikasi & PIN', 'Akses tamu', 'Riwayat masuk'],
          pains=[('Kunci dan kartu sering hilang', 'Menggandakan kunci dan mengganti silinder memakan waktu dan biaya.'),
                 ('Tidak tahu siapa masuk kapan', 'Tidak ada catatan keluar-masuk untuk pintu kantor, gudang, atau kamar.'),
@@ -195,6 +200,7 @@ SERVICES = [
     dict(slug='smart-home', name='Smart Home', kicker='Smart home · Samarinda',
          h1='Smart home: kunci, lampu, AC, dan kamera dalam satu aplikasi.',
          lead='Pemasangan dan integrasi perangkat rumah pintar untuk rumah, ruko, villa, dan kantor kecil: smart lock, saklar dan lampu, AC, sensor pintu dan gerak, kamera, serta jadwal dan otomasi yang bisa diatur dari HP. Saat ini melayani Samarinda dan sekitarnya.',
+         meta='Smart lock, saklar dan lampu, AC, sensor, dan kamera untuk rumah, ruko, villa, dan kantor kecil, diatur dari HP. Saat ini melayani Samarinda dan sekitarnya.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/services/smart-home.webp', hero_pos='50% 50%', chips=['Satu aplikasi', 'Otomasi & jadwal', 'Pantau dari luar'],
          pains=[('Perangkat beda merek, beda aplikasi', 'Lampu, AC, kunci, dan kamera masing-masing punya aplikasi sendiri.'),
                 ('Lupa mematikan perangkat', 'Lampu dan AC menyala saat rumah atau kantor kosong.'),
@@ -213,6 +219,7 @@ SERVICES = [
     dict(slug='it-support', name='IT Support Bulanan', kicker='IT support bulanan · Samarinda',
          h1='IT support bulanan untuk kantor dan perusahaan di Samarinda.',
          lead='Satu tim yang menangani komputer, jaringan dan WiFi, server dan backup, printer, CCTV, serta akun karyawan, dengan bantuan lewat WhatsApp untuk masalah ringan dan kunjungan berkala ke kantor sesuai kontrak. Saat ini untuk perusahaan di Samarinda dan sekitarnya.',
+         meta='IT support bulanan untuk komputer, jaringan dan WiFi, server dan backup, printer, CCTV, serta akun karyawan. Untuk perusahaan di Samarinda dan sekitarnya.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/services/it-support.webp', hero_pos='50% 40%', chips=['Kontrak bulanan', 'Bantuan WhatsApp', 'Kunjungan berkala'],
          pains=[('Tidak punya tim IT sendiri', 'Masalah komputer dan jaringan ditangani seadanya oleh staf yang sedang tidak sibuk.'),
                 ('Masalah kecil menghentikan pekerjaan', 'Printer, WiFi, atau email bermasalah dan tidak ada yang bisa segera membantu.'),
@@ -250,7 +257,7 @@ def build(sv):
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in sv['faq']]}]}
     title = f'{sv["name"]} | Layanan Altora Indonesia'
     return f'''<!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>{e(title)}</title><meta content="{e(sv["lead"][:158])}" name="description"/><link href="https://altora.id{url}" rel="canonical"/><meta content="id_ID" property="og:locale"/><meta content="website" property="og:type"/><meta content="{e(title)}" property="og:title"/><meta content="{e(sv["lead"])}" property="og:description"/><meta content="https://altora.id{url}" property="og:url"/><meta content="https://altora.id{sv["hero"]}" property="og:image"/><link href="/assets/img/altora-logo-icon-v2.svg" rel="icon"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="/assets/css/styles.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/company-pages.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/shared-shell.css?v=20260920-shared-shell" rel="stylesheet"/><link href="/assets/css/site-shell.css?v=20260922-white-frost-v7" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/unify.css?v={CSS_VER}"/><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body class="company-page"><header></header>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>{e(title)}</title><meta content="{e(sv.get("meta") or sv["lead"][:160])}" name="description"/><link href="https://altora.id{url}" rel="canonical"/><meta content="id_ID" property="og:locale"/><meta content="website" property="og:type"/><meta content="{e(title)}" property="og:title"/><meta content="{e(sv["lead"])}" property="og:description"/><meta content="https://altora.id{url}" property="og:url"/><meta content="https://altora.id{sv["hero"]}" property="og:image"/><link href="/assets/img/altora-logo-icon-v2.svg" rel="icon"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="/assets/css/styles.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/company-pages.css?v=20260920-company-pages" rel="stylesheet"/><link href="/assets/css/shared-shell.css?v=20260920-shared-shell" rel="stylesheet"/><link href="/assets/css/site-shell.css?v=20260922-white-frost-v7" rel="stylesheet"/><link rel="stylesheet" href="/assets/css/unify.css?v={CSS_VER}"/><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body class="company-page"><header></header>
 <main class="ct-page svd-page">
 <section class="svd-hero"><div class="ct-wrap svd-hero-grid">
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/services">Layanan</a><span>/</span><span>{e(sv["name"])}</span></nav>

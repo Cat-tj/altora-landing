@@ -121,8 +121,8 @@ def build():
            'isPartOf': {'@id': SITE + '/#website'}, 'about': {'@id': ORG_ID}, 'mainEntity': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID}},
           {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Beranda', 'item': SITE + '/'},
                                                           {'@type': 'ListItem', 'position': 2, 'name': 'Tentang', 'item': SITE + '/about'}]}]}
-    return shell('Tentang Altora Indonesia | Software House Samarinda sejak 2019',
-                 'Altora Indonesia: software house di Samarinda sejak 2019, cabang di Balikpapan dan Bekasi. 50+ proyek, 13 ahli in-house, kontrak tertulis.',
+    return shell('Tentang Altora Indonesia: Software House Kaltim sejak 2019',
+                 'Altora: software house asal Samarinda sejak 2019, kini berkantor pusat di Balikpapan dengan cabang Samarinda dan Bekasi. 50+ proyek, 13 ahli in-house.',
                  '/about', SITE + COLLAGE[0], ld, body, extra_head='<link rel="stylesheet" href="/assets/css/local-seo.css?v=20261119a"/>' + MAKNA_CSS)
 
 

@@ -9,7 +9,7 @@ from site_data import ORG_ID, PERSON_ID, PERSON_NAME, PRESS, PRESS_DATE, PRESS_B
 root = pathlib.Path(__file__).resolve().parent.parent
 e = lambda t: html.escape(str(t), quote=True)
 URL = SITE + '/liputan'
-TITLE = 'Liputan Media tentang Altora Indonesia | Diliput di IDE.IND Samarinda'
+TITLE = 'Liputan Media tentang Altora Indonesia | IDE.IND Samarinda'
 DESC = ('Liputan media tentang Altora Indonesia dan pendirinya, Richard Chandra Tjiang, '
         'pembicara talkshow "Agentic Employee" di IDE.IND Samarinda.')
 

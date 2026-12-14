@@ -1,7 +1,7 @@
 ---
 title: Contoh Aplikasi untuk Instansi dan Perusahaan di Kalimantan Timur
 seo_title: Contoh Aplikasi untuk Instansi & Perusahaan di Kaltim
-description: Contoh sistem yang benar-benar dipakai di Samarinda, Balikpapan, dan Kaltim: absensi wajah kampus, antrian klinik, fleet management tambang, HRIS, sensor sawit, dan lainnya.
+description: Contoh sistem yang sudah dipakai di Samarinda, Balikpapan, dan Kaltim: absensi wajah kampus, antrian klinik, fleet management tambang, HRIS, dan sensor sawit.
 date: 2026-11-19
 order: 2
 category: Studi kasus
