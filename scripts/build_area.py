@@ -20,7 +20,7 @@ PF = {}   # portofolio proyek dihapus (pisah dari Sentra); tetap ada agar impor 
 
 CITIES = {
     'balikpapan': dict(name='Balikpapan',
-        base='Cabang kami di Balikpapan Utara: Jl. Soekarno Hatta, Muara Rapak. Tim bisa datang untuk diskusi kebutuhan dan pelatihan pengguna di lokasi Anda.',
+        base='Kantor pusat kami di Balikpapan Utara: Jl. Soekarno Hatta, Muara Rapak. Tim bisa datang untuk diskusi kebutuhan dan pelatihan pengguna di lokasi Anda.',
         sectors='perusahaan jasa migas, logistik, kontraktor, perkantoran, sekolah, klinik, dan UMKM',
         local_proof=[], office='balikpapan-utara', near=['samarinda', 'penajam-paser-utara', 'ikn']),
     'samarinda': dict(name='Samarinda',
