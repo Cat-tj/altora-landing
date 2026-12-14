@@ -20,7 +20,7 @@ HOST="${HOST:?Set HOST, contoh: TARGET=pi HOST=pi@HOST_IP ./deploy.sh --go}"
 DEST="${DEST:-/home/pi/altora-landing/}"
 DRY="-n"; [[ "${1:-}" == "--go" ]] && DRY=""
 rsync -avz $DRY --delete --delete-excluded \
-  --exclude='.git/' --exclude='.claude/' --exclude='.cloudflare/' --exclude='.DS_Store' --exclude='dist/' --exclude='functions/' --exclude='_headers' \
+  --exclude='.git/' --exclude='.claude/' --exclude='.cloudflare/' --exclude='.superpowers/' --exclude='.DS_Store' --exclude='dist/' --exclude='functions/' --exclude='_headers' \
   --exclude='leads/' --exclude='partials/' --exclude='ops/' --exclude='content/' --exclude='outreach/' --exclude='scripts/' --exclude='design/' \
   --exclude='*.md' --exclude='*.py' --exclude='*.tmp' --exclude='*.sh' --exclude='_redirects' \
   ./ "$HOST:$DEST"
