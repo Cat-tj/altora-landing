@@ -30,7 +30,34 @@ Abixell One, ERP buatan PT. Insting Tekno Sinergi yang selama ini hanya ada di p
 | B. Halaman HTML tulis tangan | Halaman ERP dibuat terpisah | Lepas dari template, tidak otomatis masuk beranda/menu, lama-lama tidak seragam |
 | C. Subdomain produk (erp.altora.id) | Seperti store.altora.id | Belum ada demo publik untuk dituju. Terlalu besar untuk sekarang |
 
+## Fitur andalan (tambahan 15 Des, dari diskusi dengan user)
+Pola diambil dari saas-magicui.vercel.app, tapi warna dan huruf tetap `altora-design` (satu aksen ungu):
+- **Bagian "Fitur andalan":** deretan 4–5 tab fitur. Tab aktif punya garis progres yang berjalan sendiri dan pindah otomatis ke tab berikutnya; klik untuk memilih. Di bawahnya ada satu bingkai besar berisi klip layar aplikasi yang berganti sesuai tab.
+- **Bagian "Rapi di setiap layar":** grid kartu (bento) berisi potongan layar.
+
+Isi tab fitur andalan (semua sudah live di server):
+1. **Workspace multi-tab:** dokumen terbuka sebagai tab di bar atas seperti browser, tidak hilang saat pindah, dan kembali setelah reload.
+2. **Isian tidak pernah hilang:** draft form selamat saat pindah tab atau reload ("Draft dipulihkan").
+3. **Raphael, asisten AI berbahasa Indonesia:** menjawab dari data perusahaan sesuai hak peran dan site; menyiapkan data dan dokumen sebagai kartu pratinjau yang baru tersimpan setelah Apply; membaca foto, PDF, dan Excel; input suara.
+4. **Cari apa saja dengan Ctrl/Cmd+K:** menu, isian form, pengaturan, dan nomor dokumen, dengan sinonim Indonesia/Inggris dan tahan tanda baca ("19221401" menemukan "19221-401").
+5. **ERP yang menuntun:** bila data master belum ada, popup menjelaskan yang kurang dan membuka halaman master dengan nama yang diketik sudah terisi.
+
+Isi kartu "Rapi di setiap layar": tabel konsisten (uang rata kanan, header tetap di atas), filter dan urutan di tiap kolom, import Excel dengan pratinjau sebelum simpan, cetak PDF berkop dengan penanda tangan yang bisa diatur, approval berjenjang dengan jejak digital, PPN dengan file XML Coretax.
+
+Kelompok "khas operasional multi-site" (cukup jadi poin di grid modul): customer dengan Head Office + banyak site, penomoran per site, pilih site saat login, laba rugi per site dan cost center, satuan ganda ("1 Dus 4 Pcs"), istilah dan menu yang bisa diganti per perusahaan.
+
+**Aturan klaim** (dari riset pesaing 15 Des: Odoo, SAP B1, Business Central, Accurate, Jurnal, Zahir, ERPNext):
+- Pakai kata "jarang" atau tanpa perbandingan; tidak pernah "satu-satunya" atau "tidak seperti ERP lain".
+- "Ada AI" bukan pembeda, karena Odoo, BC, SAP B1, Accurate, dan Jurnal sudah punya. Yang ditonjolkan adalah kombinasinya: Bahasa Indonesia, sesuai hak akses, bisa menyiapkan data dengan pratinjau, dan membaca lampiran.
+- Import dengan pratinjau, approval dengan pengganti, dan pajak Indonesia sudah ada di ERP lain. Tampilkan sebagai kelengkapan, bukan pembeda.
+- Hanya fitur yang sudah live di server. Fitur yang masih lokal ditambahkan ke halaman setelah di-deploy: riwayat Raphael permanen, input massal, hasil berupa file, Raphael Analytics, Ringkasan Pagi, pengganti approver, dan approver bisa membaca dokumen.
+- Jangan klaim "buat peran sendiri", karena edit peran masih terkunci (`ACCESS_ROLE_EDITING` off). Jangan klaim kuota/top-up Raphael, karena belum dibuat.
+- Jangan klaim PPh 21 payroll sesuai aturan terbaru sebelum metode TER ada. Saat ini hitungannya masih tarif progresif.
+
+Klip layar: rekaman pendek (± 5–8 detik, target < 1 MB per klip) dari instance dengan data contoh. Klip hanya diputar saat terlihat di layar, punya gambar poster, dan diganti gambar diam bila pengunjung memilih kurangi gerak (`prefers-reduced-motion`). Situs ini sensitif performa (lihat perbaikan tower 3D 13 Des).
+
 ## Isi halaman `/aplikasi/erp`
+Urutan: Hero → Fitur andalan → Rapi di setiap layar → Yang bisa dikerjakan (modul) → Alur terintegrasi → Paket → FAQ → CTA.
 - **Hero:** "Altora ERP: penjualan, pembelian, gudang, keuangan, dan pajak dalam satu sistem." Lead: dokumen mengalir dari penawaran sampai jurnal tanpa input ulang, bisa disesuaikan untuk industri apa pun, dibuat sendiri oleh Altora.
 - **Yang bisa dikerjakan** (modul): Penjualan & kontrak (quotation, SO, invoice, DO); Pembelian (RFQ, PO, penerimaan ke stok); Gudang (multi-gudang, kartu stok, opname); Keuangan & akuntansi (jurnal otomatis, AR/AP, kas & bank, aset tetap, laporan); Pajak Indonesia (PPN + ekspor Coretax, PPh 21/23/25/Final, SPT Masa); SDM & payroll; Operasional lapangan (work order, project/site, survey & komplain); Asisten AI Raphael (add-on).
 - **Tampilan aplikasi:** 3–4 tangkapan layar ber-caption "data contoh".
