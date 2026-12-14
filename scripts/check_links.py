@@ -15,6 +15,7 @@ for f in files:
     h = re.sub(r'<script[^>]*>.*?</script>', lambda m: m.group(0) if 'ld+json' in m.group(0) else '', h, flags=re.S)
     for u in re.findall(r'(?:href|src|content)="(/[^"]*)"', h):
         if u.startswith('//') or u.startswith('/api/'): continue
+        if '{' in u: continue   # templat JS, mis. data-href="/software-house-{c}" (kota diisi skrip); data-src gambar tetap diperiksa
         if not exists(u): bad[u.split('#')[0].split('?')[0]].add(f)
 for u in sorted(bad, key=lambda k: -len(bad[k])):
     print(f'{len(bad[u]):4d}  {u}' + ('   <- ' + ', '.join(sorted(bad[u])[:3]) if '--sumber' in sys.argv else ''))
