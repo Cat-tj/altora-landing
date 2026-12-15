@@ -75,7 +75,8 @@
    .is-stopped (pengunjung sudah memilih tab), .is-reset (sesaat, untuk mengulang garis). Tanpa JS: tab = daftar statis,
    semua panel (poster) bertumpuk. Garis progres memakai transform: scaleX (sama dengan width 0->100%, tanpa layout ulang).
    >= 1080 px: daftar tab di samping klip; deskripsi hanya di tab aktif, tingginya dicadangkan (--erp-desc-h dari JS) agar
-   tinggi bagian tetap saat tab berganti. < 1080 px (termasuk HP < 720 px): tab jadi baris geser horizontal di atas klip. */
+   tinggi bagian tetap saat tab berganti. < 1080 px (termasuk HP < 720 px): tab jadi baris geser horizontal di atas klip,
+   deskripsi dipotong 3 baris (teks utuh tetap di DOM), tab aktif berbingkai ungu. */
 .erp-hl-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 24px}
 .erp-hl-tab{display:flex;flex-direction:column;width:100%;margin:0;padding:18px 20px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;color:#10224F;font:inherit;text-align:left;cursor:default}
 .erp-hl-name{display:block;font-size:1.05rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#10224F;text-wrap:balance}
@@ -83,7 +84,7 @@
 .erp-hl-bar{display:none}
 .erp-hl-stage{display:grid;gap:16px;min-width:0}
 .erp-hl:not(.js-on) .erp-hl-panel[hidden]{display:block}
-.erp-hl .erp-hl-panel{border-radius:16px}
+.erp-hl .erp-hl-panel{border-radius:12px}
 .erp-hl-frame{aspect-ratio:1280/800}
 .erp-hl-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#F6F3FF}
 .erp-hl-note{margin:14px 0 0;font-size:.8125rem;line-height:1.5;color:#5A6785}
@@ -109,7 +110,7 @@
 .erp-hl.js-on.is-paused .erp-hl-tab.is-active .erp-hl-bar>i{animation-play-state:paused}
 .erp-hl.js-on .erp-hl-tab.is-active .erp-hl-bar>i.is-reset{animation:none}
 .erp-hl.js-on.is-stopped .erp-hl-tab.is-active .erp-hl-bar>i{animation:none;transform:none}
-.erp-hl.js-on .erp-hl-panel.is-active{animation:erp-hl-fade .2s ease-out}
+.erp-hl.js-on .erp-hl-panel.is-active video{animation:erp-hl-fade .2s ease-out}
 @keyframes erp-hl-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes erp-hl-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-bar>i{animation:none;transform:none}}
@@ -117,13 +118,13 @@
   .erp-hl.js-on .ct-wrap{display:block}
   .erp-hl.js-on .erp-hl-tabs{flex-direction:row;gap:10px;margin:0 -8px 12px;padding:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:8px;scrollbar-width:thin}
   .erp-hl.js-on .erp-hl-tab{flex:0 0 min(86%,300px);padding:16px 18px;scroll-snap-align:start;border-color:#E9E5F6}
-  .erp-hl.js-on .erp-hl-tab.is-active{border-color:#CFC3F7;box-shadow:none}
-  .erp-hl.js-on .erp-hl-desc,.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-desc{height:auto;margin-top:6px;padding-bottom:14px;animation:none}
+  .erp-hl.js-on .erp-hl-tab.is-active{border-color:#7C5CE8;box-shadow:none}
+  .erp-hl.js-on .erp-hl-desc,.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-desc{display:-webkit-box;height:auto;margin:6px 0 14px;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;animation:none}
   .erp-hl.js-on .erp-hl-bar{margin-top:auto}
 }
 .erp-tidy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .erp-tidy-card{display:flex;flex-direction:column;min-width:0;padding:8px 8px 20px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;box-shadow:0 14px 34px -24px rgba(43,30,110,.25)}
-.erp-tidy-card .erp-tidy-shot{border-radius:10px;border-color:rgba(16,34,79,.10);box-shadow:none}
+.erp-tidy-card .erp-tidy-shot{border-color:rgba(16,34,79,.10);box-shadow:none}
 .erp-tidy-card h3{margin:16px 12px 6px;font-size:1.05rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#10224F;text-wrap:balance}
 .erp-tidy-card p{margin:0 12px;font-size:.9rem;line-height:1.6;color:#5A6785;text-wrap:pretty}
 .erp-flow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin:0;padding:0;list-style:none;counter-reset:erp-step}
@@ -143,13 +144,18 @@
 .erp-related a{color:#5B3FC4;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1079.98px){
   .erp-tidy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .erp-pk-grid{grid-template-columns:1fr}
+  .erp-pk-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .erp-pk-card .btn{align-self:flex-start;width:auto;min-width:240px}
   .erp-flow-steps{gap:32px}
   .erp-flow-steps li{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
   .erp-flow-steps li:not(:last-child)::after{right:-21px}
 }
 @media (max-width:759.98px){
-  .erp-tidy-grid,.erp-pk-grid{grid-template-columns:1fr}
+  .erp-tidy-grid{grid-template-columns:1fr}
   .erp-pk-card{padding:22px}
+  .erp-pk-list{grid-template-columns:1fr}
+  .erp-pk-card .btn{align-self:stretch;width:100%;min-width:0}
   .erp-flow-steps{grid-template-columns:1fr;gap:28px}
   .erp-flow-steps li{flex-direction:row;align-items:center;gap:12px;padding:18px 20px}
   .erp-flow-steps li:not(:last-child)::after{top:auto;right:auto;bottom:-19px;left:30px;transform:rotate(135deg)}
