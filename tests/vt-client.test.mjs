@@ -12,22 +12,53 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 const VT_SRC = () => read('assets/js/vt.js');
 
 // Menjalankan vt.js sekali dengan URL halaman, perujuk, dan kondisi browser tertentu.
-// Mengembalikan daftar kiriman (beacon/fetch) dan fungsi untuk memicu event 'load'.
-function run(href, { referrer = '', readyState = 'complete', webdriver = false, beacon = true, beaconOk = true } = {}) {
+// Mengembalikan daftar kiriman (beacon/fetch), fungsi untuk memicu event 'load' (window) dan
+// 'prerenderingchange' (document), serta objek document tiruan supaya readyState/prerendering bisa diubah.
+//   vtPath: nilai atribut data-vt-path di halaman (null = tidak ada elemen penanda)
+//   prerendering: document.prerendering (prerender Chrome)
+//   beaconThrows / fetchMode ('ok' | 'reject' | 'throw') / qsThrows: kondisi galat untuk jalur "tidak melempar"
+function run(href, {
+  referrer = '', readyState = 'complete', webdriver = false, beacon = true, beaconOk = true,
+  vtPath = null, prerendering = undefined, beaconThrows = false, fetchMode = 'ok', qsThrows = false,
+} = {}) {
   const sent = [];
   const listeners = [];
+  const docListeners = [];
   const u = new URL(href);
   const location = {
     href: u.href, protocol: u.protocol, host: u.host, hostname: u.hostname, port: u.port,
     pathname: u.pathname, search: u.search, hash: u.hash, origin: u.origin,
   };
   const navigator = { webdriver, userAgent: 'Mozilla/5.0 (X11; Linux x86_64) Chrome/140.0 Safari/537.36' };
-  if (beacon) navigator.sendBeacon = (url, body) => { sent.push({ via: 'beacon', url, body }); return beaconOk; };
-  const fetch = (url, init) => { sent.push({ via: 'fetch', url, init, body: init && init.body }); return Promise.resolve({ status: 204 }); };
-  const window = {
-    addEventListener: (type, fn, opts) => listeners.push({ type, fn, once: !!(opts && (opts === true || opts.once)) }),
+  if (beacon) {
+    navigator.sendBeacon = (url, body) => {
+      sent.push({ via: 'beacon', url, body });
+      if (beaconThrows) throw new TypeError('sendBeacon: Illegal invocation');
+      return beaconOk;
+    };
+  }
+  const fetch = (url, init) => {
+    sent.push({ via: 'fetch', url, init, body: init && init.body });
+    if (fetchMode === 'throw') throw new TypeError('fetch: Failed to execute');
+    if (fetchMode === 'reject') return Promise.reject(new TypeError('Failed to fetch'));
+    return Promise.resolve({ status: 204 });
   };
-  const document = { referrer, readyState };
+  const addTo = (list) => (type, fn, opts) => list.push({ type, fn, once: !!(opts && (opts === true || opts.once)) });
+  const window = { addEventListener: addTo(listeners) };
+  const marker = vtPath === null ? null : {
+    getAttribute: (name) => (name === 'data-vt-path' ? vtPath : null),
+    dataset: { vtPath },
+  };
+  const document = {
+    referrer,
+    readyState,
+    addEventListener: addTo(docListeners),
+    querySelector: (sel) => {
+      if (qsThrows) throw new Error('querySelector rusak');
+      return sel === '[data-vt-path]' ? marker : null;
+    },
+  };
+  if (prerendering !== undefined) document.prerendering = prerendering;
   const ctx = { window, location, navigator, document, fetch, URL, URLSearchParams, JSON, Promise, console };
   window.window = window;
   window.location = location;
@@ -36,13 +67,27 @@ function run(href, { referrer = '', readyState = 'complete', webdriver = false, 
   window.fetch = fetch;
   vm.createContext(ctx);
   vm.runInContext(VT_SRC(), ctx, { filename: 'vt.js' });
-  const fire = (type) => {
-    for (const l of listeners.filter((x) => x.type === type)) {
-      l.fn.call(window, { type });
-      if (l.once) listeners.splice(listeners.indexOf(l), 1);
+  const fireOn = (list, target) => (type) => {
+    for (const l of list.filter((x) => x.type === type)) {
+      l.fn.call(target, { type });
+      if (l.once) list.splice(list.indexOf(l), 1);
     }
   };
-  return { sent, fire, listeners };
+  return { sent, fire: fireOn(listeners, window), fireDoc: fireOn(docListeners, document), listeners, docListeners, document };
+}
+
+// Menangkap unhandledRejection selama fn berjalan dan beberapa putaran event loop sesudahnya.
+async function unhandledDuring(fn) {
+  const seen = [];
+  const onRej = (reason) => seen.push(reason);
+  process.on('unhandledRejection', onRej);
+  try {
+    fn();
+    for (let i = 0; i < 3; i++) await new Promise((r) => setTimeout(r, 5));
+  } finally {
+    process.off('unhandledRejection', onRej);
+  }
+  return seen;
 }
 
 // ---------- isi berkas: privasi ----------
@@ -148,6 +193,112 @@ test('vt.js: tanpa sendBeacon memakai fetch keepalive POST dengan body string', 
 test('vt.js: sendBeacon menolak antre (false) -> fallback fetch satu kali', () => {
   const { sent } = run('https://altora.id/', { beaconOk: false });
   assert.deepEqual(sent.map((s) => s.via), ['beacon', 'fetch']);
+});
+
+// ---------- jalur "tidak melempar": statistik tidak boleh merusak halaman ----------
+test('vt.js: sendBeacon melempar dan fetch reject -> tidak ada exception maupun unhandled rejection', async () => {
+  let r;
+  const seen = await unhandledDuring(() => {
+    assert.doesNotThrow(() => { r = run('https://altora.id/about', { beaconThrows: true, fetchMode: 'reject' }); });
+  });
+  assert.deepEqual(r.sent.map((s) => s.via), ['beacon', 'fetch'], 'beacon dicoba, lalu fallback fetch');
+  assert.deepEqual(seen, [], 'promise fetch yang reject harus ditangkap');
+});
+
+test('vt.js: sendBeacon melempar dan fetch melempar langsung -> tidak ada exception', async () => {
+  let r;
+  const seen = await unhandledDuring(() => {
+    assert.doesNotThrow(() => { r = run('https://altora.id/about', { beaconThrows: true, fetchMode: 'throw' }); });
+  });
+  assert.deepEqual(r.sent.map((s) => s.via), ['beacon', 'fetch']);
+  assert.deepEqual(seen, []);
+});
+
+test('vt.js: galat yang sama saat dikirim dari handler load -> handler tidak melempar', async () => {
+  for (const fetchMode of ['reject', 'throw']) {
+    const r = run('https://altora.id/about', { readyState: 'interactive', beaconThrows: true, fetchMode });
+    assert.equal(r.sent.length, 0);
+    const seen = await unhandledDuring(() => {
+      assert.doesNotThrow(() => r.fire('load'), `fetch ${fetchMode}: exception lolos dari handler load`);
+    });
+    assert.deepEqual(r.sent.map((s) => s.via), ['beacon', 'fetch'], fetchMode);
+    assert.deepEqual(seen, [], fetchMode);
+  }
+});
+
+// ---------- halaman 404: path tetap dari data-vt-path, bukan URL rusak ----------
+test('vt.js: data-vt-path="/404" dikirim sebagai p, bukan path rusak yang diminta', () => {
+  const { sent } = run('https://altora.id/aplikasi/salah-ketik?utm_source=wa', { vtPath: '/404', referrer: 'https://wa.me/' });
+  assert.equal(sent.length, 1);
+  assert.deepEqual(JSON.parse(sent[0].body), { p: '/404', r: 'wa.me', u: 'wa' });
+  assert.doesNotMatch(sent[0].body, /salah-ketik/);
+});
+
+test('vt.js: data-vt-path yang tidak diawali "/" diabaikan (path asli dipakai)', () => {
+  for (const v of ['', '404', 'https://evil.example/x', ' /404']) {
+    const { sent } = run('https://altora.id/contact', { vtPath: v });
+    assert.equal(sent.length, 1, JSON.stringify(v));
+    assert.equal(JSON.parse(sent[0].body).p, '/contact', JSON.stringify(v));
+  }
+});
+
+test('vt.js: path asli /admin* atau terlalu panjang tetap tidak dikirim walau ada data-vt-path', () => {
+  assert.equal(run('https://altora.id/admin/tidak-ada', { vtPath: '/404' }).sent.length, 0);
+  assert.equal(run('https://altora.id/' + 'x'.repeat(250), { vtPath: '/404' }).sent.length, 0);
+});
+
+test('vt.js: querySelector melempar -> path asli tetap dikirim', () => {
+  const { sent } = run('https://altora.id/contact', { qsThrows: true });
+  assert.equal(sent.length, 1);
+  assert.equal(JSON.parse(sent[0].body).p, '/contact');
+});
+
+test('404.html: <main id="main"> membawa data-vt-path="/404", vt.js mengirimnya, dan server mencatatnya apa adanya', async () => {
+  const main = read('404.html').match(/<main\b[^>]*>/);
+  assert.ok(main, '404.html tanpa <main>');
+  assert.match(main[0], /\bid="main"/);
+  const v = (main[0].match(/\bdata-vt-path="([^"]*)"/) || [])[1];
+  assert.equal(v, '/404', `penanda di 404.html: ${main[0]}`);
+  const { sent } = run('https://altora.id/halaman-yang-tidak-ada.html', { vtPath: v });
+  assert.equal(JSON.parse(sent[0].body).p, '/404');
+  const { cleanPath } = await import('../lib/stats.js');
+  assert.equal(cleanPath('/404'), '/404', 'server harus menyimpan /404 apa adanya (titik tetap cleanPath)');
+});
+
+test('hanya 404.html yang memakai data-vt-path (halaman lain mencatat path aslinya)', () => {
+  const users = htmlFiles().filter((p) => !p.startsWith('dist/') && !p.startsWith('node_modules/') && /data-vt-path=/.test(read(p)));
+  assert.deepEqual(users, ['404.html']);
+});
+
+// ---------- prerender Chrome: hanya dihitung bila halaman benar-benar ditampilkan ----------
+test('vt.js: document.prerendering -> tidak dikirim sampai prerenderingchange, lalu sekali', () => {
+  const r = run('https://altora.id/aplikasi/erp', { prerendering: true, readyState: 'complete' });
+  assert.equal(r.sent.length, 0, 'halaman prerender (belum dilihat) tidak boleh dihitung');
+  assert.ok(r.docListeners.some((l) => l.type === 'prerenderingchange'), 'harus menunggu prerenderingchange di document');
+  r.document.prerendering = false;
+  r.fireDoc('prerenderingchange');
+  assert.equal(r.sent.length, 1, 'dikirim saat halaman diaktifkan');
+  assert.deepEqual(JSON.parse(r.sent[0].body), { p: '/aplikasi/erp', r: '', u: '' });
+  r.fireDoc('prerenderingchange');
+  r.fire('load');
+  assert.equal(r.sent.length, 1, 'tetap sekali');
+});
+
+test('vt.js: prerender yang diaktifkan sebelum load selesai -> menunggu load', () => {
+  const r = run('https://altora.id/about', { prerendering: true, readyState: 'interactive' });
+  r.fire('load');                                   // load selama prerender belum boleh mengirim
+  assert.equal(r.sent.length, 0);
+  r.document.prerendering = false;
+  r.fireDoc('prerenderingchange');
+  assert.equal(r.sent.length, 0, 'aktif, tetapi halaman belum selesai dimuat');
+  r.fire('load');
+  assert.equal(r.sent.length, 1);
+});
+
+test('vt.js: document.prerendering false -> langsung seperti biasa', () => {
+  const r = run('https://altora.id/about', { prerendering: false });
+  assert.equal(r.sent.length, 1);
+  assert.equal(r.docListeners.length, 0);
 });
 
 // ---------- pemasangan di halaman ----------
