@@ -248,14 +248,17 @@ def pic(sid, alt, big=False):
 def highlights_sec(a: dict) -> str:
     """Fitur andalan: tab (role=tablist) + panggung klip, dihidupkan oleh assets/js/erp-features.js.
     Video memakai data-src (tanpa src) dan preload="none": skrip hanya mengisi src klip yang aktif.
-    Tanpa JS hanya panel pertama yang terlihat (panel lain ber-hidden) dan poster tetap tampil."""
+    Tanpa JS hanya panel pertama yang terlihat (panel lain ber-hidden) dan poster tetap tampil.
+    Isi tab hanya elemen frasa (button tidak boleh berisi h3/p): span.erp-hl-name (nama tab via aria-labelledby),
+    span.erp-hl-desc (aria-describedby), span.erp-hl-bar > i (garis progres)."""
     hl = a.get('highlights')
     if not hl:
         return ''
     tabs = ''.join(
         f'<button aria-controls="erp-hl-panel-{i}" aria-describedby="erp-hl-tab-{i}-d" aria-labelledby="erp-hl-tab-{i}-t" '
         f'aria-selected="{"true" if i == 0 else "false"}" class="erp-hl-tab" data-i="{i}" id="erp-hl-tab-{i}" role="tab" '
-        f'tabindex="{0 if i == 0 else -1}" type="button"><h3 id="erp-hl-tab-{i}-t">{e(t)}</h3><p id="erp-hl-tab-{i}-d">{e(d)}</p>'
+        f'tabindex="{0 if i == 0 else -1}" type="button"><span class="erp-hl-name" id="erp-hl-tab-{i}-t">{e(t)}</span>'
+        f'<span class="erp-hl-desc" id="erp-hl-tab-{i}-d">{e(d)}</span>'
         f'<span aria-hidden="true" class="erp-hl-bar"><i></i></span></button>' for i, (_, t, d) in enumerate(hl))
     panels = ''.join(
         f'<div aria-labelledby="erp-hl-tab-{i}-t" class="erp-hl-panel" id="erp-hl-panel-{i}" role="tabpanel" tabindex="0"{" hidden" if i else ""}>'
@@ -360,8 +363,8 @@ def hub():
           'hasPart': [{'@type': 'CreativeWork', 'additionalType': 'https://schema.org/SoftwareApplication', 'name': a['name'], 'url': SITE + f'/aplikasi/{k}'} for k, a in APPS.items()]}
     body = f'''<main class="ct-page svd-page ap2-page">
 <section class="svd-hero"><div class="ct-wrap ap2-hero ap2-hero-hub"><div class="ap2-hero-copy"><p class="eyebrow eyebrow-purple">Aplikasi buatan Altora</p>
-<h1>Aplikasi yang kami kembangkan dan pakai sendiri.</h1>
-<p class="ct-lead">Selain mengerjakan aplikasi untuk klien, kami mengembangkan dan memakai aplikasi sendiri setiap hari. Hasilnya bisa dipakai juga oleh organisasi Anda, atau menjadi dasar aplikasi custom yang disesuaikan dengan proses Anda.</p></div>
+<h1>Aplikasi yang dikembangkan Altora untuk bisnis.</h1>
+<p class="ct-lead">Selain mengerjakan aplikasi untuk klien, kami mengembangkan aplikasi sendiri, dari ERP sampai lembar kerja. Aplikasi ini bisa dipakai organisasi Anda, atau menjadi dasar aplikasi custom yang mengikuti proses Anda.</p></div>
 <div class="ab-collage ab-collage-hub"><figure class="ap2-shot ab-c1"><div class="ap2-bar"><i></i><i></i><i></i></div><img alt="" src="{IMG}fieldops-overview.webp"/></figure><figure class="ap2-shot ab-c2"><div class="ap2-bar"><i></i><i></i><i></i></div><img alt="" src="{IMG}office-board.webp"/></figure><figure class="ap2-shot ab-c3"><div class="ap2-bar"><i></i><i></i><i></i></div><img alt="" src="{IMG}teams-overview.webp"/></figure></div></div></section>
 <section class="svd-sec"><div class="ct-wrap ap2-cards">{cards}</div></section>
 <section class="svd-sec ap2-more"><div class="ct-wrap"><div class="ap2-more-panel"><div class="ap2-more-copy"><h2>Butuh yang berbeda?</h2><p>Kami membuat aplikasi custom yang mengikuti proses kerja Anda, lengkap dengan website dan SEO.</p>

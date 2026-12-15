@@ -180,7 +180,7 @@ def check_erp():
         if not tl or tl.attrs.get('role') != 'tablist':
             fail(f'{rel}: div.erp-hl-tabs[role=tablist] tidak ada')
         tabs = tl.find_all('button', cls='erp-hl-tab') if tl else []
-        titles = [(t.find('h3').get_text() if t.find('h3') else None) for t in tabs]
+        titles = [(t.find('span', cls='erp-hl-name').get_text() if t.find('span', cls='erp-hl-name') else None) for t in tabs]
         if titles != TABS:
             fail(f'{rel}: judul tab {titles}, harus {TABS}')
         stage = sec.find('div', cls='erp-hl-stage')
@@ -196,9 +196,18 @@ def check_erp():
                 fail(f'{rel}: tab ke-{i}: aria-controls {a.get("aria-controls")!r} tidak cocok dengan panel erp-hl-panel-{i}')
             if a.get('aria-selected') != ('true' if i == 0 else 'false'):
                 fail(f'{rel}: tab ke-{i}: aria-selected {a.get("aria-selected")!r}')
-            bar = t.find('span', cls='erp-hl-bar')
-            if not t.find('p') or not bar or not bar.find('i'):
-                fail(f'{rel}: tab ke-{i} harus berisi h3, p, dan span.erp-hl-bar > i')
+            name, desc, bar = (t.find('span', cls=c) for c in ('erp-hl-name', 'erp-hl-desc', 'erp-hl-bar'))
+            if not name or not desc or not bar or not bar.find('i'):
+                fail(f'{rel}: tab ke-{i} harus berisi span.erp-hl-name, span.erp-hl-desc, dan span.erp-hl-bar > i')
+            # button hanya boleh berisi elemen frasa (tanpa h1-h6, p, div, ul, ...)
+            blocks = sorted({n.tag for n in t.walk() if n.tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div', 'ul', 'ol', 'figure', 'section')})
+            if blocks:
+                fail(f'{rel}: tab ke-{i} berisi elemen non-frasa {blocks}')
+            # nama tab = judul saja; deskripsi lewat aria-describedby
+            if not name or not name.attrs.get('id') or a.get('aria-labelledby') != name.attrs['id']:
+                fail(f'{rel}: tab ke-{i}: aria-labelledby harus menunjuk id span.erp-hl-name')
+            if not desc or not desc.attrs.get('id') or a.get('aria-describedby') != desc.attrs['id']:
+                fail(f'{rel}: tab ke-{i}: aria-describedby harus menunjuk id span.erp-hl-desc')
         for i, p in enumerate(panels):
             a = p.attrs
             if a.get('role') != 'tabpanel' or a.get('id') != f'erp-hl-panel-{i}':
@@ -268,6 +277,10 @@ if hub is not None:
     check_seo('aplikasi.html', hub)
     if 'Altora ERP' not in ''.join(title_desc(hub)):
         fail('aplikasi.html: title/description belum menyebut Altora ERP')
+    # hub tidak boleh menyiratkan semua aplikasi dipakai sendiri oleh Altora (Altora ERP di kartu pertama)
+    m = re.search(r'pakai sendiri|memakai aplikasi sendiri|dipakai sendiri', html.unescape(hub), re.I)
+    if m:
+        fail(f'aplikasi.html: klaim "{m.group(0)}"')
 for rel in ('index.html', 'beranda.html'):
     first_card_href(rel, read(rel), r'<div class="ap2-cards">.*?<!-- apps:end -->')
 
