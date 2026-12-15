@@ -1,0 +1,147 @@
+/* Altora ERP (/aplikasi/erp), fitur andalan: tab berjalan + klip layar. Hanya dimuat di halaman ERP.
+   - Tab aktif memutar klipnya. Garis progres (CSS, durasi --erp-dur) memindah ke tab berikut saat animasinya selesai,
+     jadi jeda garis = jeda rotasi. Durasi = panjang klip bila sudah diketahui, cadangan DUR_MS bila belum atau klip gagal.
+   - Jeda (.is-paused, klip ikut jeda): daftar tab di-hover/disentuh, fokus di dalam bagian, bagian < 25% terlihat,
+     atau tab browser tersembunyi. Pengunjung memilih tab (klik/panah) = rotasi berhenti, klip diputar sekali.
+   - Klip baru diunduh saat tab-nya aktif, bagiannya terlihat, dan halaman selesai dimuat (event load).
+   - Kurangi gerak: tanpa rotasi dan tanpa klip, poster saja.
+   - Tanpa JS: semua tab dan poster tampil bertumpuk (lihat blok Altora ERP di apps.css). */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-erp-hl]');
+  if (!root) return;
+  var DUR_MS = 7000;
+  var list = root.querySelector('[role="tablist"]');
+  var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  if (!list || !tabs.length || panels.indexOf(null) > -1) return;
+  var clips = panels.map(function (p) { return p.querySelector('video'); });
+  var bars = tabs.map(function (t) { return t.querySelector('.erp-hl-bar > i'); });
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, chosen = false, seen = false, hover = false, focus = false, running = false, synced = false;
+  var loaded = document.readyState === 'complete';   // klip menunggu event load, tidak berebut dengan gambar hero
+  var failed = [];
+
+  root.classList.add('js-on');
+
+  function setDur(ms) { root.style.setProperty('--erp-dur', Math.round(ms) + 'ms'); }
+  function restartBar() { var b = bars[cur]; if (!b) return; b.classList.add('is-reset'); void b.offsetWidth; b.classList.remove('is-reset'); }
+
+  /* Putar atau jeda klip aktif sesuai keadaan; src diisi dari data-src hanya di sini (klip aktif, bagian terlihat). */
+  function sync(force) {
+    var paused = document.hidden || !seen || (!chosen && (hover || focus));
+    root.classList.toggle('is-paused', paused);
+    var v = clips[cur];
+    if (still || !v || failed[cur]) return;
+    if (paused) { v.pause(); running = false; return; }
+    if (!loaded || (running && !force)) return;
+    running = true;
+    if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  /* Desktop: deskripsi hanya tampil di tab aktif. Cadangkan tinggi deskripsi terpanjang (--erp-desc-h) supaya
+     tinggi bagian tidak berubah saat tab berganti (tanpa pergeseran layout). Dihitung ulang saat lebar berubah. */
+  var descs = tabs.map(function (t) { return t.querySelector('.erp-hl-desc'); }).filter(Boolean);
+  function fit() {
+    root.style.removeProperty('--erp-desc-h');
+    var h = 0;
+    descs.forEach(function (d) { h = Math.max(h, d.scrollHeight); });
+    if (h) root.style.setProperty('--erp-desc-h', h + 'px');
+  }
+
+  /* Geser baris tab (< 1080 px) supaya tab aktif terlihat; hanya baris itu yang digeser, bukan halaman. */
+  function follow() {
+    if (list.scrollWidth - list.clientWidth < 2) return;
+    var x = tabs[cur].getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft;
+    list.scrollTo({ left: x - (parseFloat(getComputedStyle(list).paddingLeft) || 0), behavior: still ? 'auto' : 'smooth' });
+  }
+
+  function select(i, user) {
+    if (user && !chosen) {
+      chosen = true;
+      root.classList.add('is-stopped');
+      clips.forEach(function (v) { if (v) v.loop = false; });
+    }
+    cur = i;
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+      panels[k].classList.toggle('is-active', on);
+      if (!on && clips[k]) clips[k].pause();
+    });
+    var v = clips[i];
+    synced = !!(v && !failed[i] && v.duration > 0 && isFinite(v.duration));
+    setDur(synced ? v.duration * 1000 : DUR_MS);
+    if (v && v.getAttribute('src') && !failed[i]) { try { v.currentTime = 0; } catch (e) {} }
+    restartBar();
+    follow();
+    sync(true);
+  }
+
+  clips.forEach(function (v, k) {
+    if (!v) return;
+    /* Klip mulai berputar: samakan garis dengan panjang klip, kecuali garis sudah jalan > 1,5 s (koneksi lambat). */
+    v.addEventListener('playing', function () {
+      if (k !== cur || chosen || synced) return;
+      synced = true;
+      var a = bars[k] && bars[k].getAnimations ? bars[k].getAnimations()[0] : null;
+      if (!a || a.currentTime > 1500 || !(v.duration > 0) || !isFinite(v.duration)) return;
+      setDur(v.duration * 1000);
+      restartBar();
+    });
+    /* Klip gagal: kembali ke poster (tanpa src) dan jangan dicoba lagi; rotasi tetap memakai DUR_MS. */
+    v.addEventListener('error', function () {
+      failed[k] = true;
+      v.removeAttribute('src');
+      v.load();
+    });
+  });
+
+  list.addEventListener('animationend', function (e) {
+    if (!still && !chosen && e.target === bars[cur]) select((cur + 1) % tabs.length, false);
+  });
+  tabs.forEach(function (t, k) { t.addEventListener('click', function () { select(k, true); }); });
+  list.addEventListener('keydown', function (e) {
+    var n = tabs.length, i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n
+      : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    select(j, true);
+    tabs[j].focus();
+  });
+
+  function setHover(on) { hover = on; sync(); }
+  list.addEventListener('mouseenter', function () { setHover(true); });
+  list.addEventListener('mouseleave', function () { setHover(false); });
+  list.addEventListener('touchstart', function () { setHover(true); }, { passive: true });
+  list.addEventListener('touchend', function () { setHover(false); });
+  list.addEventListener('touchcancel', function () { setHover(false); });
+  root.addEventListener('focusin', function () { focus = true; sync(); });
+  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { focus = false; sync(); } });
+  document.addEventListener('visibilitychange', function () { sync(); });
+
+  if (!loaded) window.addEventListener('load', function () { loaded = true; fit(); sync(); });
+  var lastW = -1;
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function () { var w = list.clientWidth; if (w !== lastW) { lastW = w; fit(); } }).observe(list);
+  } else {
+    fit();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      seen = es[es.length - 1].intersectionRatio >= 0.25;
+      sync();
+    }, { threshold: 0.25 }).observe(root);
+  } else {
+    seen = true;
+  }
+  select(0, false);
+})();
