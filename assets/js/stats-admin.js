@@ -10,6 +10,7 @@
   var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   var MSG_SESSION = 'Sesi admin habis, muat ulang halaman.';
   var MSG_NETWORK = 'Gagal memuat statistik. Coba lagi.';
+  var MSG_FORBIDDEN = 'Akun Anda tidak punya akses ke statistik. Hubungi admin Altora.';
   var MAX_COUNTRIES = 10;
   var MIN_BUSY_MS = 400;          // galat yang datang seketika tetap memperlihatkan bahwa permintaan ulang sungguh terjadi
   var COLOR = { bar: '#A98BFF', line: '#5B3FC4', grid: '#F1EDFD', base: '#CFC3F7', band: '#F3F0FD' };
@@ -69,10 +70,13 @@
       cache: 'no-store',
     }).then(function (r) {
       if (r.type === 'opaqueredirect' || r.status === 401) return { kind: 'session' };
+      // 403 = Cloudflare Access: sudah login, tetapi akun tidak diizinkan (halaman HTML, bukan JSON)
+      if (r.status === 403) return { kind: 'forbidden' };
       return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { kind: 'network' }; });
     }).then(function (x) {
       if (my !== seq) return;
       if (x.kind === 'session') return failLater(MSG_SESSION, 'reload');
+      if (x.kind === 'forbidden') return failLater(MSG_FORBIDDEN, 'denied');
       if (x.kind === 'network' || !x.j || typeof x.j !== 'object') return failLater(MSG_NETWORK, 'retry');
       if (x.j.ok) return render(x.j);
       if (x.status === 503) return failLater(x.j.error || MSG_NETWORK, null);
@@ -87,16 +91,17 @@
     bodyEl.removeAttribute('aria-busy');
   }
 
-  // action: 'retry' (Coba lagi), 'reload' (sesi habis: hanya muat ulang halaman yang menolong), null (tanpa tombol)
+  // action: 'retry' (Coba lagi), 'reload' (sesi habis: hanya muat ulang halaman yang menolong),
+  //         'denied' (akun tanpa akses: tanpa tombol, meminta ulang akan ditolak lagi), null (tanpa tombol)
   function fail(text, action) {
     done();
     bodyEl.hidden = true;
     rangeEl.textContent = '';                     // jangan biarkan rentang periode lama di samping periode yang gagal
     msgText.textContent = text;
     retryAction = action;
-    retry.hidden = !action;
+    retry.hidden = !action || action === 'denied';
     retry.textContent = action === 'reload' ? 'Muat ulang halaman' : 'Coba lagi';
-    reloadBtn.hidden = action === 'reload';      // "Muat ulang" di kepala hanya meminta ulang dan akan 401 lagi
+    reloadBtn.hidden = action === 'reload' || action === 'denied';   // "Muat ulang" di kepala hanya meminta ulang: 401/403 lagi
     msg.hidden = false;
   }
 
