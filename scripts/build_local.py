@@ -10,6 +10,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_data import (OFFICES, ORG_ID, FACTS, PHONE_DISPLAY, EMAIL, one_line, with_city, label_lc, maps_link, org, office_node, office_id, map_html)
 from portofolio_data import BY as PF, card as pf_card
+from kota_utama_data import UPDATED, list_sec, rich, t2a_wrap
 
 root = pathlib.Path(__file__).resolve().parent.parent
 CSS_VER = '20261016i'
@@ -103,8 +104,23 @@ CITIES = [
          intents=[('/jasa-pembuatan-aplikasi-samarinda', 'Jasa pembuatan aplikasi & software custom di Samarinda', 'Sudah tahu yang dibutuhkan? Aplikasi web atau Android khusus untuk approval, absensi, stok, atau laporan.'),
                   ('/jasa-pembuatan-website-samarinda', 'Jasa pembuatan website Samarinda', 'Company profile, website instansi, dan landing page.'),
                   ('/jasa-seo-samarinda', 'Jasa SEO Samarinda', 'Website sudah ada, tapi belum muncul di Google.'),
+                  ('/jual-starlink-samarinda', 'Jasa pasang Starlink Samarinda', 'Kit Starlink, survei, dan pemasangan untuk rumah, kantor, dan kapal di Sungai Mahakam.'),
                   ('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda', 'CCTV kantor, rumah, dan gudang, termasuk tenaga surya.'),
-                  ('/it-support-samarinda', 'IT support Samarinda', 'Perawatan komputer, jaringan, dan server kantor.')],
+                  ('/it-support-samarinda', 'IT support Samarinda', 'Perawatan komputer, jaringan, dan server kantor.'),
+                  # <!-- tahap2a-links --> (dibungkus penanda otomatis lewat kota_utama_data.T2A)
+                  ('/jasa-instalasi-jaringan-samarinda', 'Jasa instalasi jaringan Samarinda', 'Kabel LAN, Wi-Fi, switch PoE, rak, dan fiber optik untuk kantor dan gedung.'),
+                  ('/rak-server-samarinda', 'Rak server Samarinda', 'Pengadaan dan pemasangan rak server, PDU, dan perlengkapan ruang server.'),
+                  ('/starlink-kapal-tongkang', 'Starlink kapal & tongkang', 'Pemasangan Starlink di kapal dan tongkang.')],
+                  # <!-- /tahap2a-links -->
+         updated=UPDATED,
+         news='Kami juga hadir di kegiatan teknologi kota ini: pada 28 November 2026, founder Altora, Richard Chandra Tjiang, menjadi pembicara talkshow '
+              '“Agentic Employee” di IDE.IND Samarinda, BIG Mall Samarinda. [Baca rangkumannya](/blog/ide-ind-samarinda-agentic-employee).',
+         process=('Cara kerja dan yang Anda terima', 'Dari diskusi pertama sampai serah terima, ditangani tim yang sama.',
+                  [('Konsultasi', 'Diskusi awal gratis di kantor cabang kami di Palaran, di lokasi Anda, atau lewat WhatsApp.'),
+                   ('Analisis & rancangan', 'Kami pelajari alur kerja Anda, lalu menyusun rancangan solusinya.'),
+                   ('Penawaran tertulis', 'Proposal, rencana kerja, dan jadwal tiap tahap ditulis sebelum pekerjaan dimulai, termasuk kepemilikan kode sumber dan data.'),
+                   ('Pengerjaan bertahap', 'Pengembangan per tahap dengan demo berkala, supaya hasilnya bisa dicoba lebih awal.'),
+                   ('Serah terima & dukungan', 'Pelatihan pengguna, dokumentasi, dan berita acara serah terima, lalu dukungan lewat WhatsApp, akses jarak jauh, atau kunjungan.')]),
          visit=('Tim kami datang untuk survei, diskusi kebutuhan, pemasangan, dan pelatihan di seluruh kota: Palaran, Samarinda Ilir, Kota, '
                 'Seberang, Ulu, dan Utara, Sambutan, Sungai Kunjang, Sungai Pinang, dan Loa Janan Ilir, '
                 'juga ke Kutai Kartanegara dan Bontang sesuai jadwal.'),
@@ -117,15 +133,21 @@ CITIES = [
                'Kantor cabang Altora Indonesia: Jl. Dayak ASB, Bukuan, Kecamatan Palaran, Kota Samarinda, Kalimantan Timur. Telepon/WhatsApp +62 851-9091-1170, email hello@altora.id.'),
               ('Bisakah saya datang ke kantor, atau tim yang datang ke lokasi saya?',
                'Keduanya bisa. Kabari kami lewat WhatsApp untuk mengatur jadwal. Di sini tim kami biasa datang untuk survei, demo, dan pelatihan pengguna di kantor Anda.'),
-              PRICE_QA('Samarinda'), TIME_QA,
+              PRICE_QA('Samarinda'),
               ('Apa contoh proyek Altora di kota ini?',
                'Di Universitas Mulawarman kami memasang lebih dari 50 CCTV siap analitik AI dan smartlock di Fakultas Farmasi, membuat absensi pengenalan wajah dari kamera CCTV, '
                'serta website Fakultas Ekonomi dan Bisnis dan Fakultas Farmasi. Kami juga membuat sistem antrian dan pendaftaran untuk klinik swasta setempat.'),
-              SUPPORT_QA, FREELANCE_QA,
+              ('Apa yang diserahkan Altora saat proyek selesai?',
+               'Aplikasi atau website yang sudah diuji bersama pengguna, pelatihan pengguna, dokumentasi, dan kode sumber sesuai kontrak, dicatat dalam berita acara serah terima. '
+               'Setelah itu dukungan berjalan lewat WhatsApp di jam kerja, akses jarak jauh, dan kunjungan ke lokasi bila perlu.'),
+              FREELANCE_QA,
+              ('Sistem kami di Samarinda dibuat vendor lain. Bisakah Altora melanjutkannya?',
+               'Bisa. Tim kami di Samarinda memeriksa dulu sistem yang sedang dipakai. Setelah itu kita putuskan bersama apakah sistem itu cukup diperbaiki, '
+               'dikembangkan, atau disambungkan ke aplikasi baru lewat integrasi data, sehingga data dan pekerjaan lama tetap terpakai.'),
               ('Apakah Altora bisa melayani instansi pemerintah di Samarinda?',
                'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Pemerintah Kota Samarinda termasuk klien kami.'),
               ('Selain software, apakah Altora juga memasang CCTV dan perangkat?',
-               'Ya. Untuk perusahaan dan instansi di Kalimantan Timur kami menyediakan pengadaan dan pemasangan perangkat (CCTV, jaringan, server rack, GPS tracker). '
+               'Ya. Untuk perusahaan dan instansi di Kalimantan Timur kami menyediakan pengadaan dan pemasangan perangkat (CCTV, jaringan, server rack, GPS tracker, dan kit Starlink). '
                'Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus kami layani di Samarinda.')],
          nearby=[('/software-house-balikpapan', 'Software house Balikpapan'), ('/software-house-kalimantan-timur', 'Software house Kalimantan Timur'),
                  ('/software-house-kutai-kartanegara', 'Software house Kutai Kartanegara'), ('/software-house-bontang', 'Software house Bontang'),
@@ -152,7 +174,23 @@ CITIES = [
          intents=[('/jasa-pembuatan-aplikasi-balikpapan', 'Jasa pembuatan aplikasi & software custom di Balikpapan', 'Sudah tahu yang dibutuhkan? Aplikasi web atau Android khusus untuk pelaporan lapangan, approval, atau stok.'),
                   ('/jasa-pembuatan-website-balikpapan', 'Jasa pembuatan website Balikpapan', 'Company profile, website instansi, dan landing page.'),
                   ('/jasa-seo-balikpapan', 'Jasa SEO Balikpapan', 'Website sudah ada, tapi belum muncul di Google.'),
-                  ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim', 'Jaringan, CCTV AI, dan perangkat untuk site dan kantor.')],
+                  ('/jual-starlink-balikpapan', 'Jasa pasang Starlink Balikpapan', 'Starlink sebagai internet cadangan kantor dan gudang, serta di kapal dan tugboat.'),
+                  ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim', 'Jaringan, CCTV AI, dan perangkat untuk site dan kantor.'),
+                  # <!-- tahap2a-links --> (dibungkus penanda otomatis lewat kota_utama_data.T2A)
+                  ('/jasa-instalasi-jaringan-balikpapan', 'Jasa instalasi jaringan Balikpapan', 'Kabel LAN, Wi-Fi, switch PoE, rak, dan fiber optik untuk kantor dan gudang.'),
+                  ('/rak-server-balikpapan', 'Rak server Balikpapan', 'Pengadaan dan pemasangan rak server, PDU, dan perlengkapan ruang server.'),
+                  ('/jasa-pasang-cctv-balikpapan', 'Jasa pasang CCTV Balikpapan', 'CCTV untuk kantor, gudang, dan area kerja perusahaan.')],
+                  # <!-- /tahap2a-links -->
+         updated=UPDATED,
+         news='Di luar proyek klien, tim Altora membimbing siswa SMP Negeri 5 Balikpapan membangun sistem barang hilang berbasis AI hingga meraih '
+              'Juara 2 Nasional Innovakids 2026. [Baca ceritanya](/blog/membimbing-smpn-5-balikpapan-innovakids-2026).',
+         process=('Cara kerja untuk kantor dan tim lapangan', '',
+                  [('Konsultasi di kantor atau di lokasi Anda', 'Gratis. Tim kami datang ke kantor atau site Anda di Balikpapan, atau Anda mampir ke Jl. Soekarno Hatta, Muara Rapak.'),
+                   ('Pemetaan alur kantor dan lapangan', 'Termasuk titik yang sinyalnya lemah, supaya aplikasi dirancang tetap berjalan lalu menyinkronkan data begitu terhubung.'),
+                   ('Penawaran dan kontrak', 'Lingkup, jadwal, serta kepemilikan kode sumber dan data ditulis sebelum pekerjaan dimulai; untuk instansi, invoice dan berita acara kami siapkan.'),
+                   ('Pengembangan dan uji coba lapangan', 'Demo berkala di setiap tahap, lalu uji coba bersama tim Anda di lokasi kerja.'),
+                   ('Serah terima dan dukungan', 'Pelatihan pengguna dan berita acara serah terima; kendala berikutnya ditanggapi lewat WhatsApp dan akses jarak jauh, '
+                                                 'dan tim bisa datang ke lokasi bila diperlukan.')]),
          visit=('Tim kami melayani seluruh kota (Balikpapan Utara, Tengah, Kota, Selatan, Timur, dan Barat), '
                 'termasuk kawasan industri dan pergudangan, serta Penajam Paser Utara dan IKN Nusantara sesuai jadwal.'),
          directions=('Kantor pusat kami berada di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara. Kabari kami lewat WhatsApp sebelum datang '
@@ -167,9 +205,11 @@ CITIES = [
                'deteksi APD berbasis AI untuk PT Multi Harapan Utama, dan HRIS mobile untuk Bukit Baiduri Energi.'),
               ('Apakah aplikasinya bisa dipakai di site yang sinyalnya lemah?',
                'Bisa. Aplikasi lapangan dapat dirancang menyimpan data di HP saat sinyal lemah, lalu mengirimnya ke server begitu terhubung.'),
-              SUPPORT_QA, FREELANCE_QA,
+              ('Bagaimana dukungan kalau aplikasi bermasalah saat dipakai di site?',
+               'Kendala dicek dulu lewat WhatsApp dan akses jarak jauh, dan tim bisa datang ke lokasi bila diperlukan. Cakupan pemeliharaan, pembaruan, dan backup ditulis di kontrak.'),
               ('Apakah Altora juga menyediakan perangkat untuk perusahaan di Balikpapan?',
-               'Ya. Kami menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur, termasuk kota ini: CCTV, jaringan, server rack, GPS tracker, dan videotron.')],
+               'Ya. Kami menyediakan pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur, termasuk kota ini: CCTV, jaringan, server rack, GPS tracker, videotron, '
+               'dan kit Starlink. Sejak 2021 kami menangani pengadaan dan instalasi jaringan di Kota Balikpapan dan kawasan IKN.')],
          nearby=[('/software-house-samarinda', 'Software house Samarinda'), ('/software-house-kalimantan-timur', 'Software house Kalimantan Timur'),
                  ('/software-house-penajam-paser-utara', 'Software house Penajam Paser Utara'), ('/software-house-ikn', 'Software house IKN Nusantara'),
                  ('/blog/cara-memilih-software-house-samarinda-balikpapan', 'Cara memilih software house'), ('/portofolio', 'Semua portofolio')]),
@@ -243,7 +283,7 @@ def services_full_html(c):
 
 def intents_html(c):
     head = 'Kantor dan layanan Altora di Kalimantan Timur' if c.get('regions') else 'Cari layanan yang lebih spesifik?'
-    items = ''.join(f'<a class="lc-svc" href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for u, t, d in c['intents'])
+    items = ''.join(t2a_wrap(u, f'<a class="lc-svc" href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>') for u, t, d in c['intents'])
     return f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>{e(head)}</h2></div><div class="lc-svcs">{items}</div></div></section>'
 
 
@@ -287,9 +327,10 @@ def facts_html(c):
             ('Rekam jejak', f'{FACTS["projects"]} proyek, {FACTS["team"]} ahli in-house'),
             ('Area layanan', 'Seluruh Kalimantan Timur; proyek software juga dikerjakan jarak jauh')]
     dl = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
+    upd = c.get('updated', (TODAY, TODAY_ID))   # halaman yang isinya diperbarui terpisah membawa tanggalnya sendiri
     return (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts">'
             f'<h2>Ringkasan: software house {e(c["city"])}</h2><dl>{dl}</dl>'
-            f'<p class="lc-note">Diperbarui <time datetime="{TODAY}">{TODAY_ID}</time>.</p></div></div></section>')
+            f'<p class="lc-note">Diperbarui <time datetime="{upd[0]}">{upd[1]}</time>.</p></div></div></section>')
 
 
 def rich_body(c, msg):
@@ -297,7 +338,8 @@ def rich_body(c, msg):
     needs = ''.join(f'<li><b>{e(t)}</b><span>{e(d)}</span></li>' for t, d in c['needs'])
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c['faq'])
     nearby = ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in c['nearby'])
-    about = ''.join(f'<p>{e(p)}</p>' for p in c['about'])
+    about = ''.join(f'<p>{e(p)}</p>' for p in c['about']) + (f'<p>{rich(c["news"])}</p>' if c.get('news') else '')
+    proc = '\n' + list_sec(*c['process'], ordered=True, sec_id='cara-kerja') if c.get('process') else ''
     return f'''<main class="ct-page svd-page lc-page">
 <section class="svd-hero"><div class="ct-wrap svd-hero-grid">
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/beranda">Beranda</a><span>/</span><a href="/area-layanan">Area layanan</a><span>/</span><span>{e(c["city"])}</span></nav>
@@ -310,7 +352,7 @@ def rich_body(c, msg):
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Kenapa memilih Altora</h2></div><div class="svd-dos lc-why">{why}</div></div></section>
 {services_full_html(c)}
 {proof_html(c)}
-<section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid"><div class="pd-block-head"><h2>Kebutuhan yang sering kami kerjakan</h2></div><ul class="lc-needs">{needs}</ul></div></section>
+<section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid"><div class="pd-block-head"><h2>Kebutuhan yang sering kami kerjakan</h2></div><ul class="lc-needs">{needs}</ul></div></section>{proc}
 {intents_html(c)}
 {office_html(c)}
 {guides_html()}
@@ -380,7 +422,7 @@ def page(c):
     ld = {'@context': 'https://schema.org', '@graph': [org()] + [office_node(o) for o in local_offices] + [
         {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': c['title'], 'description': c['desc'], 'inLanguage': 'id-ID',
          'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'},
-         'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + HERO}, 'dateModified': TODAY},
+         'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + HERO}, 'dateModified': c.get('updated', (TODAY,))[0]},
         {'@type': 'Service', '@id': SITE + url + '#layanan', 'name': c['h1'], 'serviceType': 'Software house',
          'description': c['desc'], 'url': SITE + url,
          'provider': {'@id': office_id(local_offices[0]) if local_offices else ORG_ID},
@@ -500,4 +542,5 @@ if __name__ == '__main__':
     from build_area import update_sitemap
     update_sitemap(['/' + c['slug'] for c in CITIES if c.get('indexed', True)],
                    drop=['/' + c['slug'] for c in CITIES if not c.get('indexed', True)], lastmod=TODAY)
+    update_sitemap(['/' + c['slug'] for c in CITIES if c.get('updated')], lastmod=UPDATED[0])   # isi diperbarui terpisah (kota_utama_data)
     print('halaman lokal:', len(CITIES), '| noindex:', sum(1 for c in CITIES if not c.get('indexed', True)))

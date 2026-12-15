@@ -11,6 +11,7 @@ from build_area import shell, update_sitemap, CITIES as AREA, SITE, WA, office_o
 from site_data import ORG_ID, org, with_city, label_lc
 from pengadaan_data import PRODUCTS as PG
 from portofolio_data import BY as PF, card as pf_card
+from kota_utama_data import STARLINK_LOCAL, STARLINK_STEP_HANDOVER, UPDATED, link as t2a_link
 
 root = pathlib.Path(__file__).resolve().parent.parent
 e = lambda t: html.escape(str(t), quote=True)
@@ -130,11 +131,11 @@ def faq_ld(items):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
 
 
-def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, sections, faq, links, msg, facts=''):
+def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, sections, faq, links, msg, facts='', updated=None, faq_head='Pertanyaan umum'):
     c = AREA[k]
     ld = {'@context': 'https://schema.org', '@graph': [org(),
         {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'id-ID',
-         'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': TODAY},
+         'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': updated[0] if updated else TODAY},
         {'@type': 'Service', '@id': SITE + url + '#layanan', 'name': h1, 'description': desc, 'url': SITE + url, 'serviceType': kind,
          'areaServed': {'@type': 'City' if k in ('samarinda', 'balikpapan', 'bontang') else 'AdministrativeArea', 'name': c['name']},
          'provider': {'@id': ORG_ID}},
@@ -144,7 +145,7 @@ def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, 
             {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': SITE + url}]},
         faq_ld(faq)]}
     faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
-    rel = ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in links)
+    rel = ''.join(t2a_link(u, t) for u, t in links)   # tautan ke halaman tahap 2a diberi penanda (kota_utama_data.T2A)
     ch = ''.join(f'<span class="svd-chip svd-chip-{i}">{e(t)}</span>' for i, t in enumerate(chips))
     body = f'''<main class="ct-page svd-page lc-page pk-page">
 <section class="svd-hero"><div class="ct-wrap svd-hero-grid">
@@ -155,7 +156,7 @@ def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, 
 </div></section>
 {facts}
 {sections}
-<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq_html}</div></div></section>
+<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>{e(faq_head)}</h2></div><div>{faq_html}</div></div></section>
 <section class="svd-sec" id="lihat-juga"><div class="ct-wrap"><div class="svd-related"><b>Lihat juga</b>{rel}</div></div></section>
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Siap dipasang di {e(c["name"])}?</h2><p>Ceritakan lokasi dan kebutuhan Anda. Penawaran tertulis kami kirim lewat chat.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
 </main>'''
@@ -166,6 +167,7 @@ def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, 
 
 def starlink_page(k):
     c, d = AREA[k], STARLINK[k]
+    L = STARLINK_LOCAL.get(k)   # isi khusus kota "jasa pasang Starlink" (kota_utama_data.STARLINK_LOCAL): Samarinda & Balikpapan
     o = office_of(c)
     url = f'/jual-starlink-{k}'
     name = c['name']
@@ -176,31 +178,40 @@ def starlink_page(k):
     h1 = f'Jual kit Starlink dan pemasangan di {name}'
     lead = (f'Pengadaan kit Starlink beserta pemasangannya di {name}: untuk {d["where"]}. Tim kami dari {label_lc(o)} '
             'mensurvei titik, memasang dudukan dan grounding, lalu menyebar Wi-Fi sampai ke titik kerja.')
-    facts_rows = [('Layanan', 'Pengadaan kit Starlink, survei lokasi, mounting, grounding, Wi-Fi, failover dual-WAN, dan daya surya'),
+    upd = (TODAY, TODAY_ID)
+    if L:
+        title, desc, h1, lead, upd = L['title'], L['desc'], L['h1'], L['lead'], UPDATED
+    facts_rows = [('Layanan', L['layanan'] if L else 'Pengadaan kit Starlink, survei lokasi, mounting, grounding, Wi-Fi, failover dual-WAN, dan daya surya')] + \
+                 ([('Untuk', L['untuk'])] if L else []) + [
                   ('Wilayah', f'{name} dan seluruh Kalimantan Timur (khusus Kaltim)'),
                   ('Dilayani dari', f'{o["label"]}, {with_city(o)}'),
                   ('Kontak', 'WhatsApp/telepon +62 851-9091-1170 · hello@altora.id'),
                   ('Status', 'Bukan mitra resmi Starlink; penawaran tertulis, invoice, dan berita acara'),
                   ('Harga', 'Penawaran tertulis setelah lokasi dan kebutuhan jelas')]
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in facts_rows)
-    facts = (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts"><h2>Ringkasan: Starlink di {e(name)}</h2><dl>{dl}</dl>'
-             f'<p class="lc-note">Diperbarui <time datetime="{TODAY}">{TODAY_ID}</time>.</p></div></div></section>')
+    facts = (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts"><h2>Ringkasan: {"jasa pasang " if L else ""}Starlink di {e(name)}</h2><dl>{dl}</dl>'
+             f'<p class="lc-note">Diperbarui <time datetime="{upd[0]}">{upd[1]}</time>.</p></div></div></section>')
     steps = [('Chat lokasi & kebutuhan', 'Kirim titik lokasi, jenis bangunan atau kapal, dan jumlah pengguna lewat WhatsApp.'),
              ('Survei & rekomendasi kit', 'Kami cek pandangan langit, jalur kabel, dan sumber daya, lalu menyarankan tipe kit.'),
              ('Penawaran tertulis', 'Rincian kit, dudukan, kabel, Wi-Fi, dan daya dikirim tertulis sebelum pekerjaan dimulai.'),
-             ('Pemasangan & uji', 'Kit dipasang, dibumikan, Wi-Fi disebar, lalu koneksi diuji bersama Anda.')]
+             ('Pemasangan & uji', 'Kit dipasang, dibumikan, Wi-Fi disebar, lalu koneksi diuji bersama Anda.')] + ([STARLINK_STEP_HANDOVER] if L else [])
     steps_html = ''.join(f'<li><b>{e(t)}</b><span>{e(x)}</span></li>' for t, x in steps)
     cases = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(x)}</p></article>' for t, x in d['cases'])
     kits = ''.join(kit_card(x, name) for x in d['kits'])
     dos = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(x)}</p></article>' for t, x in STARLINK_DOS)
+    local = ''.join(x + '\n' for x in L['sections']) if L else ''
+    dos_head = L['dos_head'] if L else 'Pemasangan sampai Wi-Fi menyala'
+    steps_head = L['steps_head'] if L else f'Cara pesan Starlink di {name}'
+    office_extra = f'<p>{e(L["office_extra"])}</p>\n' if L else ''
+    office_open = '<div class="ct-wrap"><div class="lc-office">' if L else '<div class="ct-wrap lc-office"><div>'   # versi lokal: padding kotak tidak tertimpa ct-wrap
     sections = f'''<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Siapa yang memakai Starlink di {e(name)}</h2></div><div class="svd-dos">{cases}</div></div></section>
-<section class="svd-sec" id="produk"><div class="ct-wrap"><div class="pd-block-head"><h2>Kit yang biasanya cocok untuk {e(name)}</h2><p>Tipe pastinya kami tentukan setelah survei. Semua kit di <a href="/pengadaan#starlink">katalog pengadaan</a>.</p></div><div class="pk-grid">{kits}</div></div></section>
-<section class="svd-sec" id="layanan"><div class="ct-wrap"><div class="pd-block-head"><h2>Pemasangan sampai Wi-Fi menyala</h2></div><div class="svd-dos">{dos}</div></div></section>
-<section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid"><div class="pd-block-head"><h2>Cara pesan Starlink di {e(name)}</h2></div><ol class="lc-needs lc-steps">{steps_html}</ol></div></section>
-<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>Dilayani dari {e(label_lc(o))}</h2><p>{e(c["base"])}</p>
+{local}<section class="svd-sec" id="produk"><div class="ct-wrap"><div class="pd-block-head"><h2>Kit yang biasanya cocok untuk {e(name)}</h2><p>Tipe pastinya kami tentukan setelah survei. Semua kit di <a href="/pengadaan#starlink">katalog pengadaan</a>.</p></div><div class="pk-grid">{kits}</div></div></section>
+<section class="svd-sec" id="layanan"><div class="ct-wrap"><div class="pd-block-head"><h2>{e(dos_head)}</h2></div><div class="svd-dos">{dos}</div></div></section>
+<section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid"><div class="pd-block-head"><h2>{e(steps_head)}</h2></div><ol class="lc-needs lc-steps">{steps_html}</ol></div></section>
+<section class="svd-sec">{office_open}<h2>Dilayani dari {e(label_lc(o))}</h2><p>{e(c["base"])}</p>
 <p>Kantor terdekat: {e(o["label"])}, {e(with_city(o))}. Telepon/WhatsApp +62 851-9091-1170.</p>
-<p class="lc-note">Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit Starlink dan pemasangannya, khusus wilayah Kalimantan Timur. Aktivasi dan langganan kami bahas saat konsultasi. Starlink adalah merek dagang SpaceX.</p></div></div></section>'''
-    faq = [d['q'],
+{office_extra}<p class="lc-note">Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit Starlink dan pemasangannya, khusus wilayah Kalimantan Timur. Aktivasi dan langganan kami bahas saat konsultasi. Starlink adalah merek dagang SpaceX.</p></div></div></section>'''
+    faq = [d['q']] + L['faq'] if L else [d['q'],
            ('Apakah Altora mitra resmi Starlink?', 'Tidak. Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit, survei lokasi, pemasangan, grounding, dan integrasi ke jaringan Anda. Starlink adalah merek dagang SpaceX.'),
            ('Wilayah mana yang dilayani untuk kit Starlink?', 'Hanya Kalimantan Timur: Samarinda, Balikpapan, Bontang, Berau, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Paser, Penajam Paser Utara, dan IKN.'),
            (f'Berapa harga kit Starlink dan pemasangan di {name}?', 'Kami tidak memasang daftar harga karena kebutuhan dudukan, kabel, Wi-Fi, dan daya berbeda di tiap lokasi. Kirim lokasi dan kebutuhan Anda lewat WhatsApp; kami balas dengan penawaran tertulis.'),
@@ -211,10 +222,14 @@ def starlink_page(k):
     links = [('/pengadaan#starlink', 'Katalog kit Starlink'), ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'),
              (f'/software-house-{k}', f'Software house {name}')] + ([(f'/jasa-pasang-cctv-{k}', f'Jasa pasang CCTV {name}')] if k in CCTV or k == 'samarinda' else []) + \
             [(f'/jual-starlink-{n}', f'Kit Starlink {AREA[n]["name"]}') for n in c.get('near', []) if n in STARLINK][:3]
+    if L:   # tautan tambahan (4 halaman satu kota, kota pasangan, portofolio, area layanan, tahap 2a); tanpa alamat ganda
+        seen = set()
+        links = [x for x in links + L['links'] if not (x[0] in seen or seen.add(x[0]))]
     msg = f'Halo Altora, saya di {name} dan ingin konsultasi kit Starlink beserta pemasangannya.'
-    return url, common('Pengadaan dan pemasangan kit Starlink', k, url, title, desc, h1, lead, f'Kit Starlink · {name} · Kalimantan Timur',
+    return url, common('Pengadaan dan pemasangan kit Starlink', k, url, title, desc, h1, lead, L['eyebrow'] if L else f'Kit Starlink · {name} · Kalimantan Timur',
                        '/assets/img/pengadaan/starlink-v5.webp', f'Kit Starlink untuk pemasangan di {name}', [name, 'Survei & pasang', 'Khusus Kaltim'],
-                       sections, faq, links, msg, facts)
+                       sections, faq, links, msg, facts, updated=upd if L else None,
+                       faq_head=f'Pertanyaan seputar jasa pasang Starlink di {name}' if L else 'Pertanyaan umum')
 
 
 def cctv_page(k):
@@ -272,5 +287,6 @@ if __name__ == '__main__':
     for k in CCTV:
         url, page = cctv_page(k); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); urls.append(url)
     update_sitemap(urls, lastmod=TODAY)
+    update_sitemap([f'/jual-starlink-{k}' for k in STARLINK_LOCAL], lastmod=UPDATED[0])   # isi khusus kota (kota_utama_data)
     n = write_redirects()
     print(f'perangkat Kaltim: {len(urls)} halaman, {n} alihan starlink luar Kaltim')

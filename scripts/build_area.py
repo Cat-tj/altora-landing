@@ -9,6 +9,7 @@ from site_data import OFFICES, ORG_ID, org, office_node, label_lc
 from regions import REGIONS
 from regions_nasional import NASIONAL, is_indexed, OFFICE_CITIES
 from portofolio_data import BY as PF_BY, card as pf_card
+from kota_utama_data import AREA as LOCAL, UPDATED, facts_sec, text_sec, link as t2a_link
 
 root = pathlib.Path(__file__).resolve().parent.parent
 CSS_VER = '20261016i'
@@ -201,8 +202,12 @@ def city_services_html(skey, ckey):
 
 def page(skey, ckey):
     s = SERVICES[skey]; c = dict(CITIES[ckey], key=ckey)
+    L = LOCAL.get((skey, ckey))   # isi khusus kota (kota_utama_data.AREA): aplikasi/website x Samarinda/Balikpapan
     url = '/' + fmt(s['slug'], c)
     h1 = fmt(s['h1'], c); title = fmt(s['title'], c); desc = fmt(s['desc'], c)
+    label = h1                    # label tautan di hub /area-layanan tetap h1 bawaan
+    if L:
+        h1, title, desc = L['h1'], L['title'], L['desc']
     for alt in s.get('title_alt', ()):       # nama kota panjang: judul cadangan supaya tetap <= 60 karakter (tidak terpotong di Google)
         if len(title) <= 60:
             break
@@ -215,16 +220,19 @@ def page(skey, ckey):
     nas = c.get('scope') == 'nasional'
     last_q = (f'Apakah bisa dikerjakan dari jauh untuk klien di {c["name"]}?' if nas else 'Apakah tim Altora bisa datang ke lokasi Anda?')
     faq_items = [(fmt(q, c), fmt(a, c)) for q, a in s['faq']] + [(last_q, c['base'])]
+    if L:
+        faq_items = L['faq']
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq_items)
     near = near_of(ckey)
     same_city = ''.join(f'<a href="/{fmt(SERVICES[k]["slug"], dict(CITIES[ckey], key=ckey))}">{e(SERVICES[k]["short"])} {e(c["name"])}</a>' for k in services_for(ckey) if k != skey)
     links = (''.join(f'<a href="/{fmt(s["slug"], dict(CITIES[k], key=k))}">{e(s["short"])} {e(CITIES[k]["name"])}</a>' for k in near if skey in services_for(k)) +
-             f'<a href="{s["main"]}">{e(s["main_label"])}</a><a href="/software-house-{ckey}">Software house {e(c["name"])}</a>')
+             f'<a href="{s["main"]}">{e(s["main_label"])}</a><a href="/software-house-{ckey}">Software house {e(c["name"])}</a>' +
+             (''.join(t2a_link(u, t) for u, t in L['links']) if L else ''))
     msg = f'Halo Altora, saya di {c["name"]} dan butuh {s["short"].lower()}.'
     robots = 'index,follow,max-image-preview:large' if is_indexed(ckey) else 'noindex,follow'
     proof = [PF_BY[x] for x in proof_for(skey, ckey) if x in PF_BY]
     proof_html = ('' if not proof else f'<section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek {e(s["short"].lower())} kami</h2>'
-                  '<p>Proyek nyata yang dikerjakan tim Altora. Nama klien tertera di setiap kartu.</p></div><div class="pf-grid">' + ''.join(pf_card(p) for p in proof) + '</div></div></section>')
+                  f'<p>{e(L["proof_note"]) if L else "Proyek nyata yang dikerjakan tim Altora. Nama klien tertera di setiap kartu."}</p></div><div class="pf-grid">' + ''.join(pf_card(p) for p in proof) + '</div></div></section>')
     hero_alt = f'Ilustrasi layanan {s["short"].lower()} Altora Indonesia untuk {c["name"]}'
     clients_p = '' if c.get('needs') else f'<p>Di kota ini, klien kami antara lain {e(c["sectors"])}.</p>' if not nas else f'<p>Klien kami di {e(c["name"])} antara lain {e(c["sectors"])}.</p>'
     local_offices = [o for o in OFFICES if o['city'] == c['name']]
@@ -237,25 +245,37 @@ def page(skey, ckey):
             {'@type': 'ListItem', 'position': 2, 'name': 'Area layanan', 'item': SITE + '/area-layanan'},
             {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': SITE + url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq_items]}]}
+    if L:   # halaman berisi khusus kota: simpul WebPage dengan tanggal isi terakhir diubah
+        ld['@graph'].insert(len(ld['@graph']) - 3, {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': title, 'description': desc,
+            'inLanguage': 'id-ID', 'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'},
+            'dateModified': UPDATED[0]})
+    office_html = f'<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Cara kami bekerja untuk klien di " + e(c["name"]) if nas else "Tim lokal dan kunjungan ke lokasi"}</h2><p>{e(c["base"])}</p>{clients_p}</div></div></section>'
+    # halaman berisi khusus kota: kantor & kunjungan + section lokal (pilihan, proses, serah terima) sesudah bukti proyek
+    # (halaman lain tetap byte-identik: local_pre/local_end kosong, local_mid = section kantor seperti sebelumnya)
+    local_pre = '' if not L else facts_sec(L['facts_head'], L['facts']) + '\n'
+    local_mid = office_html if not L else ''
+    local_end = '' if not L else '\n' + '\n'.join(L['sections'] + [text_sec(L['office_head'], L['office'])])
     body = f'''<main class="ct-page svd-page lc-page">
 <section class="svd-hero"><div class="ct-wrap svd-hero-grid">
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/area-layanan">Area layanan</a><span>/</span><span>{e(c["name"])}</span></nav>
-<p class="eyebrow eyebrow-purple">Altora Indonesia{" · " + e(c["name"]) + ", " + e(c["seat"]) if nas else ""}</p><h1>{e(h1)}</h1><p class="ct-lead">{e(fmt(s["lead"], c))}</p>
+<p class="eyebrow eyebrow-purple">Altora Indonesia{" · " + e(c["name"]) + ", " + e(c["seat"]) if nas else ""}</p><h1>{e(h1)}</h1><p class="ct-lead">{e(L["lead"] if L else fmt(s["lead"], c))}</p>
 <div class="svd-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="svd-link" href="#lihat-juga">Lihat juga</a></div></div>
 <figure class="svd-hero-pic"><img alt="{e(hero_alt)}" src="{s["hero"]}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">{e(s["short"]) if not nas else e(c["name"])}</span><span class="svd-chip svd-chip-1">{"Dikerjakan jarak jauh" if nas and not local_offices else ("Cabang " + c["name"] if nas else "Tim lokal")}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
 </div></section>
-<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2></div><div class="svd-dos">{dos}</div></div></section>
-<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Cara kami bekerja untuk klien di " + e(c["name"]) if nas else "Tim lokal dan kunjungan ke lokasi"}</h2><p>{e(c["base"])}</p>{clients_p}</div></div></section>
+{local_pre}<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2></div><div class="svd-dos">{dos}</div></div></section>
+{local_mid}
 {needs_html(c)}
-{proof_html}
+{proof_html}{local_end}
 {city_services_html(skey, ckey)}
 <section class="svd-sec" id="lihat-juga"><div class="ct-wrap">
 <div class="svd-related"><b>Lihat juga</b>{links}</div></div></section>
-<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div></div></section>
+<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>{"Pertanyaan seputar " + e(s["short"].lower()) + " di " + e(c["name"]) if L else "Pertanyaan umum"}</h2></div><div>{faq}</div></div></section>
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Butuh {e(s["short"].lower())} di {e(c["name"])}?</h2><p>Ceritakan kebutuhan Anda. Diskusi awal gratis.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
 </main>'''
     extra = '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261209b"/>' if proof else ''
-    return url, h1, shell(title, desc, url, SITE + s['hero'], ld, body, robots=robots, extra_head=extra)
+    if L:
+        extra += '<link rel="stylesheet" href="/assets/css/local-seo.css?v=20261120b"/>'
+    return url, label, shell(title, desc, url, SITE + s['hero'], ld, body, robots=robots, extra_head=extra)
 
 
 def shell(title, desc, url, img, ld, body, robots='index,follow,max-image-preview:large', extra_head=''):
@@ -339,4 +359,5 @@ if __name__ == '__main__':
     (root / 'area-layanan.html').write_text(hub(built), encoding='utf-8')
     update_sitemap([u for ck, u, _ in built if is_indexed(ck)] + ['/area-layanan'],
                    drop=[u for ck, u, _ in built if not is_indexed(ck)], lastmod='2026-11-18')
+    update_sitemap(['/' + fmt(SERVICES[sk]['slug'], dict(CITIES[ck], key=ck)) for sk, ck in LOCAL], lastmod=UPDATED[0])   # isi khusus kota
     print('area:', len(built), 'halaman +', '/area-layanan')
