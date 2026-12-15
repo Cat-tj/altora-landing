@@ -369,3 +369,76 @@ test('prune: hapus hit lebih tua dari 400 hari, simpan yang tepat 400 hari, hapu
   const salts = (await db.prepare('SELECT day FROM salts ORDER BY day').all()).results.map((r) => r.day);
   assert.deepEqual(salts, ['2026-12-14', '2026-12-15']);
 });
+
+// ---------- retensi otomatis di recordHit (tanpa menunggu halaman admin dibuka) ----------
+// Pembungkus adaptor yang mencatat setiap SQL yang benar-benar dijalankan (run/all/first dan isi batch).
+// failOn: regex; batch yang memuat SQL cocok dilempar D1_ERROR (simulasi D1 gagal).
+function spyD1(db, { failOn = null } = {}) {
+  const ran = [];
+  const wrap = (st) => ({
+    ...st,
+    bind: (...a) => wrap(st.bind(...a)),
+    run: () => { ran.push(st.sql); return st.run(); },
+    all: () => { ran.push(st.sql); return st.all(); },
+    first: (c) => { ran.push(st.sql); return st.first(c); },
+  });
+  const spy = {
+    prepare: (sql) => wrap(db.prepare(sql)),
+    async batch(stmts) {
+      ran.push(...stmts.map((s) => s.sql));
+      if (failOn && stmts.some((s) => failOn.test(s.sql))) throw new Error('D1_ERROR: simulasi gagal');
+      return db.batch(stmts);
+    },
+  };
+  return { ran, db: spy };
+}
+const hitDeletes = (ran) => ran.filter((sql) => /^DELETE FROM hits\b/.test(sql.trim())).length;
+
+test('recordHit: hit pertama hari WITA baru menghapus hit > 400 hari, yang tepat 400 hari tetap, garam lama dibuang', async () => {
+  const raw = makeD1();
+  await ensureSchema(raw);
+  const ins = raw.prepare(`INSERT INTO hits (ts, day, path, ref_host, source, utm, country, city, device, vhash)
+    VALUES (?1, ?2, '/', NULL, 'langsung', NULL, 'ID', NULL, 'desktop', ?3)`);
+  // hari ini 15 Des 2026 WITA; 400 hari sebelumnya = 10 Nov 2025 (batas sama dengan prune)
+  await ins.bind('2025-11-08 02:00:00', '2025-11-08', 'h402').run();
+  await ins.bind('2025-11-09 15:59:59', '2025-11-09', 'h401').run();
+  await ins.bind('2025-11-10 02:00:00', '2025-11-10', 'h400').run();
+  await ins.bind('2026-12-14 02:00:00', '2026-12-14', 'h1').run();
+  await raw.prepare("INSERT INTO salts (day, salt) VALUES ('2026-12-10', 'x'), ('2026-12-14', 'y')").run();
+  assert.equal(await recordHit(raw, hit()), 'saved');
+  const left = (await raw.prepare('SELECT vhash FROM hits ORDER BY day, id').all()).results.map((r) => r.vhash);
+  assert.equal(left.length, 3);
+  assert.deepEqual(left.slice(0, 2), ['h400', 'h1']);
+  const salts = (await raw.prepare('SELECT day FROM salts ORDER BY day').all()).results.map((r) => r.day);
+  assert.deepEqual(salts, ['2026-12-14', '2026-12-15']);
+});
+
+test('recordHit: retensi hanya sekali per hari WITA (bukan setiap hit), lalu lagi pada hari berikutnya', async () => {
+  const { ran, db } = spyD1(makeD1());
+  assert.equal(await recordHit(db, hit()), 'saved');
+  assert.equal(hitDeletes(ran), 1, 'hit pertama hari ini menjalankan retensi');
+  assert.equal(await recordHit(db, hit({ now: T0 + 5 * MIN })), 'duplicate');
+  assert.equal(await recordHit(db, hit({ now: T0 + 6 * MIN, ip: '198.51.100.9' })), 'saved');
+  assert.equal(await recordHit(db, hit({ now: T0 + 10 * 60 * MIN, path: '/about' })), 'saved');
+  assert.equal(hitDeletes(ran), 1, 'hit lain di hari yang sama tidak menjalankan retensi lagi');
+  assert.equal(await recordHit(db, hit({ now: T0 + DAY })), 'saved');
+  assert.equal(hitDeletes(ran), 2, 'hari WITA berikutnya menjalankan retensi sekali lagi');
+});
+
+test('recordHit: retensi gagal (D1 error) -> hit tetap tersimpan', async () => {
+  const raw = makeD1();
+  const { ran, db } = spyD1(raw, { failOn: /^DELETE FROM hits\b/ });
+  const origError = console.error;
+  const logged = [];
+  console.error = (...a) => logged.push(a.join(' '));
+  try {
+    assert.equal(await recordHit(db, hit()), 'saved');
+  } finally {
+    console.error = origError;
+  }
+  assert.equal(hitDeletes(ran), 1, 'retensi dicoba');
+  assert.equal(await count(raw), 1, 'hit tersimpan walau retensi gagal');
+  assert.equal(await recordHit(db, hit({ now: T0 + 31 * MIN })), 'saved');
+  assert.equal(hitDeletes(ran), 1, 'tidak diulang di setiap hit hari yang sama');
+  assert.ok(logged.some((l) => /retensi/i.test(l)), 'kegagalan dicatat di log');
+});
