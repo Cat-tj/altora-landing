@@ -69,3 +69,98 @@
 .ap2-fitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .ap2-fitlist li{padding:16px 18px 16px 44px;position:relative;border:1px solid #E9E5F6;border-radius:16px;background:#fff;font-weight:700;color:#10224F}
 .ap2-fitlist li:before{content:"";position:absolute;left:18px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#7C5CE8;box-shadow:0 0 0 4px #F3F0FD}
+
+/* Altora ERP (/aplikasi/erp): fitur andalan (tab berjalan + klip), Rapi di setiap layar, alur, paket.
+   Status dari assets/js/erp-features.js: .js-on (JS aktif), .is-active (tab & panel), .is-paused (rotasi & klip jeda),
+   .is-stopped (pengunjung sudah memilih tab), .is-reset (sesaat, untuk mengulang garis). Tanpa JS: tab = daftar statis,
+   semua panel (poster) bertumpuk. Garis progres memakai transform: scaleX (sama dengan width 0->100%, tanpa layout ulang).
+   >= 1080 px: daftar tab di samping klip; deskripsi hanya di tab aktif, tingginya dicadangkan (--erp-desc-h dari JS) agar
+   tinggi bagian tetap saat tab berganti. < 1080 px (termasuk HP < 720 px): tab jadi baris geser horizontal di atas klip,
+   tab aktif berbingkai ungu dan menampilkan deskripsi utuh, tab lain dipotong 3 baris (teks utuh tetap di DOM). Tinggi
+   tab dicadangkan setinggi tab terpanjang saat deskripsinya utuh (--erp-tab-h dari JS, diukur dengan .is-measuring),
+   jadi tinggi baris tab tetap saat tab berganti. */
+.erp-hl-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 24px}
+.erp-hl-tab{display:flex;flex-direction:column;width:100%;margin:0;padding:18px 20px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;color:#10224F;font:inherit;text-align:left;cursor:default}
+.erp-hl-name{display:block;font-size:1.05rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#10224F;text-wrap:balance}
+.erp-hl-desc{display:block;margin-top:6px;font-size:.9rem;font-weight:400;line-height:1.6;color:#5A6785;text-wrap:pretty}
+.erp-hl-bar{display:none}
+.erp-hl-stage{display:grid;gap:16px;min-width:0}
+.erp-hl:not(.js-on) .erp-hl-panel[hidden]{display:block}
+.erp-hl .erp-hl-panel{border-radius:12px}
+.erp-hl-frame{aspect-ratio:1280/800}
+.erp-hl-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#F6F3FF}
+.erp-hl-note{margin:14px 0 0;font-size:.8125rem;line-height:1.5;color:#5A6785}
+.erp-hl.js-on .ct-wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:clamp(24px,4vw,48px);align-items:start}
+.erp-hl.js-on .pd-block-head{grid-column:1/-1}
+.erp-hl.js-on .erp-hl-tabs{grid-column:1;grid-row:2/span 2;display:flex;flex-direction:column;gap:4px;margin:0;min-width:0}
+.erp-hl.js-on .erp-hl-stage{grid-column:2;grid-row:2}
+.erp-hl.js-on .erp-hl-note{grid-column:2;grid-row:3}
+.erp-hl.js-on .erp-hl-tab{padding:16px 20px;border-color:transparent;background:transparent;cursor:pointer;transition:background-color .18s ease-out,border-color .18s ease-out,box-shadow .18s ease-out}
+.erp-hl.js-on .erp-hl-name{color:#5A6785;transition:color .18s ease-out}
+.erp-hl.js-on .erp-hl-desc{height:0;margin-top:0;overflow:hidden}
+.erp-hl.js-on .erp-hl-tab.is-active{background:#fff;border-color:#E9E5F6;box-shadow:0 14px 34px -24px rgba(43,30,110,.25)}
+.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-name{color:#10224F}
+.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-desc{height:var(--erp-desc-h,auto);margin-top:6px;animation:erp-hl-fade .2s ease-out}
+.erp-hl.js-on .erp-hl-tab:not(.is-active):active{background:#F3F0FD}
+@media (hover:hover) and (pointer:fine){
+  .erp-hl.js-on .erp-hl-tab:not(.is-active):hover{background:#F7F5FD}
+  .erp-hl.js-on .erp-hl-tab:hover .erp-hl-name{color:#10224F}
+}
+.erp-hl.js-on .erp-hl-bar{display:block;flex:none;height:3px;margin-top:14px;border-radius:999px;background:#E9E5F6;overflow:hidden}
+.erp-hl.js-on .erp-hl-bar>i{display:block;height:100%;background:#7C5CE8;transform:scaleX(0);transform-origin:left center}
+.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-bar>i{animation:erp-hl-progress var(--erp-dur,7000ms) linear forwards}
+.erp-hl.js-on.is-paused .erp-hl-tab.is-active .erp-hl-bar>i{animation-play-state:paused}
+.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-bar>i.is-reset{animation:none}
+.erp-hl.js-on.is-stopped .erp-hl-tab.is-active .erp-hl-bar>i{animation:none;transform:none}
+.erp-hl.js-on .erp-hl-panel.is-active video{animation:erp-hl-fade .2s ease-out}
+@keyframes erp-hl-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes erp-hl-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-bar>i{animation:none;transform:none}}
+@media (max-width:1079.98px){
+  .erp-hl.js-on .ct-wrap{display:block}
+  .erp-hl.js-on .erp-hl-tabs{flex-direction:row;gap:10px;margin:0 -8px 12px;padding:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:8px;scrollbar-width:thin}
+  .erp-hl.js-on .erp-hl-tab{flex:0 0 min(86%,300px);min-height:var(--erp-tab-h,0);padding:16px 18px;scroll-snap-align:start;border-color:#E9E5F6}
+  .erp-hl.js-on .erp-hl-tab.is-active{border-color:#7C5CE8;box-shadow:none}
+  .erp-hl.js-on .erp-hl-desc,.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-desc{display:-webkit-box;height:auto;margin:6px 0 14px;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;animation:none}
+  .erp-hl.js-on .erp-hl-tab.is-active .erp-hl-desc,.erp-hl.js-on.is-measuring .erp-hl-desc{-webkit-line-clamp:unset;line-clamp:none}
+  .erp-hl.js-on.is-measuring .erp-hl-tabs{align-items:flex-start}
+  .erp-hl.js-on .erp-hl-bar{margin-top:auto}
+}
+.erp-tidy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.erp-tidy-card{display:flex;flex-direction:column;min-width:0;padding:8px 8px 20px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;box-shadow:0 14px 34px -24px rgba(43,30,110,.25)}
+.erp-tidy-card .erp-tidy-shot{border-color:rgba(16,34,79,.10);box-shadow:none}
+.erp-tidy-card h3{margin:16px 12px 6px;font-size:1.05rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#10224F;text-wrap:balance}
+.erp-tidy-card p{margin:0 12px;font-size:.9rem;line-height:1.6;color:#5A6785;text-wrap:pretty}
+.erp-flow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin:0;padding:0;list-style:none;counter-reset:erp-step}
+.erp-flow-steps li{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:18px 20px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;box-shadow:0 14px 34px -24px rgba(43,30,110,.25);color:#10224F;font-size:1.05rem;font-weight:800;letter-spacing:-.01em;counter-increment:erp-step}
+.erp-flow-steps li::before{content:counter(erp-step);content:counter(erp-step) / "";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#F3F0FD;color:#5B3FC4;font-size:.875rem;font-variant-numeric:tabular-nums}
+.erp-flow-steps li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-25px;width:10px;height:10px;border-top:2px solid #7C5CE8;border-right:2px solid #7C5CE8;transform:translateY(-50%) rotate(45deg)}
+.erp-pk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.erp-pk-card{display:flex;flex-direction:column;min-width:0;padding:28px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;box-shadow:0 14px 34px -24px rgba(43,30,110,.25)}
+.erp-pk-card h3{margin:0;font-size:clamp(1.3rem,1.1rem + .6vw,1.5rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#10224F}
+.erp-pk-for{margin:8px 0 0;color:#5A6785;line-height:1.6}
+.erp-pk-list{display:grid;gap:10px;margin:20px 0 24px;padding:20px 0 0;border-top:1px solid #E9E5F6;list-style:none}
+.erp-pk-list li{position:relative;padding-left:26px;font-size:.9375rem;line-height:1.5;color:#2A2F5E}
+.erp-pk-list li::before{content:"";position:absolute;left:2px;top:.4em;width:11px;height:6px;border-left:2px solid #7C5CE8;border-bottom:2px solid #7C5CE8;transform:rotate(-45deg)}
+.erp-pk-card .btn{margin-top:auto;width:100%}
+.erp-pk-note{margin:24px 0 0;color:#5A6785;line-height:1.6}
+.erp-related{margin:6px 0 0;color:#5A6785;line-height:1.6}
+.erp-related a{color:#5B3FC4;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1079.98px){
+  .erp-tidy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .erp-pk-grid{grid-template-columns:1fr}
+  .erp-pk-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .erp-pk-card .btn{align-self:flex-start;width:auto;min-width:240px}
+  .erp-flow-steps{gap:32px}
+  .erp-flow-steps li{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+  .erp-flow-steps li:not(:last-child)::after{right:-21px}
+}
+@media (max-width:759.98px){
+  .erp-tidy-grid{grid-template-columns:1fr}
+  .erp-pk-card{padding:22px}
+  .erp-pk-list{grid-template-columns:1fr}
+  .erp-pk-card .btn{align-self:stretch;width:100%;min-width:0}
+  .erp-flow-steps{grid-template-columns:1fr;gap:28px}
+  .erp-flow-steps li{flex-direction:row;align-items:center;gap:12px;padding:18px 20px}
+  .erp-flow-steps li:not(:last-child)::after{top:auto;right:auto;bottom:-19px;left:30px;transform:rotate(135deg)}
+}

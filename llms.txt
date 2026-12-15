@@ -61,7 +61,8 @@ Altora Indonesia (Altora) is a software house founded in Samarinda, East Kaliman
 - Layanan: https://altora.id/services
 - Pengadaan perangkat: https://altora.id/pengadaan
 - Portofolio: https://altora.id/portofolio
-- Aplikasi buatan Altora (Altora Office, Teams, Store, FieldOps, Control Center): https://altora.id/aplikasi
+- Aplikasi buatan Altora (Altora ERP, Office, Teams, Store, FieldOps, Control Center): https://altora.id/aplikasi
+- Altora ERP (penjualan, pembelian, gudang, keuangan, dan pajak Indonesia dalam satu sistem): https://altora.id/aplikasi/erp
 - Area layanan: https://altora.id/area-layanan
 - Artikel: https://altora.id/blog
 - Versi lengkap untuk AI: https://altora.id/llms-full.txt

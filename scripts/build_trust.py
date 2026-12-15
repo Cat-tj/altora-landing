@@ -1,7 +1,7 @@
 """Blok kredibilitas di beranda & /about: logo klien, angka, prestasi, proses kerja, keamanan data, industri.
 Jalankan dari root repo:  python3 scripts/build_trust.py && python3 scripts/apply_shell.py
 Blok disisipkan di antara penanda <!-- nama:start --> ... <!-- nama:end -->."""
-import html, pathlib, re, sys
+import html, pathlib, re, subprocess, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_data import FACTS, OFFICE_HQ_GEO, HOME_FAQ, PHONE_DISPLAY, EMAIL
 from portofolio_data import CLIENTS
@@ -11,8 +11,20 @@ e = lambda t: html.escape(str(t), quote=True)
 
 # Angka dan klien sama dengan situs saudara (dikonfirmasi pemilik kedua perusahaan, 2026-11-18). Ikon: (riwayat, piala, tim).
 STATS = [('6+', 'tahun beroperasi', 'clock'), ('50+', 'proyek terdeliver', 'trophy'), ('13', 'ahli in-house', 'team')]
-HOME_CSS = '<link href="/assets/css/home-sections.css?v=20261119a" rel="stylesheet"/>'
-HOME_JS = '<script defer src="/assets/js/home-sections.js?v=20261118p"></script>'
+
+# Strip logo klien beranda (marquee). Satu baris = satu logo: (nama untuk alt, berkas WebP di assets/img/clients/, lebar 240 px,
+# latar transparan). Ukuran tampil dihitung otomatis dari isi gambar (logo_box), jadi logo baru cukup ditambah satu baris di sini.
+TRUST_LOGOS = CLIENTS + [
+    ('Sentra Visi Teknologi', 'sentra.webp'),
+]
+# Bobot visual setara: luas isi logo (tanpa ruang transparan bawaan berkas) sama, proporsi tetap, tinggi/lebar isi dibatasi.
+# Angka = px desktop; HP memakai skala --k di home-sections.css. Jarak = antar-isi logo; kecepatan marquee dalam px/detik.
+LOGO_AREA, LOGO_MAX_H, LOGO_MAX_W, LOGO_GAP, LOGO_SPEED = 66 * 66, 72, 150, 56, 36
+# Koreksi optis opsional (berkas -> pengali ukuran), dinilai dengan mata: logo bergaris tipis tampak lebih ringan dan logo blok
+# pekat lebih berat daripada luasnya. Logo tanpa entri = 1.
+LOGO_OPTICAL = {'sentra.webp': 1.3, 'itk.webp': 1.12, '1ci.webp': .88, 'adhi.webp': .9, 'mbc.webp': .92}
+HOME_CSS = '<link href="/assets/css/home-sections.css?v=20261215b" rel="stylesheet"/>'
+HOME_JS = '<script defer src="/assets/js/home-sections.js?v=20261215a"></script>'
 
 INDUSTRIES = [
     ('pertambangan', 'Tambang & industri berat', 'Aplikasi pelaporan, approval, dan dashboard'),
@@ -51,14 +63,79 @@ def logo_tile(name, logo, sector):
     return f'<li class="tl-tile" title="{e(name)}">{inner}</li>'
 
 
+def _webp_size(path):
+    """(lebar, tinggi) berkas WebP dari headernya (VP8X / VP8 / VP8L)."""
+    b = path.read_bytes()[:30]
+    assert b[:4] == b'RIFF' and b[8:12] == b'WEBP', path
+    if b[12:16] == b'VP8X':
+        return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+    if b[12:16] == b'VP8 ':
+        return int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff
+    bits = int.from_bytes(b[21:25], 'little')
+    return (bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1
+
+
+def _ink_box(path, w, h):
+    """Kotak isi logo (piksel dengan alfa > 24) dalam piksel berkas, lewat dwebp (paket webp). Wajib: tanpa dwebp build berhenti,
+    supaya ukuran logo sama di setiap mesin."""
+    try:
+        pam = subprocess.run(['dwebp', '-quiet', '-pam', str(path), '-o', '-'], capture_output=True, check=True).stdout
+    except FileNotFoundError:
+        sys.exit('build_trust.py: dwebp tidak ditemukan. Pasang paket webp (macOS: brew install webp), lalu jalankan ulang.')
+    except subprocess.CalledProcessError as err:
+        sys.exit(f'build_trust.py: dwebp gagal membaca {path.name}: {err.stderr.decode(errors="replace").strip()}')
+    a = pam[pam.index(b'ENDHDR\n') + 7:][3::4]
+    rows = [y for y in range(h) if max(a[y * w:(y + 1) * w]) > 24]
+    cols = [x for x in range(w) if max(a[x::w]) > 24]
+    if not rows:
+        sys.exit(f'build_trust.py: {path.name} tidak punya piksel terlihat (seluruhnya transparan).')
+    return cols[0], rows[0], cols[-1] + 1, rows[-1] + 1
+
+
+def logo_box(f):
+    """Ukuran tampil desktop sebuah logo: (lebar img, tinggi img, margin kiri-kanan, lebar isi), px.
+    Margin negatif menghapus ruang transparan bawaan berkas supaya jarak antar-logo terlihat sama."""
+    path = root / 'assets/img/clients' / f
+    w, h = _webp_size(path)
+    x0, y0, x1, y1 = _ink_box(path, w, h)
+    a = (x1 - x0) / (y1 - y0)
+    ink_h = min(LOGO_MAX_H, (LOGO_AREA / a) ** .5 * LOGO_OPTICAL.get(f, 1), LOGO_MAX_W / a)
+    k = ink_h / (y1 - y0)
+    return round(w * k), round(h * k), round(-(x0 + w - x1) / 2 * k, 1), ink_h * a
+
+
+# Ikon tombol jeda/putar strip logo (CSS menampilkan salah satunya sesuai .is-paused)
+MARQUEE_ICO = ('<svg aria-hidden="true" class="hm-mq-ico" viewBox="0 0 24 24"><path class="hm-mq-pause" d="M9 6v12M15 6v12"/>'
+               '<path class="hm-mq-play" d="M8.5 6.2v11.6L18 12z"/></svg>')
+
+
+def logo_marquee():
+    """Logo klien berjalan terus (CSS, home-sections.css): dua set identik di satu track yang bergeser -50%; set kedua
+    salinan untuk loop mulus (aria-hidden, alt kosong). Berhenti saat disorot/difokus dan lewat tombol jeda/putar
+    (home-sections.js membuka tombol dan mengganti labelnya; tanpa JS tombol tetap tersembunyi). Gerak dikurangi: statis,
+    membungkus, tanpa tombol."""
+    boxes = [(n, f, logo_box(f)) for n, f in TRUST_LOGOS]
+    dur = round(sum(ink_w + LOGO_GAP for _, _, (_, _, _, ink_w) in boxes) / LOGO_SPEED)
+
+    def item(n, f, w, h, m, copy):
+        alt = 'alt="" aria-hidden="true"' if copy else f'alt="{e(n)}"'
+        style = f'--h:{h};--m:{m}' if m else f'--h:{h}'
+        return f'<li><img {alt} decoding="async" height="{h}" loading="lazy" src="/assets/img/clients/{f}" style="{style}" width="{w}"/></li>'
+
+    items = lambda copy: ''.join(item(n, f, w, h, m, copy) for n, f, (w, h, m, _) in boxes)
+    return ('<div class="hm-logos"><div class="hm-marquee">'
+            f'<div class="hm-marquee-track" style="--dur:{dur}s"><ul aria-label="Logo klien" class="hm-marquee-set" role="list">{items(False)}</ul>'
+            f'<ul aria-hidden="true" class="hm-marquee-set" role="list">{items(True)}</ul></div></div>'
+            f'<button aria-label="Jeda animasi logo" class="hm-marquee-btn" hidden="" type="button">{MARQUEE_ICO}</button></div>')
+
+
 def stats_block():
-    """Strip kepercayaan seperti situs saudara: judul kecil, logo klien abu-abu, tiga kartu angka; legalitas di bawahnya."""
-    logos = ''.join(f'<img alt="{e(n)}" height="46" loading="lazy" src="/assets/img/clients/{f}" width="80"/>' for n, f in CLIENTS)
+    """Strip kepercayaan seperti situs saudara: judul kecil, logo klien abu-abu berjalan (marquee), tiga kartu angka; legalitas di bawahnya."""
     stats = ''.join(f'<div class="hm-stat"><span class="hm-stat-ico">{ico(i)}</span><div><b>{e(v)}</b><span>{e(k)}</span></div></div>' for v, k, i in STATS)
     creds = ['Kontrak tertulis di setiap pekerjaan', 'Penawaran, invoice, dan berita acara serah terima']
     return ('<section aria-label="Klien dan angka" class="hm hm-trust"><div class="hm-wrap">'
             '<h2>Dipercaya pemerintahan, kampus, industri, F&amp;B, dan klien internasional</h2>'
-            f'<div class="hm-logos">{logos}</div><div class="hm-stats">{stats}</div>'
+            f'{logo_marquee()}<div class="hm-stats">{stats}</div>'
             '<ul class="hm-creds">' + ''.join(f'<li>{e(c)}</li>' for c in creds) + '</ul></div></section>')
 
 
@@ -178,17 +255,11 @@ def industry_block():
             f'<div class="tin-grid">{cards}</div></div></section>')
 
 
-PICKS = [('aplikasi', 'Aplikasi custom', '/jasa-pembuatan-aplikasi-{c}'), ('software', 'Software house', '/software-house-{c}'),
-         ('website', 'Website', '/jasa-pembuatan-website-{c}'), ('seo', 'SEO', '/jasa-seo-{c}'), ('cctv', 'CCTV', '/services/cctv'),
-         ('itsupport', 'IT support', '/services/it-support'), ('altora', 'Aplikasi Altora', '/aplikasi')]
-
-
-def picks_block():
-    chips = ''.join(f'<a class="hp-pick" data-href="{u}" href="{u.replace("{c}", "samarinda")}">{e(t)}</a>' for _, t, u in PICKS)
-    return ('<div class="hp-picks reveal" data-d="3"><div class="hp-picks-top"><b>Saya mencari:</b>'
-            '<span class="hp-city" role="group" aria-label="Kota"><button aria-pressed="true" data-city="samarinda" type="button">Samarinda</button>'
-            '<button aria-pressed="false" data-city="balikpapan" type="button">Balikpapan</button></span></div>'
-            f'<div class="hp-picks-list">{chips}</div></div>')
+def drop_picks(s):
+    """Kotak "Saya mencari" (kota + pilihan layanan) dihapus dari beranda (15 Des 2026, permintaan pemilik).
+    Membersihkan sisa blok lama: pita .bk-picks di bawah hero (build_beranda_hero.py lama) atau blok hero-picks polos."""
+    s = re.sub(r'\n?<div class="bk-picks"><!-- hero-picks:start -->.*?<!-- hero-picks:end --></div><!-- bk-picks:end -->', '', s, flags=re.S)
+    return re.sub(r'<!-- hero-picks:start -->.*?<!-- hero-picks:end -->', '', s, flags=re.S)
 
 
 def put(s, name, block, anchor=None, before=True, replace_re=None):
@@ -204,11 +275,11 @@ def put(s, name, block, anchor=None, before=True, replace_re=None):
 
 
 if __name__ == '__main__':
+    stats = stats_block()
     p = root / 'index.html'; s = p.read_text(encoding='utf-8')
-    # hero lama: di kolom teks hero; hero flat-lay (build_beranda_hero.py): pita tepat di bawah hero (sebelum blok trust)
-    s = put(s, 'hero-picks', picks_block(), anchor='</div>\n<div class="hero-stage' if 'class="hero-stage' in s else '<!-- trust:start -->', before=True)
+    s = drop_picks(s)
     s = put(s, 'trust', '')
-    s = put(s, 'stats', stats_block(), anchor='<!-- trust:end -->', before=False)
+    s = put(s, 'stats', stats, anchor='<!-- trust:end -->', before=False)
     s = put(s, 'reach', reach_block(), anchor='<!-- stats:end -->', before=False)
     if 'home-sections.css' not in s:
         s = s.replace('</head>', HOME_CSS + '</head>', 1)
@@ -221,11 +292,17 @@ if __name__ == '__main__':
     s = re.sub(r'<div class="faq-grid" id="faqGrid">.*?</div><!-- faqgrid:end -->|<div class="faq-grid" id="faqGrid"></div>',
                lambda _: f'<div class="faq-grid" id="faqGrid">{faq_items()}</div><!-- faqgrid:end -->', s, count=1, flags=re.S)
     p.write_text(s, encoding='utf-8')
-    # /beranda (salinan beranda tanpa pembuka 3D, canonical ke /) ikut FAQ statis dan versi CSS yang sama
-    b = root / 'beranda.html'; t = b.read_text(encoding='utf-8')
-    t = re.sub(r'<div class="faq-grid" id="faqGrid">.*?</div><!-- faqgrid:end -->|<div class="faq-grid" id="faqGrid"></div>',
-               lambda _: f'<div class="faq-grid" id="faqGrid">{faq_items()}</div><!-- faqgrid:end -->', t, count=1, flags=re.S)
-    t = re.sub(r'/assets/css/home-sections\.css\?v=[0-9a-z]+', HOME_CSS.split('"')[1], t)
-    b.write_text(t, encoding='utf-8')
+    # /beranda (salinan beranda tanpa pembuka 3D, canonical ke /) dan /preview-gedung (noindex) disalin ulang dari index.html oleh
+    # build_gedung.py; di sini blok yang sama ikut diperbarui (tanpa "Saya mencari", strip logo, FAQ statis, versi CSS/JS)
+    for name in ('beranda.html', 'preview-gedung.html'):
+        b = root / name; t = b.read_text(encoding='utf-8')
+        t = drop_picks(t)
+        if '<!-- stats:start -->' in t:
+            t = put(t, 'stats', stats)
+        t = re.sub(r'<div class="faq-grid" id="faqGrid">.*?</div><!-- faqgrid:end -->|<div class="faq-grid" id="faqGrid"></div>',
+                   lambda _: f'<div class="faq-grid" id="faqGrid">{faq_items()}</div><!-- faqgrid:end -->', t, count=1, flags=re.S)
+        t = re.sub(r'/assets/css/home-sections\.css\?v=[0-9a-z]+', HOME_CSS.split('"')[1], t)
+        t = re.sub(r'/assets/js/home-sections\.js\?v=[0-9a-z]+', HOME_JS.split('src="')[1].split('"')[0], t)
+        b.write_text(t, encoding='utf-8')
 
     print('blok kredibilitas: beranda diperbarui')

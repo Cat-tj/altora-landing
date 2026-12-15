@@ -19,10 +19,6 @@
 .bk-wa .ico{color:#16A34A}
 .bk-a{display:none}
 
-/* pita "Saya mencari" (tautan halaman kota) tepat di bawah hero */
-.bk-picks{position:relative;z-index:2;width:min(1240px,100% - 48px);margin:0 auto}
-.bk-picks .hp-picks{margin-top:0}
-
 @media (min-width:1024px){
   .bk-hero{min-height:clamp(600px,calc(100svh - 80px),880px)}
   .bk-stage{position:absolute;inset:0;z-index:0;container-type:size;pointer-events:none}
@@ -60,7 +56,6 @@
 @media (max-width:1023px){
   .bk-bg img{aspect-ratio:1170 / 1000;max-height:60vh;object-fit:cover;object-position:50% 55%}
   .bk-copy{width:min(100% - 32px,720px);margin:4px auto 0;padding:0 0 56px}
-  .bk-picks{width:min(100% - 32px,720px);margin-top:-24px}
 }
 @media (max-width:760px){
   .bk-copy{padding-bottom:40px}

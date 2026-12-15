@@ -1,6 +1,7 @@
 /* Beranda: peta jangkauan (tab Hardware/Software, animasi garis saat terlihat, ganti otomatis sampai pengunjung memilih)
-   dan carousel proyek (tombol panah; berjalan pelan tanpa ujung, berhenti saat disentuh/hover/fokus/di luar layar).
-   Perilaku mengikuti beranda situs saudara. Tanpa JS: peta Kalimantan dan daftar proyek tetap tampil dan bisa digeser. */
+   dan carousel proyek (tombol panah; berjalan pelan tanpa ujung, berhenti saat disentuh/hover/fokus/di luar layar),
+   plus tombol jeda/putar strip logo klien (marquee CSS). Perilaku mengikuti beranda situs saudara.
+   Tanpa JS: peta Kalimantan dan daftar proyek tetap tampil dan bisa digeser; tombol strip logo tetap tersembunyi. */
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var r = document.querySelector('.reach');
@@ -64,5 +65,16 @@
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+  });
+
+  // Strip logo klien: tombol jeda/putar (WCAG 2.2.2). Gaya & sembunyi saat gerak dikurangi: home-sections.css.
+  [].slice.call(document.querySelectorAll('.hm-logos')).forEach(function (l) {
+    var b = l.querySelector('.hm-marquee-btn');
+    if (!b) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var paused = l.classList.toggle('is-paused');
+      b.setAttribute('aria-label', paused ? 'Putar animasi logo' : 'Jeda animasi logo');
+    });
   });
 })();

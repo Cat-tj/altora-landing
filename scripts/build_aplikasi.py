@@ -1,7 +1,9 @@
-"""Halaman /aplikasi (hub) dan /aplikasi/<id> untuk aplikasi buatan Altora: Altora Office dan Altora Control Center.
-Screenshot asli dari aplikasi yang berjalan dengan data contoh (tanpa data klien/server nyata) ada di assets/img/apps/.
-Jalankan lewat scripts/build_all.sh."""
-import html, json, pathlib, sys
+"""Halaman /aplikasi (hub) dan /aplikasi/<id> untuk aplikasi buatan Altora (Altora ERP, Store, Office, Teams, dst.),
+serta blok kartu aplikasi di beranda. Screenshot asli dari aplikasi yang berjalan dengan data contoh (tanpa data
+klien/server nyata) ada di assets/img/apps/; klip fitur andalan Altora ERP di assets/video/.
+Keluaran mentah generator ini masih dipasca-proses oleh apply_shell/stage/motion/seo/schema/perf/foundation, jadi
+jalankan lewat scripts/build_all.sh (menjalankan skrip ini sendirian membuat halaman aplikasi kehilangan header/footer)."""
+import datetime, html, json, pathlib, sys
 from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_area import shell, update_sitemap, SITE, WA
@@ -12,6 +14,56 @@ e = lambda t: html.escape(t, quote=True)
 IMG = '/assets/img/apps/'
 
 APPS = {
+    # Altora ERP (dulu Abixell One). Klip dan gambar dari ERP demo berisi data contoh fiktif berakhiran "(Demo)".
+    # Hanya fitur yang sudah live di server; aturan klaim: design/specs/2026-12-15-altora-erp-design.md.
+    # Kunci tambahan (hanya ERP): highlights, tidy, flow, packages, packages_note, related.
+    'erp': dict(
+        name='Altora ERP', tag='ERP operasional lintas industri', icon='/assets/img/altora-logo-icon-v2.svg',
+        h1='Altora ERP: penjualan, pembelian, gudang, keuangan, dan pajak dalam satu sistem.',
+        lead='Dokumen mengalir dari penawaran sampai jurnal tanpa input ulang. Istilah, satuan, dan jenis dokumennya bisa disesuaikan untuk industri apa pun, dan seluruh sistemnya dibuat sendiri oleh tim Altora.',
+        short='Kelola penjualan, pembelian, gudang, keuangan, dan pajak Indonesia dalam satu sistem.',
+        shots=[('erp-overview', 'Dasbor Altora ERP dengan data contoh: approval, omzet, tagihan, piutang, laba, dan tren penagihan', 'Dasbor')],
+        # (id klip/poster erp-hl-<id>, judul tab, deskripsi)
+        highlights=[('tabs', 'Workspace multi-tab', 'Dokumen terbuka sebagai tab di bar atas, seperti di browser. Tab tetap ada saat Anda berpindah, dan kembali lagi setelah halaman dimuat ulang.'),
+                    ('draft', 'Isian tidak pernah hilang', 'Isian form tersimpan sebagai draft saat Anda pindah tab atau memuat ulang halaman. Saat form dibuka lagi, muncul "Draft dipulihkan" dan isian kembali.'),
+                    ('raphael', 'Raphael, asisten AI berbahasa Indonesia', 'Menjawab dari data perusahaan sesuai hak peran dan site, membaca foto, PDF, dan Excel, serta menerima input suara. Data yang disiapkan tampil sebagai pratinjau dan baru tersimpan setelah Apply.'),
+                    ('search', 'Cari apa saja dengan Ctrl/Cmd+K', 'Temukan menu, isian form, pengaturan, dan nomor dokumen, dengan sinonim Indonesia dan Inggris. Tanda baca tidak jadi soal: "19221401" menemukan "19221-401".'),
+                    ('guide', 'ERP yang menuntun', 'Bila data master belum ada, popup menjelaskan apa yang kurang dan menautkan halaman untuk mengisinya. Nama yang tidak ditemukan di dropdown bisa langsung ditambahkan ke master, dengan nama yang diketik sudah terisi.')],
+        # (id gambar erp-tidy-<id>, judul, deskripsi)
+        tidy=[('table', 'Tabel yang konsisten', 'Uang rata kanan dan header tetap terlihat saat di-scroll, dengan tampilan yang sama di setiap daftar.'),
+              ('filter', 'Filter dan urutan di tiap kolom', 'Cari di semua kolom, saring per kolom, dan urutkan lewat klik header. Filter yang aktif ikut terbawa ke export dan cetak.'),
+              ('import', 'Import Excel dengan pratinjau', 'Periksa baris yang valid dan yang bermasalah sebelum menyimpan. Dokumen hasil import selalu masuk sebagai Draft.'),
+              ('print', 'Cetak PDF berkop', 'Kop perusahaan, nomor halaman, dan daftar penanda tangan yang bisa diatur per dokumen.'),
+              ('approval', 'Approval berjenjang', 'Langkah persetujuan per jenis dokumen, dengan jejak digital siapa yang menyetujui dan kapan.'),
+              ('coretax', 'PPN dengan file XML Coretax', 'Faktur pajak keluaran dibuat dari invoice lalu diekspor sebagai file XML untuk diimpor ke Coretax. Pajak masukan dicatat dari PO atau diisi manual.')],
+        modules=[('Penjualan & kontrak', 'Quotation, sales order, kontrak, invoice dengan pembayaran parsial, dan delivery order. Quotation bisa langsung dijadikan invoice atau delivery order tanpa input ulang.'),
+                 ('Pembelian', 'RFQ, purchase order, dan penerimaan barang per baris yang langsung menambah stok.'),
+                 ('Gudang', 'Multi-gudang, kartu stok dengan nilai rata-rata tertimbang, pergerakan stok, dan stock opname.'),
+                 ('Keuangan & akuntansi', 'Jurnal otomatis dari transaksi, piutang dan utang, kas dan bank, aset tetap, serta neraca dan laba rugi.'),
+                 ('Pajak Indonesia', 'PPN dengan ekspor Coretax, PPh 21, 23, 25, dan Final, serta SPT Masa.'),
+                 ('SDM & payroll', 'Data karyawan serta gaji, tunjangan, dan potongan untuk penggajian bulanan.'),
+                 ('Operasional lapangan', 'Work order yang terhubung ke sales order, project dan site per customer, serta survey kepuasan dan komplain lewat tautan atau QR.'),
+                 ('Operasional multi-site', 'Customer dengan Head Office dan banyak site, penomoran dokumen per site, pilih site saat login, laba rugi per site dan cost center, serta satuan ganda seperti "1 Dus 4 Pcs".'),
+                 ('Asisten AI Raphael (add-on)', 'Tanya data, siapkan isian dengan pratinjau, dan baca foto, PDF, atau Excel, dalam Bahasa Indonesia dan sesuai hak akses pengguna.')],
+        flow=['Penawaran', 'Invoice', 'Jurnal', 'Laporan'],   # quotation -> invoice (sales order tidak dibuat dari quotation)
+        # (nama paket, untuk siapa, isi); tanpa harga: penawaran lewat WhatsApp (quote_link)
+        packages=[('Starter', 'Untuk transaksi harian: jual, beli, dan stok.',
+                   ['Quotation, sales order, kontrak, invoice, dan delivery order', 'RFQ, purchase order, dan penerimaan barang ke stok',
+                    'Multi-gudang, kartu stok, dan stock opname', 'Work order dan catatan komplain sederhana',
+                    'Laporan standar dan dasbor dasar', 'Import/export Excel, cetak PDF berkop, dan hak akses per peran']),
+                  ('Business', 'Untuk keuangan dan pajak yang tercatat langsung dari transaksi.',
+                   ['Semua isi Starter', 'Jurnal otomatis dan bagan akun bertingkat', 'Piutang, utang, kas dan bank, serta aset tetap',
+                    'Neraca, laba rugi, trial balance, dan buku besar', 'PPN dengan ekspor Coretax',
+                    'PPh 21, 23, 25, dan Final, serta SPT Masa', 'Dasbor keuangan dan laba rugi']),
+                  ('Enterprise', 'Untuk operasional multi-site yang membutuhkan semua modul.',
+                   ['Semua isi Business', 'SDM dan payroll', 'Work order penuh, project dan site, survey kepuasan, dan komplain',
+                    'Analitik menyeluruh: pembanding periode, omzet per customer dan project, dan dasbor eksekutif'])],
+        packages_note='Asisten AI Raphael tersedia sebagai add-on untuk semua paket.',
+        related=('Butuh KPI, cuti, dan kinerja tim? Lihat Altora Teams', '/aplikasi/teams'),
+        faq=[('Apakah Altora ERP cocok untuk industri kami?', 'Altora ERP tidak dibuat untuk satu industri saja. Istilah, kategori, satuan, jenis dokumen, dan menu diatur per perusahaan tanpa pemrograman, sehingga cocok untuk perusahaan dagang, jasa, kontraktor, maupun distributor.'),
+             ('Apakah bisa dipasang di server kami sendiri atau di cloud?', 'Bisa keduanya. Altora ERP dapat dipasang di server Anda sendiri, atau berjalan di cloud yang kami siapkan dan kelola, lengkap dengan backup harian.'),
+             ('Berapa lama sampai Altora ERP bisa dipakai?', 'Ada empat tahap: persiapan (server, akun, dan hak akses), pengumpulan dan migrasi data master, uji coba alur oleh tim Anda (UAT), lalu serah terima (BAST). Lamanya bergantung pada jumlah data dan modul, dan jadwalnya disepakati di awal.'),
+             ('Bisakah memakai paket kecil dulu, lalu naik paket?', 'Bisa. Pakai Starter untuk transaksi harian, lalu naik ke Business atau Enterprise saat keuangan, pajak, atau SDM ingin ikut dikelola. Data yang sudah ada tetap dipakai.')]),
     'fieldops': dict(
         name='Altora FieldOps', tag='Operasional lapangan tambang dan migas', icon='/assets/img/altora-logo-icon-v2.svg',
         h1='Altora FieldOps: operasional lapangan tambang dan migas dalam satu sistem.',
@@ -162,7 +214,7 @@ APPS = {
 }
 
 # halaman SEO per kebutuhan bisnis (scripts/build_app_seo.py)
-SEO = {'store': ('/aplikasi-toko', 'Aplikasi toko & distributor'), 'fieldops': ('/aplikasi-pertambangan', 'Aplikasi pertambangan & migas'),
+SEO = {'erp': ('/aplikasi-erp', 'Aplikasi ERP Indonesia'), 'store': ('/aplikasi-toko', 'Aplikasi toko & distributor'), 'fieldops': ('/aplikasi-pertambangan', 'Aplikasi pertambangan & migas'),
        'office': ('/aplikasi-manajemen-proyek', 'Aplikasi manajemen proyek'), 'teams': ('/aplikasi-hris', 'Aplikasi HRIS & KPI'),
        'control-center': ('/aplikasi-monitoring-server', 'Aplikasi monitoring server'), 'word': ('/aplikasi-perkantoran', 'Aplikasi perkantoran'),
        'sheets': ('/aplikasi-perkantoran', 'Aplikasi perkantoran'), 'slides': ('/aplikasi-perkantoran', 'Aplikasi perkantoran')}
@@ -170,6 +222,10 @@ SEO = {'store': ('/aplikasi-toko', 'Aplikasi toko & distributor'), 'fieldops': (
 
 def demo_link(name):
     return WA + quote(f'Halo Altora, saya ingin minta demo {name}.')
+
+
+def quote_link(name: str, paket: str) -> str:
+    return WA + quote(f'Halo Altora, saya ingin minta penawaran {name} paket {paket}.')
 
 
 def cta_buttons(a):
@@ -189,6 +245,83 @@ def pic(sid, alt, big=False):
             f'<img alt="{e(alt)}" decoding="async" loading="{"eager" if big else "lazy"}" src="{IMG}{sid}.webp"/></figure>')
 
 
+def highlights_sec(a: dict) -> str:
+    """Fitur andalan: tab (role=tablist) + panggung klip, dihidupkan oleh assets/js/erp-features.js.
+    Video memakai data-src (tanpa src) dan preload="none": skrip hanya mengisi src klip yang aktif.
+    Tanpa JS hanya panel pertama yang terlihat (panel lain ber-hidden) dan poster tetap tampil.
+    Isi tab hanya elemen frasa (button tidak boleh berisi h3/p): span.erp-hl-name (nama tab via aria-labelledby),
+    span.erp-hl-desc (aria-describedby), span.erp-hl-bar > i (garis progres)."""
+    hl = a.get('highlights')
+    if not hl:
+        return ''
+    tabs = ''.join(
+        f'<button aria-controls="erp-hl-panel-{i}" aria-describedby="erp-hl-tab-{i}-d" aria-labelledby="erp-hl-tab-{i}-t" '
+        f'aria-selected="{"true" if i == 0 else "false"}" class="erp-hl-tab" data-i="{i}" id="erp-hl-tab-{i}" role="tab" '
+        f'tabindex="{0 if i == 0 else -1}" type="button"><span class="erp-hl-name" id="erp-hl-tab-{i}-t">{e(t)}</span>'
+        f'<span class="erp-hl-desc" id="erp-hl-tab-{i}-d">{e(d)}</span>'
+        f'<span aria-hidden="true" class="erp-hl-bar"><i></i></span></button>' for i, (_, t, d) in enumerate(hl))
+    panels = ''.join(
+        f'<div aria-labelledby="erp-hl-tab-{i}-t" class="erp-hl-panel" id="erp-hl-panel-{i}" role="tabpanel" tabindex="0"{" hidden" if i else ""}>'
+        f'<figure class="ap2-shot erp-hl-frame"><video aria-label="{e("Rekaman layar Altora ERP: " + t)}" data-src="/assets/video/erp-hl-{hid}.mp4" '
+        f'height="800" loop muted playsinline poster="{IMG}erp-hl-{hid}.webp" preload="none" width="1280"></video></figure></div>'
+        for i, (hid, t, _) in enumerate(hl))
+    return ('<section class="svd-sec erp-hl" data-erp-hl id="fitur-andalan"><div class="ct-wrap">'
+            '<div class="pd-block-head"><h2>Fitur andalan</h2><p>Dibuat supaya pekerjaan harian lebih cepat dan tidak mudah salah.</p></div>'
+            f'<div aria-label="Fitur andalan" class="erp-hl-tabs" role="tablist">{tabs}</div>'
+            f'<div class="erp-hl-stage">{panels}</div>'
+            '<p class="erp-hl-note">Rekaman dari ERP demo; semua datanya data contoh.</p></div></section>')
+
+
+def tidy_sec(a: dict) -> str:
+    """Rapi di setiap layar: grid kartu (bento) berisi potongan layar erp-tidy-<id>.webp (960x600)."""
+    items = a.get('tidy')
+    if not items:
+        return ''
+    cards = ''.join(
+        f'<article class="erp-tidy-card"><figure class="ap2-shot erp-tidy-shot"><img alt="{e("Layar Altora ERP: " + t)}" decoding="async" '
+        f'height="600" loading="lazy" src="{IMG}erp-tidy-{sid}.webp" width="960"/></figure><h3>{e(t)}</h3><p>{e(d)}</p></article>'
+        for sid, t, d in items)
+    return ('<section class="svd-sec erp-tidy"><div class="ct-wrap"><div class="pd-block-head"><h2>Rapi di setiap layar</h2>'
+            '<p>Aturan tampilan yang sama di semua modul, jadi pengguna cepat terbiasa. Layar berisi data contoh.</p></div>'
+            f'<div class="erp-tidy-grid">{cards}</div></div></section>')
+
+
+def flow_sec(a: dict) -> str:
+    """Alur terintegrasi: langkah berurutan (ol), panah antar langkah dari CSS."""
+    steps = a.get('flow')
+    if not steps:
+        return ''
+    return ('<section class="svd-sec erp-flow"><div class="ct-wrap"><div class="pd-block-head"><h2>Alur terintegrasi</h2>'
+            '<p>Penawaran dijadikan invoice tanpa input ulang, jurnal terbentuk otomatis dari invoice, dan laporan keuangan disusun dari jurnal itu.</p></div>'
+            '<ol class="erp-flow-steps">' + ''.join(f'<li>{e(s)}</li>' for s in steps) + '</ol></div></section>')
+
+
+def related_line(a: dict) -> str:
+    """Tautan ke aplikasi lain, mis. ('Butuh ...? Lihat Altora Teams', '/aplikasi/teams'): bagian setelah '? ' jadi teks tautan."""
+    if not a.get('related'):
+        return ''
+    text, href = a['related']
+    q, sep, link = text.rpartition('? ')
+    lead = e(q + '?') + ' ' if sep else ''
+    return f'<p class="erp-related">{lead}<a href="{href}">{e(link if sep else text)}</a></p>'
+
+
+def packages_sec(a: dict) -> str:
+    """Paket tanpa harga: kartu per paket dengan link "Minta penawaran" ke WhatsApp, catatan add-on, dan tautan terkait."""
+    pk = a.get('packages')
+    if not pk:
+        return ''
+    cards = ''.join(
+        f'<article class="erp-pk-card"><h3>{e(n)}</h3><p class="erp-pk-for">{e(who)}</p><ul class="erp-pk-list">'
+        + ''.join(f'<li>{e(x)}</li>' for x in items) +
+        f'</ul><a aria-label="{e(f"Minta penawaran paket {n} lewat WhatsApp")}" class="btn btn-secondary" href="{quote_link(a["name"], n)}" '
+        f'rel="noopener" target="_blank">Minta penawaran</a></article>' for n, who, items in pk)
+    note = f'<p class="erp-pk-note">{e(a["packages_note"])}</p>' if a.get('packages_note') else ''
+    return ('<section class="svd-sec erp-pk" id="paket"><div class="ct-wrap"><div class="pd-block-head"><h2>Paket</h2>'
+            '<p>Pilih paket sesuai kebutuhan hari ini, lalu naik paket kapan saja. Penawaran kami kirim lewat WhatsApp.</p></div>'
+            f'<div class="erp-pk-grid">{cards}</div>{note}{related_line(a)}</div></section>')
+
+
 def detail(k, a):
     url = f'/aplikasi/{k}'
     basis = f'<p style="font-size:.875rem;max-width:56ch;color:#5A6785;margin-top:14px">{e(a["basis"])}</p>' if a.get('basis') else ''
@@ -196,6 +329,7 @@ def detail(k, a):
     shots_sec = ('<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Tampilan aplikasi</h2><p>Screenshot dari toko demo fiktif (CV Mitra Teknik Mandiri); semua datanya data contoh.</p></div><div class="ap2-feats">' + shots + '</div></div></section>') if shots else ''
     mods = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(d)}</p></article>' for t, d in a['modules'])
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in a['faq'])
+    quote_alt = '<a class="svd-link" href="#paket">Minta penawaran</a>' if a.get('packages') else ''
     ld = {'@context': 'https://schema.org', '@graph': [org(),
         {'@type': 'CreativeWork', 'additionalType': 'https://schema.org/SoftwareApplication', 'name': a['name'], 'description': a['short'], 'url': SITE + url,
          'image': SITE + IMG + a['shots'][0][0] + '.webp',
@@ -210,14 +344,15 @@ def detail(k, a):
 <div class="svd-actions">{cta_buttons(a)}<a class="svd-link" href="{SEO[k][0] if k in SEO else "#fitur"}">{SEO[k][1] + " →" if k in SEO else "Lihat fitur"}</a></div></div>
 {pic(a["shots"][0][0], a["shots"][0][1], True)}
 </div></section>
-<section class="svd-sec" id="fitur"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang bisa dikerjakan</h2></div><div class="svd-dos">{mods}</div></div></section>
+{highlights_sec(a)}{tidy_sec(a)}<section class="svd-sec" id="fitur"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang bisa dikerjakan</h2></div><div class="svd-dos">{mods}</div></div></section>
 {shots_sec}
-<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div></div></section>
-<section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Ingin melihat {e(a["name"])} langsung?</h2><p>Kami tunjukkan lewat demo singkat dan bahas penyesuaiannya untuk Anda.</p></div><div class="svd-actions">{cta_buttons(a)}{wa_alt(a)}</div></div></section>
+{flow_sec(a)}{packages_sec(a)}<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div></div></section>
+<section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Ingin melihat {e(a["name"])} langsung?</h2><p>Kami tunjukkan lewat demo singkat dan bahas penyesuaiannya untuk Anda.</p></div><div class="svd-actions">{cta_buttons(a)}{wa_alt(a)}{quote_alt}</div></div></section>
 </main>'''
     desc = next((d for d in (a['short'] + ' Aplikasi buatan Altora Indonesia, software house di Kalimantan Timur.',   # meta 120-160 karakter
                              a['short'] + ' Aplikasi buatan Altora Indonesia.') if len(d) <= 160), a['short'])
-    return url, shell(f'{a["name"]} | Aplikasi Buatan Altora', desc, url, SITE + IMG + a['shots'][0][0] + '.webp', ld, body)
+    extra = '<script defer src="/assets/js/erp-features.js"></script>' if a.get('highlights') else ''   # hanya halaman dengan fitur andalan
+    return url, shell(f'{a["name"]} | Aplikasi Buatan Altora', desc, url, SITE + IMG + a['shots'][0][0] + '.webp', ld, body, extra_head=extra)
 
 
 def hub():
@@ -228,15 +363,24 @@ def hub():
           'hasPart': [{'@type': 'CreativeWork', 'additionalType': 'https://schema.org/SoftwareApplication', 'name': a['name'], 'url': SITE + f'/aplikasi/{k}'} for k, a in APPS.items()]}
     body = f'''<main class="ct-page svd-page ap2-page">
 <section class="svd-hero"><div class="ct-wrap ap2-hero ap2-hero-hub"><div class="ap2-hero-copy"><p class="eyebrow eyebrow-purple">Aplikasi buatan Altora</p>
-<h1>Aplikasi yang kami kembangkan dan pakai sendiri.</h1>
-<p class="ct-lead">Selain mengerjakan aplikasi untuk klien, kami mengembangkan dan memakai aplikasi sendiri setiap hari. Hasilnya bisa dipakai juga oleh organisasi Anda, atau menjadi dasar aplikasi custom yang disesuaikan dengan proses Anda.</p></div>
+<h1>Aplikasi yang dikembangkan Altora untuk bisnis.</h1>
+<p class="ct-lead">Selain mengerjakan aplikasi untuk klien, kami mengembangkan aplikasi sendiri, dari ERP sampai lembar kerja. Aplikasi ini bisa dipakai organisasi Anda, atau menjadi dasar aplikasi custom yang mengikuti proses Anda.</p></div>
 <div class="ab-collage ab-collage-hub"><figure class="ap2-shot ab-c1"><div class="ap2-bar"><i></i><i></i><i></i></div><img alt="" src="{IMG}fieldops-overview.webp"/></figure><figure class="ap2-shot ab-c2"><div class="ap2-bar"><i></i><i></i><i></i></div><img alt="" src="{IMG}office-board.webp"/></figure><figure class="ap2-shot ab-c3"><div class="ap2-bar"><i></i><i></i><i></i></div><img alt="" src="{IMG}teams-overview.webp"/></figure></div></div></section>
 <section class="svd-sec"><div class="ct-wrap ap2-cards">{cards}</div></section>
 <section class="svd-sec ap2-more"><div class="ct-wrap"><div class="ap2-more-panel"><div class="ap2-more-copy"><h2>Butuh yang berbeda?</h2><p>Kami membuat aplikasi custom yang mengikuti proses kerja Anda, lengkap dengan website dan SEO.</p>
 <div class="svd-actions"><a class="btn btn-purple" href="/services/software-custom">Lihat layanan software custom</a><a class="svd-link" href="/contact">Konsultasi gratis</a></div></div></div></div></section>
 </main>'''
-    return shell('Aplikasi Buatan Altora | Altora Office, Teams & Altora Control Center', 'Aplikasi yang dibangun dan dipakai sendiri oleh Altora: Altora Office untuk proyek dan operasional, Altora Teams untuk KPI dan cuti tim, serta Altora Control Center untuk server, website, dan proyek.',
+    # title <= 60 karakter, description 120-160 karakter
+    return shell('Aplikasi Buatan Altora | Altora ERP, Store, Office & Teams', 'Aplikasi buatan Altora: Altora ERP untuk penjualan sampai pajak, Store untuk toko, Office untuk proyek, Teams untuk KPI tim, dan Control Center untuk server.',
                  '/aplikasi', SITE + IMG + 'office-board.webp', ld, body)
+
+
+# Judul bagian aplikasi di beranda, tepat di atas blok kartu. Dulu ditulis tangan di index.html; kini milik generator ini
+# supaya selaras dengan daftar aplikasi. Tanpa klaim "dipakai sendiri", karena tidak berlaku untuk semua aplikasi (mis. Altora ERP).
+HOME_HEAD = ('<div class="technology-explorer-head"><div><p class="eyebrow reveal">Aplikasi buatan Altora</p>'
+             '<h2 class="reveal" data-d="1">Dikembangkan oleh tim Altora.</h2>'
+             '<p class="lead reveal" data-d="2">Sebagian dari lebih dari 20 aplikasi yang kami kembangkan, dari ERP sampai lembar kerja. '
+             'Bisa dipakai organisasi Anda, atau jadi dasar aplikasi custom yang disesuaikan.</p></div></div>\n')
 
 
 def home_cards():
@@ -248,11 +392,22 @@ def home_cards():
 
 
 def update_home():
+    """Ganti hanya judul bagian aplikasi (HOME_HEAD) dan blok kartu di beranda. beranda.html (/beranda tanpa gedung 3D) dan
+    preview-gedung.html adalah salinan index.html dari build_gedung.py, jadi bagian yang sama ikut diperbarui di sana."""
     import re
-    f = root / 'index.html'
-    s = f.read_text(encoding='utf-8')
-    s2 = re.sub(r'<div class="ap2-cards">.*?</div></div></section><!-- apps:end -->', lambda m: home_cards(), s, count=1, flags=re.S)
-    f.write_text(s2, encoding='utf-8')
+    for name in ('index.html', 'beranda.html', 'preview-gedung.html'):
+        f = root / name
+        if not f.exists():
+            continue
+        s = f.read_text(encoding='utf-8')
+        s2, n_head = re.subn(r'(<!-- apps:start --><section class="sec ap2-home" id="aplikasi"><div class="wrap">)'
+                             r'<div class="technology-explorer-head">.*?(?=<div class="ap2-cards">)',
+                             lambda m: m.group(1) + HOME_HEAD, s, count=1, flags=re.S)
+        s2, n_cards = re.subn(r'<div class="ap2-cards">.*?</div></div></section><!-- apps:end -->', lambda m: home_cards(), s2, count=1, flags=re.S)
+        if (n_head, n_cards) != (1, 1):
+            raise SystemExit(f'{name}: judul/blok kartu aplikasi beranda tidak ditemukan (judul {n_head}, kartu {n_cards})')
+        if s2 != s:
+            f.write_text(s2, encoding='utf-8')
 
 
 if __name__ == '__main__':
@@ -262,6 +417,6 @@ if __name__ == '__main__':
     for k, a in APPS.items():
         url, h = detail(k, a)
         (root / (url.lstrip('/') + '.html')).write_text(h, encoding='utf-8'); urls.append(url)
-    update_sitemap(urls)
+    update_sitemap(urls, new_date=datetime.date.today().isoformat())   # lastmod URL baru = tanggal ditambahkan
     update_home()
     print('aplikasi:', len(urls), 'halaman')

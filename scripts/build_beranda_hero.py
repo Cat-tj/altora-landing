@@ -2,7 +2,7 @@
 
 Menulis isi <section class="hero"> di index.html (sumber beranda). build_gedung.py lalu menyalinnya ke beranda.html
 (tanpa tower) dan memakai section yang sama sebagai layar proyektor di akhir tower 3D, jadi skrip ini harus jalan
-SEBELUM build_gedung.py (dan sesudah build_trust.py yang mengisi blok hero-picks). Tag pembuka section TIDAK diubah
+SEBELUM build_gedung.py. Tag pembuka section TIDAK diubah
 (build_gedung.py mencari '<section class="hero">' persis), hanya isinya. Idempoten.
 
 Gambar dibuat ulang lewat scripts/render-beranda/ (serve.py -> index.html?shot=..&layer=.. -> encode.sh):
@@ -18,7 +18,7 @@ Jalankan dari root repo:  python3 scripts/build_beranda_hero.py"""
 import hashlib, json, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
-CSS_V = '3'
+CSS_V = '4'
 JS_V = '2'
 IMG = '/assets/img/beranda'
 
@@ -89,16 +89,9 @@ p = root / 'index.html'
 s = p.read_text(encoding='utf-8')
 m = re.search(r'(<section class="hero"(?: data-gd-cover="")?>)(.*?)(</section>)', s, flags=re.S)
 assert m, 'hero beranda tidak ditemukan'
-inner = m.group(2)
-# blok "Saya mencari" (build_trust.py, tautan ke halaman kota) keluar dari hero, jadi pita tepat di bawahnya
-picks = re.search(r'<!-- hero-picks:start -->.*?<!-- hero-picks:end -->', s, flags=re.S)
-picks = picks.group(0) if picks else ''
 s = s[:m.start()] + m.group(1) + HERO_INNER + m.group(3) + s[m.end():]
-s = re.sub(r'<div class="bk-picks">.*?</div><!-- bk-picks:end -->\n?', '', s, flags=re.S)
-s = s.replace(picks, '', 1) if picks else s
-if picks:
-    i = s.index('</section>', s.index('<section class="hero"')) + len('</section>')
-    s = s[:i] + f'\n<div class="bk-picks">{picks}</div><!-- bk-picks:end -->' + s[i:]
+# pita "Saya mencari" di bawah hero sudah dihapus (15 Des 2026, lihat build_trust.drop_picks); bersihkan sisa bila ada
+s = re.sub(r'\n?<div class="bk-picks">.*?</div><!-- bk-picks:end -->', '', s, flags=re.S)
 # CSS hero (sebelum </head>, sesudah CSS halaman lain)
 s = re.sub(r'<link href="/assets/css/beranda-hero\.css[^"]*" rel="stylesheet"/>', '', s)
 s = re.sub(r'<script defer="" src="/assets/js/beranda-hero\.js[^"]*"></script>|<script defer src="/assets/js/beranda-hero\.js[^"]*"></script>', '', s)

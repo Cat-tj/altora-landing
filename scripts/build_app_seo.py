@@ -1,9 +1,9 @@
 """Halaman SEO per aplikasi Altora, satu halaman per kebutuhan bisnis (kata kunci berbahasa Indonesia):
-/aplikasi-toko (Store), /aplikasi-pertambangan (FieldOps), /aplikasi-manajemen-proyek (Office), /aplikasi-hris (Teams),
+/aplikasi-erp (Altora ERP), /aplikasi-toko (Store), /aplikasi-pertambangan (FieldOps), /aplikasi-manajemen-proyek (Office), /aplikasi-hris (Teams),
 /aplikasi-monitoring-server (Control Center), /aplikasi-perkantoran (Word, Sheets, Slides).
 Isi: masalah, alur, fitur, cocok untuk, screenshot (data contoh), FAQ, dan schema SoftwareApplication + FAQPage + Breadcrumb.
 Jalankan lewat scripts/build_all.sh (setelah build_aplikasi.py)."""
-import html, pathlib, sys
+import datetime, html, pathlib, sys
 from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_area import shell, update_sitemap, SITE, WA
@@ -14,6 +14,29 @@ root = pathlib.Path(__file__).resolve().parent.parent
 e = lambda t: html.escape(t, quote=True)
 
 PAGES = {
+    # Klaim mengikuti /aplikasi/erp (hanya fitur yang live; aturan: design/specs/2026-12-15-altora-erp-design.md).
+    # Alur: quotation -> invoice (sales order tidak dibuat dari quotation); Coretax: hanya pajak keluaran yang diekspor XML.
+    'erp': dict(
+        url='/aplikasi-erp', apps=['erp'], crumb='Aplikasi ERP', sub='ERP, accounting and Indonesian tax',
+        title='Aplikasi ERP Indonesia: Stok, Akuntansi & Pajak | Altora',
+        desc='Software ERP Indonesia untuk penjualan, pembelian, stok, akuntansi, dan pajak: jurnal otomatis, PPN dengan file XML Coretax, PPh, dan SPT Masa.',
+        eyebrow='Altora ERP · aplikasi ERP Indonesia',
+        h1='Aplikasi ERP untuk penjualan, pembelian, stok, akuntansi, dan pajak Indonesia.',
+        lead='Quotation, invoice, purchase order, stok multi-gudang, jurnal, dan pajak dikelola dalam satu sistem. Dokumen mengalir dari penawaran sampai jurnal tanpa input ulang, dan istilah, satuan, serta jenis dokumennya bisa disesuaikan untuk industri apa pun.',
+        pains=[('Data yang sama diketik berkali-kali', 'Penawaran, invoice, dan surat jalan dibuat terpisah, sehingga salah ketik baru ketahuan saat dokumen sudah sampai ke customer.'),
+               ('Stok di catatan tidak cocok dengan gudang', 'Barang masuk dari pembelian dan barang keluar tidak dicatat di satu tempat, jadi selisih baru terlihat saat stock opname.'),
+               ('Pembukuan menunggu rekap akhir bulan', 'Jurnal disusun manual dari tumpukan dokumen, sehingga piutang dan laba rugi baru terlihat jauh setelah transaksi terjadi.'),
+               ('Pajak disiapkan terpisah dari transaksi', 'Faktur pajak dan rekap PPN disusun ulang dari invoice, dan setiap selisih harus dicari satu per satu.')],
+        flow_title='Alur dari penawaran sampai laporan', flow_sub='Satu data mengalir ke dokumen berikutnya, tanpa input ulang.',
+        flow=[('Penawaran', 'Quotation disiapkan untuk customer dan dicetak sebagai PDF berkop.'),
+              ('Invoice', 'Quotation dijadikan invoice tanpa input ulang; pembayaran parsial tercatat per invoice.'),
+              ('Jurnal', 'Jurnal dibuat otomatis dari transaksi, tanpa entri ulang di pembukuan.'),
+              ('Laporan', 'Piutang, neraca, dan laba rugi terlihat dari transaksi yang sama.')],
+        fit_sub='Perusahaan yang ingin penjualan, stok, keuangan, dan pajak tercatat di satu sistem.',
+        fit=['Perusahaan dagang dan distributor', 'Perusahaan jasa', 'Kontraktor', 'Perusahaan dengan beberapa gudang', 'Perusahaan dengan kantor pusat dan banyak site'],
+        faq=[('Apa itu Altora ERP?', 'Altora ERP adalah software ERP buatan Altora untuk mengelola penjualan, pembelian, gudang, keuangan, dan pajak Indonesia dalam satu sistem, dari penawaran sampai jurnal dan laporan.'),
+             ('Apakah Altora ERP mendukung pajak Indonesia dan Coretax?', 'Ya. Faktur pajak keluaran dibuat dari invoice lalu diekspor sebagai file XML untuk diimpor ke Coretax, sedangkan pajak masukan dicatat dari PO atau diisi manual. Modul pajak juga mencakup PPh 21, 23, 25, dan Final, serta SPT Masa.')],
+        cta='Lihat Altora ERP langsung', link='Untuk ERP & akuntansi'),
     'store': dict(
         url='/aplikasi-toko', apps=['store'], crumb='Aplikasi toko', sub='Inventory, sales and point of sale',
         title='Aplikasi Toko & Distributor: Stok, PO, Surat Jalan | Altora',
@@ -188,5 +211,5 @@ def build(key, p):
 if __name__ == '__main__':
     for key, p in PAGES.items():
         (root / (p['url'].lstrip('/') + '.html')).write_text(build(key, p), encoding='utf-8')
-    update_sitemap([p['url'] for p in PAGES.values()])
+    update_sitemap([p['url'] for p in PAGES.values()], new_date=datetime.date.today().isoformat())   # lastmod URL baru = tanggal ditambahkan
     print('halaman SEO aplikasi:', ', '.join(p['url'] for p in PAGES.values()))

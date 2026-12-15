@@ -18,3 +18,7 @@
 # lalu boleh dipakai sambil divalidasi ulang di latar selama 7 hari.
 /assets/img/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Klip video (/aplikasi/erp) sama dengan gambar: nama file belum berbasis isi, jadi 1 hari + validasi ulang di latar 7 hari.
+/assets/video/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
