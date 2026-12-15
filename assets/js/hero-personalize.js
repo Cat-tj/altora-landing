@@ -1,5 +1,5 @@
-/* Beranda: judul hero mengikuti link kampanye (?layanan=software&kota=balikpapan, atau utm_term dari iklan),
-   plus pilihan cepat "Saya mencari" yang mengikuti kota pilihan. Tanpa parameter, judul bawaan tidak berubah. */
+/* Beranda: judul hero mengikuti link kampanye (?layanan=software&kota=balikpapan, atau utm_term dari iklan).
+   Tanpa parameter, judul bawaan tidak berubah. (Pilihan cepat "Saya mencari" dihapus 15 Des 2026.) */
 (function () {
   'use strict';
   var CITY = { balikpapan: 'Balikpapan', samarinda: 'Samarinda', kaltim: 'Kalimantan Timur' };
@@ -25,19 +25,4 @@
     if (lead) lead.textContent = fill(d.l);
     if (cta) { cta.setAttribute('href', fill(d.h)); cta.firstChild.nodeValue = fill(d.b) + ' '; }
   }
-
-  // Pilihan cepat "Saya mencari"
-  var box = document.querySelector('.hp-picks');
-  if (!box) return;
-  var saved = null;
-  try { saved = localStorage.getItem('altora-city'); } catch (e) { /* abaikan */ }
-  var cur = CITY[city] && city !== 'kaltim' ? city : (saved === 'balikpapan' ? 'balikpapan' : 'samarinda');
-  function setCity(c) {
-    cur = c;
-    box.querySelectorAll('[data-city]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-city') === c)); });
-    box.querySelectorAll('.hp-pick').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-href').replace('{c}', c)); });
-    try { localStorage.setItem('altora-city', c); } catch (e) { /* abaikan */ }
-  }
-  box.addEventListener('click', function (ev) { var b = ev.target.closest('[data-city]'); if (b) setCity(b.getAttribute('data-city')); });
-  setCity(cur);
 }());
