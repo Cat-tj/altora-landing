@@ -260,7 +260,7 @@ def cctv_page(k):
     proof = ''.join(pf_card(PF[s]) for s in ('deteksi-apd-ai', 'cctv-ai-farmasi-unmul', 'iot-monitoring-gudang') if s in PF)
     sections = f'''<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Kebutuhan CCTV di {e(name)}</h2></div><div class="svd-dos">{cases}</div></div></section>
 <section class="svd-sec" id="layanan"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2><p>Perangkat lengkap ada di <a href="/pengadaan#cctv">katalog pengadaan CCTV</a>.</p></div><div class="svd-dos">{dos}</div></div></section>
-<section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek CCTV dan pemantauan kami</h2><p>Proyek nyata tim Altora di Kalimantan Timur. Nama klien tertera di setiap kartu.</p></div><div class="pf-grid">{proof}</div></div></section>
+<section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek CCTV dan pemantauan kami</h2><p>Proyek nyata tim Altora.</p></div><div class="pf-grid">{proof}</div></div></section>
 <section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>Dilayani dari {e(label_lc(o))}</h2><p>{e(c["base"])}</p>
 <p class="lc-note">Halaman ini membahas CCTV untuk perusahaan, site proyek, dan instansi. Tim pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda.</p></div></div></section>'''
     faq = [(f'Apakah tim CCTV Altora datang ke {name}?', 'Ya. Tim pemasangan CCTV melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda; '
@@ -278,12 +278,15 @@ def cctv_page(k):
     msg = f'Halo Altora, saya di {name} dan butuh pemasangan CCTV untuk perusahaan/proyek.'
     return url, common('Pemasangan CCTV untuk perusahaan dan instansi', k, url, title, desc, h1, lead, f'CCTV perusahaan & proyek · {name}',
                        '/assets/img/services/cctv.webp', f'Kamera CCTV terpasang untuk pemantauan area kerja di {name}', [name, 'Analitik AI', 'Tenaga surya & 4G'],
-                       sections, faq, links, msg, modified=INFRA_DATE)
+                       sections, faq, links, msg, modified=CCTV_DATE)
 
 
 # ── Halaman perangkat yang ditulis tangan (SEO Tahap 2a): rak server, instalasi jaringan, CCTV Balikpapan, Starlink kapal ──
-INFRA_DATE, INFRA_DATE_ID = '2026-12-15', '15 Desember 2026'   # tanggal isi halaman ini (dan perubahan halaman CCTV perusahaan) terakhir diubah
+INFRA_DATE, INFRA_DATE_ID = '2026-12-15', '15 Desember 2026'   # tanggal isi halaman ini terakhir diubah
 # Halaman yang isinya diubah lagi sesudahnya membawa tanggalnya sendiri: infra_kota_data.PAGES[url]['updated'] (mis. revisi 16 Des 2026).
+# Halaman CCTV perusahaan per kota (cctv_page): CCTV_DATE (dateModified + lastmod sitemap). 16 Des 2026: keterangan bukti proyek
+# "Nama klien tertera di setiap kartu" dihapus karena kartu Pemantau ruang server dan gudang tidak menampilkan nama klien.
+CCTV_DATE = '2026-12-16'
 OFFICE_KEY = {o['key']: o for o in OFFICES}
 PG_ITEM = {it[0]: it for cat in PG.values() for _, items in cat for it in items}
 
@@ -345,11 +348,14 @@ def infra_page(url):
     offices = [OFFICE_KEY[k] for k in d['offices']]
     place, faq = d['place'], d['faq']
     where = f'di {place}' if d['area'] == 'City' else 'butuh untuk kapal/tongkang di Kalimantan Timur'
+    area = {'@type': d['area'], 'name': place}
+    if d['area'] == 'City' and 'seluruh Kalimantan Timur' in dict(d['facts']).get('Wilayah', ''):   # baris "Wilayah" menulis seluruh Kaltim (16 Des 2026)
+        area = [{'@type': 'AdministrativeArea', 'name': 'Kalimantan Timur'}, area]   # format sama dengan areaServed /services/cctv
     ld = {'@context': 'https://schema.org', '@graph': [org()] + [office_node(o) for o in offices] + [
         {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': d['title'], 'description': d['desc'], 'inLanguage': 'id-ID',
          'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': mod},
         {'@type': 'Service', '@id': SITE + url + '#layanan', 'name': d['h1'], 'description': d['desc'], 'url': SITE + url, 'serviceType': d['service_type'],
-         'areaServed': {'@type': d['area'], 'name': place},
+         'areaServed': area,
          'provider': {'@id': office_id(offices[0]) if len(offices) == 1 else ORG_ID}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Beranda', 'item': SITE + '/'},
@@ -425,6 +431,7 @@ if __name__ == '__main__':
         if url not in infra:
             url, page = infra_page(url); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); infra.append(url)
     update_sitemap(infra, lastmod=INFRA_DATE)
+    update_sitemap([f'/jasa-pasang-cctv-{k}' for k in CCTV if 'page' not in CCTV[k]], lastmod=CCTV_DATE)   # CCTV perusahaan per kota
     for url in INFRA:   # halaman yang isinya diubah lagi sesudah 15 Des 2026
         if INFRA[url].get('updated'):
             update_sitemap([url], lastmod=INFRA[url]['updated'][0])

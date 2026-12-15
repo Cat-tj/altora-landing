@@ -130,7 +130,7 @@ STEPS = ['Survei lokasi & kebutuhan', 'Rancangan & penawaran', 'Pemasangan & kon
 
 FAQ = [
     ('Kota apa saja yang dilayani untuk infrastruktur dan hardware?', 'Kalimantan Timur: Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya. Kantor pusat kami di Balikpapan Utara dan cabang di Samarinda, sehingga tim bisa datang ke lokasi untuk survei dan pemasangan.'),
-    ('Apakah smart lock dan IT support bulanan juga melayani Balikpapan?', 'Ya. Smart lock, smart home, dan IT support bulanan melayani seluruh Kalimantan Timur, termasuk Balikpapan, sama seperti pemasangan CCTV, rak server, dan jaringan, dari kantor pusat Balikpapan dan cabang Samarinda.'),
+    ('Apakah smart lock dan IT support bulanan juga melayani Balikpapan?', 'Ya. Smart lock, smart home, dan IT support bulanan melayani seluruh Kalimantan Timur, termasuk Balikpapan tempat kantor pusat kami, sama seperti pemasangan CCTV, rak server, dan jaringan.'),
     ('Apakah Altora mitra resmi Starlink?', 'Tidak. Altora bukan mitra resmi Starlink. Kami membantu survei lokasi, pemasangan, grounding, dan integrasi ke jaringan Anda. Soal terminal dan langganan, kami bahas saat konsultasi. Starlink adalah merek dagang SpaceX.'),
     ('Apa yang bisa dikenali oleh CCTV AI?', 'Contohnya pelanggaran APD (helm, rompi, sepatu safety), orang yang masuk area perimeter, dan jumlah orang. Jenis deteksi yang cocok kami tentukan saat survei, karena hasilnya dipengaruhi sudut kamera dan pencahayaan.'),
     ('Merek kamera apa yang dipakai?', 'Kami menyediakan dan memasang kamera VIGI dan Dahua (keduanya mitra resmi), serta Hikvision dan HiLook. Mereknya disesuaikan dengan kebutuhan proyek dan perangkat yang sudah Anda punya.'),

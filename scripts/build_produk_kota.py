@@ -105,6 +105,10 @@ PRODUCTS = {
 }
 
 
+# Kalimat sesudah alamat kantor di bagian "Melayani {kota} dan seluruh Kalimantan Timur" (keputusan pemilik 16 Des 2026)
+KALTIM_INSTALL = 'Pemasangan di kota lain di Kalimantan Timur dikerjakan tim yang sama dari kantor pusat Balikpapan dan cabang Samarinda.'
+
+
 def fmt(t, c):
     return t.replace('{C}', c['name']).replace('{c}', c['key'])
 
@@ -169,7 +173,7 @@ def page(pkey, ckey):
 <section class="svd-sec" id="produk"><div class="ct-wrap"><div class="pd-block-head"><h2>Produk yang tersedia di {e(c["name"])}</h2><p>Tanyakan ketersediaan lewat WhatsApp; detail dan penawaran kami kirim lewat chat.</p></div>
 <div class="pk-grid">{items}</div></div></section>
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>{"Pengadaan sampai pengiriman" if nas else "Pengadaan sampai perawatan"}</h2></div><div class="svd-dos">{dos}</div></div></section>
-<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Pengiriman ke " + e(c["name"]) if nas else "Melayani " + e(c["name"]) + " dan seluruh Kalimantan Timur"}</h2><p>{e(NAT_FAQ[1][1].replace("{C}", c["name"]) if nas else c["base"])}</p>{"" if c.get("needs") else f"<p>Klien kami di {e(c['name'])} antara lain {e(c['sectors'])}.</p>"}</div></div></section>
+<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Pengiriman ke " + e(c["name"]) if nas else "Melayani " + e(c["name"]) + " dan seluruh Kalimantan Timur"}</h2><p>{e(NAT_FAQ[1][1].replace("{C}", c["name"]) if nas else c["base"] + " " + KALTIM_INSTALL)}</p>{"" if c.get("needs") else f"<p>Klien kami di {e(c['name'])} antara lain {e(c['sectors'])}.</p>"}</div></div></section>
 {needs_html(c)}
 {proof_sec}
 <section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div>

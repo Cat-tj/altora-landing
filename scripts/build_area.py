@@ -189,12 +189,22 @@ SERVICE_PROOF = {
     ('website', 'barito-utara'): ['pompy-batara'],
 }
 KALTIM_DEFAULT_PROOF = {'aplikasi': ['hris-mobile-payroll', 'fleet-management-tambang'], 'website': ['website-feb-unmul', 'website-farmasi-unmul']}
+# Keterangan bawaan di atas kartu proyek (halaman tanpa isi khusus kota). "Nama klien tertera di setiap kartu." hanya bila setiap kartu
+# memang menampilkan nama lembaga/perusahaan klien (KLIEN_BERNAMA); kartu berlabel sektor (mis. fleet-management-tambang:
+# "Kontraktor tambang · Kaltim") membuat keterangannya "Proyek nyata tim Altora." (sama dengan halaman perangkat; review SEO Tahap 2,
+# 16 Des 2026, PROOF_NOTE_DATE = lastmod sitemap halaman yang keterangannya berubah).
+KLIEN_BERNAMA = {'smart-attendance-unmul', 'hris-mobile-payroll', 'website-feb-unmul', 'website-farmasi-unmul', 'pompy-batara', 'dashboard-geospasial-dapodik'}
+PROOF_NOTE_NAMED, PROOF_NOTE, PROOF_NOTE_DATE = 'Proyek nyata yang dikerjakan tim Altora. Nama klien tertera di setiap kartu.', 'Proyek nyata tim Altora.', '2026-12-16'
 
 
 def proof_for(skey, ckey):
     if (skey, ckey) in SERVICE_PROOF:
         return SERVICE_PROOF[(skey, ckey)]
     return [] if is_nasional(ckey) else KALTIM_DEFAULT_PROOF.get(skey, [])
+
+
+def proof_note(proof):
+    return PROOF_NOTE_NAMED if all(p['slug'] in KLIEN_BERNAMA for p in proof) else PROOF_NOTE
 
 
 def city_services_html(skey, ckey):
@@ -241,7 +251,7 @@ def page(skey, ckey):
     robots = 'index,follow,max-image-preview:large' if is_indexed(ckey) else 'noindex,follow'
     proof = [PF_BY[x] for x in proof_for(skey, ckey) if x in PF_BY]
     proof_html = ('' if not proof else f'<section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek {e(s["short"].lower())} kami</h2>'
-                  f'<p>{e(L["proof_note"]) if L else "Proyek nyata yang dikerjakan tim Altora. Nama klien tertera di setiap kartu."}</p></div><div class="pf-grid">' + ''.join(pf_card(p) for p in proof) + '</div></div></section>')
+                  f'<p>{e(L["proof_note"]) if L else proof_note(proof)}</p></div><div class="pf-grid">' + ''.join(pf_card(p) for p in proof) + '</div></div></section>')
     hero_alt = f'Ilustrasi layanan {s["short"].lower()} Altora Indonesia untuk {c["name"]}'
     clients_p = '' if c.get('needs') else f'<p>Di kota ini, klien kami antara lain {e(c["sectors"])}.</p>' if not nas else f'<p>Klien kami di {e(c["name"])} antara lain {e(c["sectors"])}.</p>'
     local_offices = [o for o in OFFICES if o['city'] == c['name']]
@@ -330,7 +340,7 @@ def hub(built):
         rows += (f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>{e(cdat["name"])}</h2><p>{e(cdat["base"])}</p></div>'
                  f'<div class="lc-svcs"><a class="lc-svc" href="/software-house-{ckey}"><b>Software house {e(cdat["name"])}</b></a>{links}</div></div></section>')
     body = ('<main class="ct-page svd-page lc-page"><section class="svd-hero"><div class="ct-wrap"><p class="eyebrow eyebrow-purple">Area layanan</p>'
-            '<h1>Area layanan Altora di Kalimantan Timur</h1><p class="ct-lead">Kantor pusat di Balikpapan Utara, cabang Samarinda, dan cabang Bekasi untuk Jabodetabek. Dari Kaltim kami melayani seluruh Kalimantan Timur, termasuk Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN Nusantara. Tim lapangan kami melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda: pemasangan CCTV, rak server, jaringan, smart lock, dan smart home, serta IT support bulanan.</p>'
+            '<h1>Area layanan Altora di Kalimantan Timur</h1><p class="ct-lead">Kantor pusat di Balikpapan Utara, cabang Samarinda, dan cabang Bekasi untuk Jabodetabek. Dari Kaltim kami melayani seluruh Kalimantan Timur, termasuk Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN Nusantara. Tim lapangan kami berangkat dari kantor pusat Balikpapan dan cabang Samarinda untuk pemasangan CCTV, rak server, jaringan, smart lock, dan smart home, serta IT support bulanan.</p>'
             '<div class="svd-related"><b>Mulai dari</b><a href="/software-house-samarinda">Software house Samarinda</a><a href="/software-house-balikpapan">Software house Balikpapan</a><a href="/software-house-kalimantan-timur">Software house Kalimantan Timur</a></div></div></section>'
             + rows +
             '<section class="svd-sec" id="kalimantan"><div class="ct-wrap"><div class="pd-block-head"><h2>Kalimantan lainnya</h2>'
@@ -365,16 +375,19 @@ def update_sitemap(urls, drop=(), lastmod=None, new_date='2026-11-18'):
 
 
 if __name__ == '__main__':
-    built = []
+    built, short_note = [], []
     for ckey in CITIES:
         for skey in services_for(ckey):
             url, h1, htmlp = page(skey, ckey)
             (root / (url.lstrip('/') + '.html')).write_text(htmlp, encoding='utf-8')
             built.append((ckey, url, h1))
+            if (skey, ckey) not in LOCAL and proof_note([PF_BY[x] for x in proof_for(skey, ckey) if x in PF_BY]) == PROOF_NOTE:
+                short_note.append((ckey, url))
     (root / 'area-layanan.html').write_text(hub(built), encoding='utf-8')
     update_sitemap([u for ck, u, _ in built if is_indexed(ck)] + ['/area-layanan'],
                    drop=[u for ck, u, _ in built if not is_indexed(ck)], lastmod='2026-11-18')
     update_sitemap(['/jasa-pasang-cctv-samarinda'], lastmod='2026-12-15')   # isi diubah 15 Des 2026 (SEO Tahap 2a)
     update_sitemap(['/area-layanan'], lastmod='2026-12-16')   # 15 Des 2026 (Tahap 2a) + 16 Des 2026 (wilayah layanan perangkat: seluruh Kaltim)
+    update_sitemap([u for ck, u in short_note if is_indexed(ck)], lastmod=PROOF_NOTE_DATE)   # keterangan bukti proyek tanpa "Nama klien tertera"
     update_sitemap(['/' + fmt(SERVICES[sk]['slug'], dict(CITIES[ck], key=ck)) for sk, ck in LOCAL], lastmod=UPDATED[0])   # isi khusus kota
     print('area:', len(built), 'halaman +', '/area-layanan')

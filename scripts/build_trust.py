@@ -187,8 +187,8 @@ def reach_block():
             '<button aria-selected="true" data-mode="hw" role="tab" type="button"><b>Hardware</b><span>Kalimantan Timur</span></button>'
             '<button aria-selected="false" data-mode="sw" role="tab" tabindex="-1" type="button"><b>Software</b><span>Seluruh dunia</span></button></div>'
             f'<div class="reach-map">{hw}{sw}</div>'
-            '<p aria-live="polite" class="reach-cap"><span class="hw">Tim lapangan kami survei, memasang, dan merawat perangkat proyek di seluruh Kalimantan Timur. '
-            'Termasuk pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan.</span>'
+            '<p aria-live="polite" class="reach-cap"><span class="hw">Tim lapangan kami survei, memasang, dan merawat perangkat di seluruh Kalimantan Timur, '
+            'dari proyek perusahaan sampai CCTV rumahan, smart lock, smart home, dan IT support bulanan.</span>'
             '<span class="sw">Software, AI, dan dashboard kami kerjakan dari Balikpapan dan Samarinda untuk klien di mana pun.</span></p></div></div></section>')
 
 

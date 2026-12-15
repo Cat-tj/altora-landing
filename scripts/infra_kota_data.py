@@ -14,7 +14,7 @@ BALIKPAPAN_OFFICE = 'Kantor pusat Balikpapan, Jl. Soekarno Hatta, Muara Rapak, B
 CONTACT = 'WhatsApp/telepon +62 851-9091-1170 · hello@altora.id'
 KALTIM_TEAM = 'Tim pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda.'
 ADHI = 'PT Adhi Karya termasuk klien pengadaan dan pemasangan perangkat kami.'
-REV_1612 = ('2026-12-16', '16 Desember 2026')   # revisi review Tahap 2 (keterangan bukti proyek, ringkasan, tautan Starlink kapal)
+REV_1612 = ('2026-12-16', '16 Desember 2026')   # revisi review Tahap 2 (keterangan bukti proyek, ringkasan, tautan Starlink kapal, teks tautan Jasa pasang Starlink kota)
 
 PAGES = {
     # ── Rak server Samarinda ──
@@ -72,7 +72,7 @@ PAGES = {
              ('Berapa harga rak server di Samarinda?', 'Kami tidak memasang daftar harga karena tipe rak, aksesori, dan pekerjaan berbeda di setiap ruangan. Kirim kebutuhan Anda lewat WhatsApp; penawaran tertulis kami kirim setelah survei.')],
         links=[('/pengadaan#jaringan', 'Katalog rak & jaringan'), ('/rak-server-balikpapan', 'Rak server Balikpapan'),
                ('/jasa-instalasi-jaringan-samarinda', 'Instalasi jaringan Samarinda'), ('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda'),
-               ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'), ('/jual-starlink-samarinda', 'Kit Starlink Samarinda'),
+               ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'), ('/jual-starlink-samarinda', 'Jasa pasang Starlink Samarinda'),
                ('/blog/monitoring-suhu-asap-iot', 'Pemantauan suhu dan asap ruang server')],
         msg='Halo Altora, saya di Samarinda dan butuh pengadaan serta pemasangan rak server.',
         cta=('Butuh rak server di Samarinda?', 'Ceritakan ruangan dan perangkat Anda lewat WhatsApp. Penawaran tertulis kami kirim setelah survei.')),
@@ -131,7 +131,7 @@ PAGES = {
              ('Apakah ada daftar harga rak server di Balikpapan?', 'Tidak. Harga bergantung tipe rak, jumlah aksesori, dan pekerjaan di lokasi, jadi kami kirim penawaran tertulis lewat WhatsApp setelah kebutuhannya jelas.')],
         links=[('/pengadaan#jaringan', 'Katalog rak & data center'), ('/rak-server-samarinda', 'Rak server Samarinda'),
                ('/jasa-instalasi-jaringan-balikpapan', 'Instalasi jaringan Balikpapan'), ('/jasa-pasang-cctv-balikpapan', 'Jasa pasang CCTV Balikpapan'),
-               ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'), ('/jual-starlink-balikpapan', 'Kit Starlink Balikpapan'),
+               ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'), ('/jual-starlink-balikpapan', 'Jasa pasang Starlink Balikpapan'),
                ('/portofolio/iot-monitoring-gudang', 'Proyek pemantau ruang server')],
         msg='Halo Altora, saya di Balikpapan dan butuh pengadaan serta pemasangan rak server.',
         cta=('Menata ruang server di Balikpapan?', 'Kirim gambaran ruangan dan daftar perangkat lewat WhatsApp. Kami jadwalkan survei dari kantor pusat.')),
@@ -191,7 +191,7 @@ PAGES = {
              ('Berapa biaya instalasi jaringan di Samarinda?', 'Bergantung jumlah titik, panjang kabel, dan perangkat yang dipakai. Kami tentukan setelah survei, lalu kirim penawaran tertulis lewat WhatsApp.')],
         links=[('/pengadaan#jaringan', 'Katalog jaringan & rak'), ('/jasa-instalasi-jaringan-balikpapan', 'Instalasi jaringan Balikpapan'),
                ('/rak-server-samarinda', 'Rak server Samarinda'), ('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda'),
-               ('/jual-starlink-samarinda', 'Kit Starlink Samarinda'), ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'),
+               ('/jual-starlink-samarinda', 'Jasa pasang Starlink Samarinda'), ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'),
                ('/portofolio/rm-payakumbuah', 'Proyek jaringan RM Payakumbuah')],
         msg='Halo Altora, saya di Samarinda dan butuh instalasi jaringan (LAN/Wi-Fi).',
         cta=('Mau membenahi jaringan di Samarinda?', 'Ceritakan gedung dan jumlah pengguna Anda. Kami jadwalkan survei titik dari cabang Samarinda.')),
@@ -250,13 +250,14 @@ PAGES = {
              ('Bagaimana dengan harga?', 'Kami tidak memasang daftar harga. Setelah lokasi dipetakan, kami kirim penawaran tertulis yang merinci perangkat dan pekerjaan.')],
         links=[('/pengadaan#jaringan', 'Katalog jaringan & fiber'), ('/jasa-instalasi-jaringan-samarinda', 'Instalasi jaringan Samarinda'),
                ('/rak-server-balikpapan', 'Rak server Balikpapan'), ('/jasa-pasang-cctv-balikpapan', 'Jasa pasang CCTV Balikpapan'),
-               ('/jual-starlink-balikpapan', 'Kit Starlink Balikpapan'), ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'),
+               ('/jual-starlink-balikpapan', 'Jasa pasang Starlink Balikpapan'), ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'),
                ('/starlink-kapal-tongkang', 'Starlink kapal & tongkang')],
         msg='Halo Altora, saya di Balikpapan dan butuh instalasi jaringan untuk kantor/gudang.',
         cta=('Menyambung kantor dan gudang di Balikpapan?', 'Kirim lokasi dan jumlah bangunan lewat WhatsApp. Penawaran tertulis kami kirim setelah survei.')),
 
     # ── CCTV Balikpapan (terdaftar juga di build_kaltim_hw.CCTV) ──
     '/jasa-pasang-cctv-balikpapan': dict(
+        updated=REV_1612,
         place='Balikpapan', area='City', offices=('balikpapan-utara',), crumb='CCTV Balikpapan',
         service_type='Pemasangan CCTV',
         title='Jasa Pasang CCTV Balikpapan untuk Kantor & Gudang | Altora',
@@ -309,7 +310,7 @@ PAGES = {
              ('Berapa biaya pasang CCTV di Balikpapan?', 'Bergantung jumlah titik, jarak kabel, dan perangkat pendukung. Kami tentukan setelah survei, lalu kirim penawaran tertulis lewat chat.')],
         links=[('/pengadaan#cctv', 'Katalog CCTV'), ('/services/cctv', 'Layanan pasang CCTV'), ('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda'),
                ('/rak-server-balikpapan', 'Rak server Balikpapan'), ('/jasa-instalasi-jaringan-balikpapan', 'Instalasi jaringan Balikpapan'),
-               ('/jual-starlink-balikpapan', 'Kit Starlink Balikpapan'), ('/infrastruktur-hardware-kaltim', 'CCTV AI untuk perusahaan (Kaltim)'),
+               ('/jual-starlink-balikpapan', 'Jasa pasang Starlink Balikpapan'), ('/infrastruktur-hardware-kaltim', 'CCTV AI untuk perusahaan (Kaltim)'),
                ('/blog/deteksi-apd-ai-cctv', 'Deteksi APD dengan CCTV AI')],
         msg='Halo Altora, saya di Balikpapan dan butuh pemasangan CCTV.',
         cta=('Siap pasang CCTV di Balikpapan?', 'Ceritakan lokasi dan area yang ingin dipantau. Penawaran tertulis kami kirim lewat chat setelah survei.')),
