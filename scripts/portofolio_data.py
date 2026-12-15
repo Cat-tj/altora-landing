@@ -85,7 +85,7 @@ PROJECTS = [
          tags=['IoT', 'Sensor', 'WhatsApp'], svc='iot'),
     dict(slug='cctv-ai-farmasi-unmul', group='infra', title='Instalasi CCTV siap analitik AI, 50+ unit', client='Fakultas Farmasi Universitas Mulawarman', year='2025', img='cctv-ai-farmasi-unmul.webp',
          desc='Lebih dari 50 kamera VIGI yang disiapkan untuk analitik AI dan pemantauan operasional, dipasang langsung di lokasi.',
-         seo_desc='Lebih dari 50 kamera VIGI yang disiapkan untuk analitik AI dan pemantauan operasional, dipasang langsung di lokasi. Klien: Farmasi Universitas Mulawarman.',
+         seo_desc='Lebih dari 50 kamera VIGI disiapkan untuk analitik AI dan pemantauan operasional, dipasang langsung di lokasi. Klien: Fakultas Farmasi Universitas Mulawarman.',
          lead='Infrastruktur kamera yang disiapkan untuk analitik vision dan monitoring operasional.',
          about='Pemasangan lebih dari 50 kamera VIGI di lingkungan Fakultas Farmasi Universitas Mulawarman. Titik kamera, jaringan, dan perekam disiapkan supaya analitik AI bisa ditambahkan di atas kamera yang sama, tanpa pemasangan ulang.',
          feats=[('Infrastruktur CCTV', 'Kamera, jaringan, dan perekam terpasang rapi.'), ('Kamera siap AI', 'Siap ditambah analitik vision.'),

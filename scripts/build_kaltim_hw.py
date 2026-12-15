@@ -75,7 +75,7 @@ STARLINK = {
         cases=[('Perkebunan & pabrik', 'Internet untuk kantor kebun, timbangan, dan mess.'),
                ('Site tambang', 'Kit Performance untuk kondisi lapangan yang berat.'),
                ('Desa', 'Internet untuk kantor desa, sekolah, dan usaha.')],
-        q=('Dari kantor mana Paser dilayani?', 'Paser kami layani dari kantor pusat kami di Balikpapan Utara. Jadwal survei dan pemasangan kami sepakati lewat WhatsApp.')),
+        q=('Dari kantor mana Paser dilayani?', 'Paser kami layani dari kantor pusat di Balikpapan Utara. Jadwal survei dan pemasangan kami sepakati lewat WhatsApp.')),
     'penajam-paser-utara': dict(where='site proyek konstruksi, kantor kontraktor, perkebunan, dan permukiman baru',
         kits=['starlink-enterprise', 'starlink-v4', 'starlink-performance-3'],
         cases=[('Kantor proyek', 'Internet cepat menyala di direksi keet dan kantor sementara.'),
