@@ -11,6 +11,7 @@
   var MSG_SESSION = 'Sesi admin habis, muat ulang halaman.';
   var MSG_NETWORK = 'Gagal memuat statistik. Coba lagi.';
   var MAX_COUNTRIES = 10;
+  var MIN_BUSY_MS = 400;          // galat yang datang seketika tetap memperlihatkan bahwa permintaan ulang sungguh terjadi
   var COLOR = { bar: '#A98BFF', line: '#5B3FC4', grid: '#F1EDFD', base: '#CFC3F7', band: '#F3F0FD' };
   var SVGNS = 'http://www.w3.org/2000/svg';
 
@@ -20,7 +21,8 @@
   var fmt = function (n) { return num(n).toLocaleString('id-ID'); };
   var body = document.body, msg = $('[data-msg]'), msgText = $('[data-msg-text]'), retry = $('[data-retry]');
   var chartBox = $('[data-chart]'), tip = $('[data-tip]'), live = $('[data-live]');
-  var days = daysFromUrl(), seq = 0, retryAction = null, chart = null, lastWidth = 0;
+  var bodyEl = $('[data-body]'), reloadBtn = $('[data-reload]'), rangeEl = $('[data-range]');
+  var days = daysFromUrl(), seq = 0, retryAction = null, chart = null, lastWidth = 0, rendered = false;
 
   // ---- tanggal 'YYYY-MM-DD' (sudah tanggal WITA dari API) -> teks Indonesia, tanpa zona waktu browser ----
   function parts(day) { var p = String(day).split('-').map(Number); return { y: p[0], m: p[1] - 1, d: p[2] }; }
@@ -44,11 +46,22 @@
   }
 
   // ---- muat data ----
+  // Selama memuat, pesan galat lama disembunyikan dan isi tampil lagi: skeleton bila belum pernah ada data,
+  // atau bingkai terakhir yang diredupkan. Jadi "Coba lagi" dan ganti periode dari status galat selalu terlihat bekerja.
   function load() {
-    var my = ++seq;
+    var my = ++seq, started = Date.now();
+    msg.hidden = true;
+    bodyEl.hidden = false;
+    if (!rendered) body.classList.add('sx-loading');
     body.classList.add('sx-busy');
-    $('[data-body]').setAttribute('aria-busy', 'true');
+    bodyEl.setAttribute('aria-busy', 'true');
     pressPeriod(days);
+    // galat ditampilkan paling cepat MIN_BUSY_MS sejak mulai memuat; respons sukses langsung tampil
+    var failLater = function (text, action) {
+      var wait = MIN_BUSY_MS - (Date.now() - started);
+      if (wait <= 0) return fail(text, action);
+      setTimeout(function () { if (my === seq) fail(text, action); }, wait);
+    };
     fetch('/api/admin/stats?days=' + days, {
       credentials: 'same-origin',
       redirect: 'manual',                        // Cloudflare Access mengalihkan ke halaman login bila sesi habis
@@ -59,41 +72,46 @@
       return r.json().then(function (j) { return { status: r.status, j: j }; }, function () { return { kind: 'network' }; });
     }).then(function (x) {
       if (my !== seq) return;
-      if (x.kind === 'session') return fail(MSG_SESSION, 'reload');
-      if (x.kind === 'network' || !x.j || typeof x.j !== 'object') return fail(MSG_NETWORK, 'retry');
+      if (x.kind === 'session') return failLater(MSG_SESSION, 'reload');
+      if (x.kind === 'network' || !x.j || typeof x.j !== 'object') return failLater(MSG_NETWORK, 'retry');
       if (x.j.ok) return render(x.j);
-      if (x.status === 503) return fail(x.j.error || MSG_NETWORK, null);
-      fail(x.j.error || MSG_NETWORK, 'retry');
+      if (x.status === 503) return failLater(x.j.error || MSG_NETWORK, null);
+      failLater(x.j.error || MSG_NETWORK, 'retry');
     }).catch(function () {
-      if (my === seq) fail(MSG_NETWORK, 'retry');
+      if (my === seq) failLater(MSG_NETWORK, 'retry');
     });
   }
 
   function done() {
     body.classList.remove('sx-busy', 'sx-loading');
-    $('[data-body]').removeAttribute('aria-busy');
+    bodyEl.removeAttribute('aria-busy');
   }
 
+  // action: 'retry' (Coba lagi), 'reload' (sesi habis: hanya muat ulang halaman yang menolong), null (tanpa tombol)
   function fail(text, action) {
     done();
-    $('[data-body]').hidden = true;
+    bodyEl.hidden = true;
+    rangeEl.textContent = '';                     // jangan biarkan rentang periode lama di samping periode yang gagal
     msgText.textContent = text;
     retryAction = action;
     retry.hidden = !action;
     retry.textContent = action === 'reload' ? 'Muat ulang halaman' : 'Coba lagi';
+    reloadBtn.hidden = action === 'reload';      // "Muat ulang" di kepala hanya meminta ulang dan akan 401 lagi
     msg.hidden = false;
   }
 
   // ---- tampilkan ----
   function render(j) {
     done();
+    rendered = true;
     msg.hidden = true;
-    $('[data-body]').hidden = false;
+    reloadBtn.hidden = false;
+    bodyEl.hidden = false;
     $$('[data-skel]').forEach(function (n) { n.remove(); });
     $('[data-user]').textContent = j.user || '';
     var d = PERIODS.indexOf(String(j.days)) >= 0 ? Number(j.days) : days;
     pressPeriod(d);
-    $('[data-range]').textContent = rangeText(j.range);
+    rangeEl.textContent = rangeText(j.range);
 
     var t = j.totals || {}, td = j.today || {};
     $('[data-kpi="views"]').textContent = fmt(t.views);
@@ -365,7 +383,7 @@
     });
   });
   window.addEventListener('popstate', function () { days = daysFromUrl(); load(); });
-  $('[data-reload]').addEventListener('click', load);
+  reloadBtn.addEventListener('click', load);
   retry.addEventListener('click', function () {
     if (retryAction === 'reload') location.reload(); else load();
   });
