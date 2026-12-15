@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Admin statistik kunjungan · Altora</title><meta content="noindex,nofollow" name="robots"/>
+
+<link href="/assets/css/meeting-admin.css?v=2" rel="stylesheet"/>
+<link href="/assets/css/stats-admin.css?v=1" rel="stylesheet"/>
+<link href="/favicon.ico" rel="icon" sizes="any"/><link href="/assets/img/altora-logo-icon-v2.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/site.webmanifest" rel="manifest"/><meta content="#7C5CE8" name="theme-color"/></head><body class="sx-loading">
+<header class="ad-top"><a class="ad-brand" href="/"><img alt="" height="26" src="/assets/img/altora-logo-icon-v2.svg" width="30"/>ALTORA</a><nav aria-label="Halaman admin" class="ad-nav"><a href="/admin/meeting">Jadwal meeting</a><a aria-current="page" href="/admin/statistik">Statistik</a></nav><span class="ad-user" data-user></span></header>
+<main class="ad-wrap">
+<div class="sx-head">
+<div><h1>Statistik kunjungan</h1><p class="sx-lead">Kunjungan halaman publik altora.id, tanpa cookie dan tanpa menyimpan IP. Tanggal mengikuti WITA.</p></div>
+<button class="ad-btn ad-btn-ghost" data-reload type="button">Muat ulang</button>
+</div>
+<div class="sx-filter">
+<div aria-label="Periode" class="sx-period" role="group">
+<button aria-pressed="false" data-days="1" type="button">Hari ini</button>
+<button aria-pressed="true" data-days="7" type="button">7 hari</button>
+<button aria-pressed="false" data-days="30" type="button">30 hari</button>
+<button aria-pressed="false" data-days="90" type="button">90 hari</button>
+</div>
+<p class="sx-range" data-range></p>
+</div>
+<div class="sx-msg" data-msg hidden role="alert"><p data-msg-text></p><button class="ad-btn ad-btn-ghost" data-retry hidden type="button">Coba lagi</button></div>
+<div class="sx-body" data-body>
+<section aria-labelledby="sx-h-sum" class="sx-panel">
+<h2 class="sx-vh" id="sx-h-sum">Ringkasan periode</h2>
+<div class="sx-kpis">
+<div class="sx-kpi"><p class="sx-kpi-label"><span aria-hidden="true" class="sx-key sx-key-bar"></span>Kunjungan</p><p class="sx-kpi-value" data-kpi="views"><span class="sx-skel sx-skel-num"></span></p><p class="sx-kpi-sub" data-today="views"></p></div>
+<div class="sx-kpi"><p class="sx-kpi-label"><span aria-hidden="true" class="sx-key sx-key-line"></span>Pengunjung unik</p><p class="sx-kpi-value" data-kpi="visitors"><span class="sx-skel sx-skel-num"></span></p><p class="sx-kpi-sub" data-today="visitors"></p></div>
+</div>
+<p class="sx-kpi-note">Pengunjung unik dihitung per hari: orang yang sama di hari berbeda terhitung lagi.</p>
+<div class="sx-chart-wrap">
+<div class="sx-skel sx-skel-chart" data-skel></div>
+<div aria-label="Grafik harian: batang kunjungan dan garis pengunjung unik. Panah kiri dan kanan membaca angka per hari; tabel lengkap ada di bawah grafik." class="sx-chart" data-chart hidden role="group" tabindex="0"><div class="sx-tip" data-tip hidden></div></div>
+<p class="sx-vh" aria-live="polite" data-live></p>
+<p class="sx-note" data-chart-note hidden>Grafik harian tampil untuk periode 7 hari atau lebih.</p>
+<p class="sx-empty" data-empty hidden>Belum ada kunjungan tercatat untuk periode ini.</p>
+</div>
+<details class="sx-details" data-daily hidden><summary>Angka per hari</summary>
+<table class="sx-table sx-table-daily"><thead><tr><th scope="col">Tanggal</th><th class="num" scope="col">Kunjungan</th><th class="num" scope="col">Pengunjung</th></tr></thead><tbody></tbody></table>
+</details>
+</section>
+<div class="sx-grid" data-tables>
+<div class="sx-col">
+<section aria-labelledby="sx-h-pages" class="sx-card">
+<h2 id="sx-h-pages">Halaman terpopuler</h2>
+<div class="sx-skel sx-skel-rows" data-skel></div>
+<table class="sx-table" data-table="pages" hidden><thead><tr><th scope="col">Halaman</th><th class="num" scope="col">Kunjungan</th><th class="num" scope="col">Pengunjung</th></tr></thead><tbody></tbody></table>
+<p class="sx-none" hidden>Belum ada halaman tercatat.</p>
+</section>
+<section aria-labelledby="sx-h-src" class="sx-card">
+<h2 id="sx-h-src">Sumber kunjungan</h2>
+<p class="sx-cap">Perpindahan antarhalaman di dalam altora.id tidak dihitung di sini.</p>
+<div class="sx-skel sx-skel-rows" data-skel></div>
+<table class="sx-table" data-table="sources" hidden><thead><tr><th scope="col">Sumber</th><th class="num" scope="col">Kunjungan</th><th class="num" scope="col">Porsi</th></tr></thead><tbody></tbody></table>
+<p class="sx-none" hidden>Semua kunjungan periode ini berasal dari perpindahan antarhalaman.</p>
+</section>
+<section aria-labelledby="sx-h-dev" class="sx-card">
+<h2 id="sx-h-dev">Perangkat</h2>
+<div class="sx-skel sx-skel-rows" data-skel></div>
+<table class="sx-table" data-table="devices" hidden><thead><tr><th scope="col">Perangkat</th><th class="num" scope="col">Kunjungan</th><th class="num" scope="col">Porsi</th></tr></thead><tbody></tbody></table>
+<p class="sx-none" hidden>Belum ada data perangkat.</p>
+</section>
+</div>
+<div class="sx-col">
+<section aria-labelledby="sx-h-ref" class="sx-card">
+<h2 id="sx-h-ref">Perujuk teratas</h2>
+<p class="sx-cap">Situs yang mengirim pengunjung ke altora.id.</p>
+<div class="sx-skel sx-skel-rows" data-skel></div>
+<table class="sx-table" data-table="refs" hidden><thead><tr><th scope="col">Situs</th><th class="num" scope="col">Kunjungan</th></tr></thead><tbody></tbody></table>
+<p class="sx-none" hidden>Belum ada perujuk dari situs lain.</p>
+</section>
+<section aria-labelledby="sx-h-geo" class="sx-card">
+<h2 id="sx-h-geo">Negara dan kota</h2>
+<div class="sx-skel sx-skel-rows" data-skel></div>
+<table class="sx-table" data-table="countries" hidden><thead><tr><th scope="col">Negara</th><th class="num" scope="col">Kunjungan</th></tr></thead><tbody></tbody></table>
+<table class="sx-table sx-table-next" data-table="cities" hidden><thead><tr><th scope="col">Kota</th><th class="num" scope="col">Kunjungan</th></tr></thead><tbody></tbody></table>
+<p class="sx-none" hidden>Lokasi pengunjung belum terbaca.</p>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script defer src="/assets/js/stats-admin.js?v=1"></script>
+</body></html>
