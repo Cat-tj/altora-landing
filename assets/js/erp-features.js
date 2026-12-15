@@ -44,14 +44,25 @@
     if (p && p.catch) p.catch(function () {});
   }
 
-  /* Desktop: deskripsi hanya tampil di tab aktif. Cadangkan tinggi deskripsi terpanjang (--erp-desc-h) supaya
-     tinggi bagian tidak berubah saat tab berganti (tanpa pergeseran layout). Dihitung ulang saat lebar berubah. */
+  /* Cadangkan tinggi supaya tinggi bagian tidak berubah saat tab berganti (tanpa pergeseran layout). Dihitung ulang
+     saat lebar berubah.
+     - >= 1080 px: deskripsi hanya tampil di tab aktif; --erp-desc-h = tinggi deskripsi terpanjang.
+     - < 1080 px: tab aktif menampilkan deskripsi utuh, tab lain 3 baris; --erp-tab-h = tinggi tab terpanjang bila
+       deskripsinya utuh. Diukur sesaat dengan .is-measuring (semua deskripsi utuh, tiap tab setinggi isinya). */
   var descs = tabs.map(function (t) { return t.querySelector('.erp-hl-desc'); }).filter(Boolean);
+  var narrow = window.matchMedia('(max-width: 1079.98px)');
   function fit() {
     root.style.removeProperty('--erp-desc-h');
+    root.style.removeProperty('--erp-tab-h');
     var h = 0;
     descs.forEach(function (d) { h = Math.max(h, d.scrollHeight); });
     if (h) root.style.setProperty('--erp-desc-h', h + 'px');
+    if (!narrow.matches) return;
+    root.classList.add('is-measuring');
+    var t = 0;
+    tabs.forEach(function (x) { t = Math.max(t, x.offsetHeight); });
+    root.classList.remove('is-measuring');
+    if (t) root.style.setProperty('--erp-tab-h', t + 'px');
   }
 
   /* Geser baris tab (< 1080 px) supaya tab aktif terlihat; hanya baris itu yang digeser, bukan halaman. */
@@ -148,7 +159,10 @@
   } else {
     fit();
   }
+  /* Huruf web bisa selesai dimuat sesudah event load (fonts.ready sudah lunas sebelum huruf diminta), lalu teks
+     membungkus ulang: ukur lagi setiap kali huruf selesai dimuat. */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fit);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       seen = es[es.length - 1].intersectionRatio >= 0.25;

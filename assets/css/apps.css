@@ -76,7 +76,9 @@
    semua panel (poster) bertumpuk. Garis progres memakai transform: scaleX (sama dengan width 0->100%, tanpa layout ulang).
    >= 1080 px: daftar tab di samping klip; deskripsi hanya di tab aktif, tingginya dicadangkan (--erp-desc-h dari JS) agar
    tinggi bagian tetap saat tab berganti. < 1080 px (termasuk HP < 720 px): tab jadi baris geser horizontal di atas klip,
-   deskripsi dipotong 3 baris (teks utuh tetap di DOM), tab aktif berbingkai ungu. */
+   tab aktif berbingkai ungu dan menampilkan deskripsi utuh, tab lain dipotong 3 baris (teks utuh tetap di DOM). Tinggi
+   tab dicadangkan setinggi tab terpanjang saat deskripsinya utuh (--erp-tab-h dari JS, diukur dengan .is-measuring),
+   jadi tinggi baris tab tetap saat tab berganti. */
 .erp-hl-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 24px}
 .erp-hl-tab{display:flex;flex-direction:column;width:100%;margin:0;padding:18px 20px;border:1px solid #E9E5F6;border-radius:18px;background:#fff;color:#10224F;font:inherit;text-align:left;cursor:default}
 .erp-hl-name{display:block;font-size:1.05rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:#10224F;text-wrap:balance}
@@ -117,9 +119,11 @@
 @media (max-width:1079.98px){
   .erp-hl.js-on .ct-wrap{display:block}
   .erp-hl.js-on .erp-hl-tabs{flex-direction:row;gap:10px;margin:0 -8px 12px;padding:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:8px;scrollbar-width:thin}
-  .erp-hl.js-on .erp-hl-tab{flex:0 0 min(86%,300px);padding:16px 18px;scroll-snap-align:start;border-color:#E9E5F6}
+  .erp-hl.js-on .erp-hl-tab{flex:0 0 min(86%,300px);min-height:var(--erp-tab-h,0);padding:16px 18px;scroll-snap-align:start;border-color:#E9E5F6}
   .erp-hl.js-on .erp-hl-tab.is-active{border-color:#7C5CE8;box-shadow:none}
   .erp-hl.js-on .erp-hl-desc,.erp-hl.js-on .erp-hl-tab.is-active .erp-hl-desc{display:-webkit-box;height:auto;margin:6px 0 14px;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;animation:none}
+  .erp-hl.js-on .erp-hl-tab.is-active .erp-hl-desc,.erp-hl.js-on.is-measuring .erp-hl-desc{-webkit-line-clamp:unset;line-clamp:none}
+  .erp-hl.js-on.is-measuring .erp-hl-tabs{align-items:flex-start}
   .erp-hl.js-on .erp-hl-bar{margin-top:auto}
 }
 .erp-tidy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
