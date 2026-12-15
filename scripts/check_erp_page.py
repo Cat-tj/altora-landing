@@ -13,6 +13,8 @@ TABS = ['Workspace multi-tab', 'Isian tidak pernah hilang', 'Raphael, asisten AI
         'Cari apa saja dengan Ctrl/Cmd+K', 'ERP yang menuntun']
 PACKAGES = ['Starter', 'Business', 'Enterprise']
 NOTE = 'Rekaman dari ERP demo; semua datanya data contoh.'
+FLOW = ['Penawaran', 'Invoice', 'Jurnal', 'Laporan']   # quotation hanya bisa jadi invoice/DO, bukan sales order
+SELF_USE = r'\w*(?:pakai|makai)\w*\s+sendiri'          # pakai/dipakai/memakai(nya) sendiri: tidak berlaku untuk semua aplikasi
 MAX_MP4 = 1_048_576
 FORBIDDEN = ['satu-satunya', 'tidak seperti ERP lain', 'katering', 'catering', 'mandays', 'porsi', 'Abixell', 'Adrina',
              'peran sendiri', 'kuota', 'top-up', 'Ringkasan Pagi', 'Analytics', 'input massal', 'riwayat permanen']
@@ -261,6 +263,11 @@ def check_erp():
             if not any(h.startswith('https://wa.me/') and (want is None or h == want) for h in hrefs):
                 fail(f'{rel}: kartu paket {n} tanpa link quote_link ke wa.me')
 
+    flow = main.find('ol', cls='erp-flow-steps')
+    steps = [li.get_text() for li in flow.find_all('li')] if flow else None
+    if steps != FLOW:
+        fail(f'{rel}: alur {steps}, harus {FLOW}')
+
     if not main.find_all('a', href='/aplikasi/teams'):
         fail(f'{rel}: tidak ada tautan ke /aplikasi/teams di <main>')
     if '<script defer src="/assets/js/erp-features.js"></script>' not in s.split('</head>')[0]:
@@ -278,11 +285,15 @@ if hub is not None:
     if 'Altora ERP' not in ''.join(title_desc(hub)):
         fail('aplikasi.html: title/description belum menyebut Altora ERP')
     # hub tidak boleh menyiratkan semua aplikasi dipakai sendiri oleh Altora (Altora ERP di kartu pertama)
-    m = re.search(r'pakai sendiri|memakai aplikasi sendiri|dipakai sendiri', html.unescape(hub), re.I)
+    m = re.search(SELF_USE, html.unescape(hub), re.I)
     if m:
         fail(f'aplikasi.html: klaim "{m.group(0)}"')
-for rel in ('index.html', 'beranda.html'):
+for rel in ('index.html', 'beranda.html', 'preview-gedung.html'):
     first_card_href(rel, read(rel), r'<div class="ap2-cards">.*?<!-- apps:end -->')
+    sec = re.search(r'<!-- apps:start -->.*?<!-- apps:end -->', read(rel) or '', re.S)
+    m = re.search(SELF_USE, html.unescape(sec.group(0)), re.I) if sec else None
+    if m:
+        fail(f'{rel}: bagian aplikasi beranda memuat klaim "{m.group(0)}"')
 
 sm = read('sitemap.xml') or ''
 if '<loc>https://altora.id/aplikasi/erp</loc>' not in sm:

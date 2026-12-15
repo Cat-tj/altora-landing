@@ -28,24 +28,24 @@ APPS = {
                     ('draft', 'Isian tidak pernah hilang', 'Isian form tersimpan sebagai draft saat Anda pindah tab atau memuat ulang halaman. Saat form dibuka lagi, muncul "Draft dipulihkan" dan isian kembali.'),
                     ('raphael', 'Raphael, asisten AI berbahasa Indonesia', 'Menjawab dari data perusahaan sesuai hak peran dan site, membaca foto, PDF, dan Excel, serta menerima input suara. Data yang disiapkan tampil sebagai pratinjau dan baru tersimpan setelah Apply.'),
                     ('search', 'Cari apa saja dengan Ctrl/Cmd+K', 'Temukan menu, isian form, pengaturan, dan nomor dokumen, dengan sinonim Indonesia dan Inggris. Tanda baca tidak jadi soal: "19221401" menemukan "19221-401".'),
-                    ('guide', 'ERP yang menuntun', 'Bila data master belum ada, popup menjelaskan apa yang kurang lalu membuka halaman master dengan nama yang Anda ketik sudah terisi.')],
+                    ('guide', 'ERP yang menuntun', 'Bila data master belum ada, popup menjelaskan apa yang kurang dan menautkan halaman untuk mengisinya. Nama yang tidak ditemukan di dropdown bisa langsung ditambahkan ke master, dengan nama yang diketik sudah terisi.')],
         # (id gambar erp-tidy-<id>, judul, deskripsi)
         tidy=[('table', 'Tabel yang konsisten', 'Uang rata kanan dan header tetap terlihat saat di-scroll, dengan tampilan yang sama di setiap daftar.'),
               ('filter', 'Filter dan urutan di tiap kolom', 'Cari di semua kolom, saring per kolom, dan urutkan lewat klik header. Filter yang aktif ikut terbawa ke export dan cetak.'),
               ('import', 'Import Excel dengan pratinjau', 'Periksa baris yang valid dan yang bermasalah sebelum menyimpan. Dokumen hasil import selalu masuk sebagai Draft.'),
               ('print', 'Cetak PDF berkop', 'Kop perusahaan, nomor halaman, dan daftar penanda tangan yang bisa diatur per dokumen.'),
               ('approval', 'Approval berjenjang', 'Langkah persetujuan per jenis dokumen, dengan jejak digital siapa yang menyetujui dan kapan.'),
-              ('coretax', 'PPN dengan file XML Coretax', 'Pajak keluaran dan masukan tercatat dari transaksi, lalu diekspor sebagai file XML untuk diimpor ke Coretax.')],
-        modules=[('Penjualan & kontrak', 'Quotation, sales order, kontrak, invoice dengan pembayaran parsial, dan delivery order. Dokumen diteruskan ke tahap berikutnya tanpa input ulang.'),
+              ('coretax', 'PPN dengan file XML Coretax', 'Faktur pajak keluaran dibuat dari invoice lalu diekspor sebagai file XML untuk diimpor ke Coretax. Pajak masukan dicatat dari PO atau diisi manual.')],
+        modules=[('Penjualan & kontrak', 'Quotation, sales order, kontrak, invoice dengan pembayaran parsial, dan delivery order. Quotation bisa langsung dijadikan invoice atau delivery order tanpa input ulang.'),
                  ('Pembelian', 'RFQ, purchase order, dan penerimaan barang per baris yang langsung menambah stok.'),
                  ('Gudang', 'Multi-gudang, kartu stok dengan nilai rata-rata tertimbang, pergerakan stok, dan stock opname.'),
                  ('Keuangan & akuntansi', 'Jurnal otomatis dari transaksi, piutang dan utang, kas dan bank, aset tetap, serta neraca dan laba rugi.'),
                  ('Pajak Indonesia', 'PPN dengan ekspor Coretax, PPh 21, 23, 25, dan Final, serta SPT Masa.'),
-                 ('SDM & payroll', 'Data karyawan, komponen gaji, dan penggajian bulanan.'),
+                 ('SDM & payroll', 'Data karyawan serta gaji, tunjangan, dan potongan untuk penggajian bulanan.'),
                  ('Operasional lapangan', 'Work order yang terhubung ke sales order, project dan site per customer, serta survey kepuasan dan komplain lewat tautan atau QR.'),
                  ('Operasional multi-site', 'Customer dengan Head Office dan banyak site, penomoran dokumen per site, pilih site saat login, laba rugi per site dan cost center, serta satuan ganda seperti "1 Dus 4 Pcs".'),
                  ('Asisten AI Raphael (add-on)', 'Tanya data, siapkan isian dengan pratinjau, dan baca foto, PDF, atau Excel, dalam Bahasa Indonesia dan sesuai hak akses pengguna.')],
-        flow=['Penawaran', 'Sales order', 'Invoice', 'Jurnal', 'Laporan'],
+        flow=['Penawaran', 'Invoice', 'Jurnal', 'Laporan'],   # quotation -> invoice (sales order tidak dibuat dari quotation)
         # (nama paket, untuk siapa, isi); tanpa harga: penawaran lewat WhatsApp (quote_link)
         packages=[('Starter', 'Untuk transaksi harian: jual, beli, dan stok.',
                    ['Quotation, sales order, kontrak, invoice, dan delivery order', 'RFQ, purchase order, dan penerimaan barang ke stok',
@@ -292,7 +292,7 @@ def flow_sec(a: dict) -> str:
     if not steps:
         return ''
     return ('<section class="svd-sec erp-flow"><div class="ct-wrap"><div class="pd-block-head"><h2>Alur terintegrasi</h2>'
-            '<p>Satu data diteruskan dari penawaran sampai laporan tanpa input ulang, dan jurnal terbentuk otomatis dari transaksi.</p></div>'
+            '<p>Penawaran dijadikan invoice tanpa input ulang, jurnal terbentuk otomatis dari invoice, dan laporan keuangan disusun dari jurnal itu.</p></div>'
             '<ol class="erp-flow-steps">' + ''.join(f'<li>{e(s)}</li>' for s in steps) + '</ol></div></section>')
 
 
@@ -375,6 +375,14 @@ def hub():
                  '/aplikasi', SITE + IMG + 'office-board.webp', ld, body)
 
 
+# Judul bagian aplikasi di beranda, tepat di atas blok kartu. Dulu ditulis tangan di index.html; kini milik generator ini
+# supaya selaras dengan daftar aplikasi. Tanpa klaim "dipakai sendiri", karena tidak berlaku untuk semua aplikasi (mis. Altora ERP).
+HOME_HEAD = ('<div class="technology-explorer-head"><div><p class="eyebrow reveal">Aplikasi buatan Altora</p>'
+             '<h2 class="reveal" data-d="1">Dikembangkan oleh tim Altora.</h2>'
+             '<p class="lead reveal" data-d="2">Sebagian dari lebih dari 20 aplikasi yang kami kembangkan, dari ERP sampai lembar kerja. '
+             'Bisa dipakai organisasi Anda, atau jadi dasar aplikasi custom yang disesuaikan.</p></div></div>\n')
+
+
 def home_cards():
     out = []
     for i, (k, a) in enumerate(APPS.items()):
@@ -384,15 +392,20 @@ def home_cards():
 
 
 def update_home():
-    """Ganti hanya blok kartu aplikasi di beranda. beranda.html (/beranda tanpa gedung 3D) dan preview-gedung.html adalah
-    salinan index.html dari build_gedung.py, jadi blok yang sama ikut diperbarui di sana."""
+    """Ganti hanya judul bagian aplikasi (HOME_HEAD) dan blok kartu di beranda. beranda.html (/beranda tanpa gedung 3D) dan
+    preview-gedung.html adalah salinan index.html dari build_gedung.py, jadi bagian yang sama ikut diperbarui di sana."""
     import re
     for name in ('index.html', 'beranda.html', 'preview-gedung.html'):
         f = root / name
         if not f.exists():
             continue
         s = f.read_text(encoding='utf-8')
-        s2 = re.sub(r'<div class="ap2-cards">.*?</div></div></section><!-- apps:end -->', lambda m: home_cards(), s, count=1, flags=re.S)
+        s2, n_head = re.subn(r'(<!-- apps:start --><section class="sec ap2-home" id="aplikasi"><div class="wrap">)'
+                             r'<div class="technology-explorer-head">.*?(?=<div class="ap2-cards">)',
+                             lambda m: m.group(1) + HOME_HEAD, s, count=1, flags=re.S)
+        s2, n_cards = re.subn(r'<div class="ap2-cards">.*?</div></div></section><!-- apps:end -->', lambda m: home_cards(), s2, count=1, flags=re.S)
+        if (n_head, n_cards) != (1, 1):
+            raise SystemExit(f'{name}: judul/blok kartu aplikasi beranda tidak ditemukan (judul {n_head}, kartu {n_cards})')
         if s2 != s:
             f.write_text(s2, encoding='utf-8')
 
