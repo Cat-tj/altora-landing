@@ -158,12 +158,21 @@ test('/api/vt: bot dan pratinjau tautan = 204 tanpa baris', async () => {
 
 test('/api/vt: path admin, path asing, atau p bukan string = 204 tanpa baris', async () => {
   const env = { STATS_DB: makeD1() };
-  for (const p of ['/admin/statistik', '/admin', '/admin/', '/admin.html', '/admin.html/index', 'https://evil.com/x', '//evil.com', '', 42, null]) {
+  for (const p of ['/admin/statistik', '/admin', '/admin/', '/admin.html', '/admin.html/index', '/admin.html/index/index',
+    '/Admin.HTML/Index/INDEX', '/admin.html/index/index/index', 'https://evil.com/x', '//evil.com', '', 42, null]) {
     const res = await vt({ request: beacon({ body: { p, r: '', u: '' } }), env });
     assert.equal(res.status, 204, String(p));
   }
   assert.equal((await vt({ request: beacon({ body: { r: '', u: '' } }), env })).status, 204); // tanpa p
   assert.equal((await hits(env.STATS_DB)).length, 0);
+});
+
+test('/api/vt: path normal tetap tersimpan dalam bentuk bersih', async () => {
+  const env = { STATS_DB: makeD1() };
+  for (const p of ['/aplikasi/erp/', '/about.html', '/blog/index.html', '/index.html', '/layanan?utm_source=x#atas', '/']) {
+    assert.equal((await vt({ request: beacon({ body: { p, r: '', u: '' } }), env })).status, 204, p);
+  }
+  assert.deepEqual((await hits(env.STATS_DB)).map((r) => r.path), ['/aplikasi/erp', '/about', '/blog', '/', '/layanan']);
 });
 
 test('/api/vt: tanpa binding STATS_DB atau D1 error = 204 (halaman tidak pernah rusak)', async () => {
@@ -177,11 +186,13 @@ test('/api/vt: tanpa binding STATS_DB atau D1 error = 204 (halaman tidak pernah 
   assert.equal(res2.status, 204);
 });
 
-test('/api/vt: penolakan biasa (bot, path admin, tanpa binding) tidak mencatat log error; D1 error mencatat', async (t) => {
+test('/api/vt: penolakan biasa (bot, path admin termasuk rekayasa, tanpa binding) tidak mencatat log error; D1 error mencatat', async (t) => {
   const logged = t.mock.method(console, 'error', () => {});
   const env = { STATS_DB: makeD1() };
   await vt({ request: beacon({ ua: UA_GOOGLEBOT }), env });
-  for (const p of ['/admin/statistik', '/admin', 'https://evil.com/x', 42]) await vt({ request: beacon({ body: { p, r: '', u: '' } }), env });
+  for (const p of ['/admin/statistik', '/admin', '/admin.html/index', '/admin.html/index/index', 'https://evil.com/x', 42]) {
+    await vt({ request: beacon({ body: { p, r: '', u: '' } }), env });
+  }
   await vt({ request: beacon(), env: {} });
   assert.equal(logged.mock.callCount(), 0);
   const broken = { prepare() { throw new Error('D1_ERROR: x'); }, async batch() { throw new Error('D1_ERROR: x'); } };

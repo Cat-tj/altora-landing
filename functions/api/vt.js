@@ -51,15 +51,17 @@ export async function onRequest({ request, env }) {
 
   const ua = request.headers.get('user-agent') || '';
   if (isBot(ua)) return reply(204);
+  // cleanPath tidak idempoten untuk path rekayasa: "/admin.html/index/index" -> "/admin.html/index" -> "/admin.html",
+  // dan tiap lapis "/index" membuka satu lapis lagi, jadi saringan dua kali pun bisa lolos. Hanya path yang tidak
+  // berubah bila dibersihkan lagi (titik tetap) yang dicatat; path asli dari browser selalu memenuhi ini, dan
+  // recordHit yang membersihkan sekali lagi menyimpan persis path ini.
   const path = cleanPath(b.p);
-  if (!path) return reply(204);
+  if (!path || cleanPath(path) !== path) return reply(204);
   const db = env.STATS_DB;
   if (!db) return reply(204);
 
   const cf = request.cf || {};
   try {
-    // path yang sudah bersih dibersihkan lagi di recordHit; cleanPath tidak idempoten untuk path rekayasa
-    // (mis. "/admin.html/index" -> "/admin.html" -> null), jadi dua kali saringan lebih ketat, bukan lebih longgar.
     await recordHit(db, {
       path,
       refHost: typeof b.r === 'string' ? b.r : null,
@@ -71,7 +73,7 @@ export async function onRequest({ request, env }) {
       now: Date.now(),
     });
   } catch (e) {
-    // D1 error (atau path rekayasa yang ditolak saringan kedua): beacon tetap 204 supaya halaman tidak terganggu.
+    // D1 error: beacon tetap 204 supaya halaman tidak terganggu.
     console.error('vt: kunjungan tidak dicatat', e && e.message);
   }
   return reply(204);
