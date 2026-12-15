@@ -663,7 +663,7 @@ STILLS.print = () => still('print', async (page, png) => {
   await crop(page, png, 'print', 0, 0)
 }, { collapse: true })
 
-/** Approval berjenjang: Pengaturan -> Persetujuan (langkah, pemberi persetujuan, pengganti). */
+/** Approval berjenjang: Pengaturan -> Persetujuan (langkah, pemberi persetujuan; kolom pengganti disembunyikan). */
 STILLS.approval = () => still('approval', async (page, png) => {
   await page.keyboard.press('Meta+KeyK')
   await page.keyboard.type('aturan persetujuan', { delay: 40 })
@@ -675,8 +675,19 @@ STILLS.approval = () => still('approval', async (page, png) => {
   await sleep(2500)
   await po.evaluate((el) => el.scrollIntoView({ block: 'start' }))
   await sleep(800)
+  // Pengganti approver belum live di aplikasi produksi: sembunyikan kolom "Pengganti" (header + sel) lewat CSS/JS yang
+  // disuntikkan ke halaman saat merekam; kode aplikasi salinan tidak diubah. Display none, jadi kolom lain rapat tanpa celah.
+  await page.evaluate(() => {
+    for (const th of document.querySelectorAll('th')) {
+      if (th.textContent?.trim() !== 'Pengganti') continue
+      const idx = th.cellIndex
+      const table = th.closest('table')
+      for (const row of table.rows) { const c = row.cells[idx]; if (c) c.style.display = 'none' }
+    }
+  })
+  await sleep(300)
   const p = await po.boundingBox()
-  // Bagian Purchase Order: 2 langkah (General Manager -> Direktur) + pengganti "Owner (Demo)".
+  // Bagian Purchase Order: 2 langkah (General Manager -> Direktur), kolom Pengganti disembunyikan di atas.
   await crop(page, png, 'approval', p.x - 24, p.y - 26)
 }, { width: 900, height: 900 })
 
@@ -699,7 +710,7 @@ function demoRows(sql) {
 /**
  * Data tambahan lewat API backend demo (validasi service asli; backend salinan memakai DATABASE_URL demo):
  * gudang per site + kontrak aktif per project (syarat SO), 14 Sales Order Nov–Des 2026 (setengahnya disetujui),
- * persetujuan dokumen dinyalakan, dan "Owner (Demo)" menjadi pengganti langkah Direktur pada aturan PO.
+ * persetujuan dokumen dinyalakan.
  * Idempoten: bagian yang sudah ada dilewati.
  */
 async function seedDemoExtras() {
@@ -733,10 +744,9 @@ async function seedDemoExtras() {
       if (a.status >= 300) throw new Error(`aktivasi kontrak gagal: HTTP ${a.status} ${a.message ?? ''}`)
     }
     log(`kontrak aktif: ${projects.length} project`)
-    const ownerId = demoRows(`SELECT id FROM "User" WHERE role = 'OWNER' LIMIT 1`)[0]?.[0]
+    // Pengganti approver belum live di aplikasi produksi: tidak diisi (kolomnya juga disembunyikan di gambar approval).
     const st = await api(page, 'PUT', '/approvals/settings', { approvalEnabled: true })
-    const sub = ownerId ? await api(page, 'PATCH', '/approvals/rules/rule_default_po_2', { substituteUserIds: [ownerId] }) : { status: 'lewat' }
-    log(`persetujuan dokumen aktif: HTTP ${st.status}; pengganti PO langkah 2: HTTP ${sub.status}`)
+    log(`persetujuan dokumen aktif: HTTP ${st.status}`)
     const [[count]] = demoRows('SELECT count(*) FROM "SalesOrder"')
     if (Number(count) > 0) { log(`SO sudah ada (${count}), dilewati`); return }
     const created = []

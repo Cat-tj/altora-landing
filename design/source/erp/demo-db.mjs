@@ -142,6 +142,25 @@ UPDATE "Warehouse" SET name = name || ' (Demo)' WHERE name NOT LIKE '%(Demo)';
 UPDATE "Warehouse" SET name = regexp_replace(name, '^Gudang Gudang ', 'Gudang ') WHERE name LIKE 'Gudang Gudang %';
 -- Inisial avatar = huruf pertama dua kata pertama, jadi "Admin Sistem (Demo)" -> "AS".
 UPDATE "User" SET name = 'Admin Sistem (Demo)' WHERE name IN ('Admin Demo', 'Admin (Demo)');
+-- Hapus penanda "DATA DUMMY" (dari seed dummy) di semua kolom teks: terlihat di daftar Produk, PDF invoice, dll.
+-- "(DATA DUMMY)" / "DATA DUMMY - " dibuang; bila sisa kosong menjadi NULL (atau '' bila kolom NOT NULL).
+DO $do$
+DECLARE r record;
+BEGIN
+  FOR r IN SELECT c.table_name, c.column_name, c.is_nullable FROM information_schema.columns c
+           JOIN information_schema.tables t ON t.table_schema = c.table_schema AND t.table_name = c.table_name AND t.table_type = 'BASE TABLE'
+           WHERE c.table_schema = 'public' AND c.data_type IN ('text', 'character varying') LOOP
+    EXECUTE format(
+      'UPDATE %I SET %I = %s WHERE %I ILIKE %L', r.table_name, r.column_name,
+      CASE WHEN r.is_nullable = 'YES'
+        THEN format('NULLIF(btrim(regexp_replace(%I, ''\\s*\\(?DATA DUMMY\\)?\\s*(-\\s*)?'', '' '', ''gi'')), '''')', r.column_name)
+        ELSE format('btrim(regexp_replace(%I, ''\\s*\\(?DATA DUMMY\\)?\\s*(-\\s*)?'', '' '', ''gi''))', r.column_name) END,
+      r.column_name, '%DATA DUMMY%');
+  END LOOP;
+END $do$;
+-- Pengganti approver belum live di aplikasi produksi: kosongkan bila tersimpan dari rekaman sebelumnya.
+DELETE FROM "ApprovalStepSubstitute";
+DELETE FROM "ApprovalRuleSubstitute";
 COMMIT;`
 
 /**

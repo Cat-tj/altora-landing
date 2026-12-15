@@ -45,6 +45,11 @@ Persiapan rekaman (`node demo-db.mjs prep-recording`, ikut di akhir `rebuild`; h
 - `Company.productTextUppercase = false`: nama produk demo berhuruf campuran dan berakhiran "(Demo)".
 - Satu Jenis Layanan + item contoh ("Pemeliharaan Fasilitas (Demo)") untuk kontrak demo. Layanan bawaan seed standar
   bertema industri client, jadi tidak dipakai.
+- Penanda **"DATA DUMMY"** (seed dummy mengisinya di `Product.description`, `*.notes` Invoice/Quotation/DO/PO/Customer/
+  Project/dll, `BankStatement.matchNote`, `JournalEntry.description`, `PettyCashEntry.keterangan`) dibuang di semua kolom
+  teks database demo lewat blok `DO` di `prep-recording` (bagian "(DATA DUMMY)" / "DATA DUMMY - " dihapus, sisa kosong
+  menjadi NULL). Baris `ApprovalRuleSubstitute`/`ApprovalStepSubstitute` yang tersisa dari rekaman lama juga dihapus.
+  Karena ikut di `prep-recording`, langkah ini berjalan lagi setiap `rebuild` dan aman diulang.
 - Nama Project/Site, gudang, dan pengguna admin diberi akhiran "(Demo)" (seed dummy menamai site secara generik,
   mis. "Gudang Pusat"), supaya semua nama yang tampil di rekaman berakhiran "(Demo)".
 
@@ -105,8 +110,9 @@ node record.mjs encode all      # (opsional) susun ulang MP4 + poster dari bingk
   Purchase Order, Stok, PPN / e-Faktur, Laba Rugi) lewat `PUT /me/preferences` di database demo.
 - `seed-demo` memakai service asli backend: Sales Order wajib punya kontrak aktif, kontrak wajib punya gudang site.
   Seed dummy tidak membuat Sales Order, jadi tab Sales Order akan kosong tanpa langkah ini. `seed-demo` juga
-  menyalakan persetujuan dokumen dan menjadikan "Owner (Demo)" pengganti langkah Direktur pada aturan PO (untuk
-  gambar `approval`).
+  menyalakan persetujuan dokumen. Pengganti approver (substitute) **tidak** diisi: fitur itu belum live di aplikasi
+  produksi. Gambar `approval` menyembunyikan kolom "Pengganti" (header + sel) lewat JS yang disuntikkan Playwright saat
+  merekam (`display:none`, kolom lain rapat tanpa celah); kode aplikasi salinan tidak diubah.
 - Bingkai mentah + `timeline.json` (durasi tiap bingkai, tanda poster) ada di `<DEMO_WORK_DIR>/rec/<klip>/`; ikut
   terhapus oleh `demo-servers.mjs clean`.
 - Klip direkam dengan **jam virtual (stop-motion)**: setiap bingkai adalah tangkapan layar eksplisit
