@@ -1,7 +1,7 @@
 ---
 title: Vendor Aplikasi Lokal atau dari Luar Kaltim? Pertimbangan untuk Perusahaan di Samarinda dan Balikpapan
 seo_title: Vendor Aplikasi Lokal atau Luar Kaltim? Pertimbangannya
-description: Kapan jarak vendor berpengaruh pada proyek aplikasi di Samarinda dan Balikpapan, kapan tidak, dan cara memeriksa apakah vendor benar-benar punya kantor dan tim di Kaltim.
+description: Kapan jarak vendor berpengaruh pada proyek aplikasi di Samarinda dan Balikpapan, kapan tidak, dan cara memeriksa apakah vendor punya kantor dan tim di Kaltim.
 date: 2026-11-19
 order: 1
 category: Panduan memilih vendor

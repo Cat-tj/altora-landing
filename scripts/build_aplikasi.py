@@ -215,7 +215,9 @@ def detail(k, a):
 <section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div></div></section>
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Ingin melihat {e(a["name"])} langsung?</h2><p>Kami tunjukkan lewat demo singkat dan bahas penyesuaiannya untuk Anda.</p></div><div class="svd-actions">{cta_buttons(a)}{wa_alt(a)}</div></div></section>
 </main>'''
-    return url, shell(f'{a["name"]} | Aplikasi Buatan Altora', a['short'] + ' Aplikasi buatan Altora Indonesia.', url, SITE + IMG + a['shots'][0][0] + '.webp', ld, body)
+    desc = next((d for d in (a['short'] + ' Aplikasi buatan Altora Indonesia, software house di Kalimantan Timur.',   # meta 120-160 karakter
+                             a['short'] + ' Aplikasi buatan Altora Indonesia.') if len(d) <= 160), a['short'])
+    return url, shell(f'{a["name"]} | Aplikasi Buatan Altora', desc, url, SITE + IMG + a['shots'][0][0] + '.webp', ld, body)
 
 
 def hub():

@@ -116,7 +116,7 @@ def maps_directions():
 
 
 NAME = 'Altora Indonesia'
-ALT_NAMES = ['Altora', 'Altora Indonesia', 'Algora Teknologi Indonesia']
+ALT_NAMES = ['Altora', 'Altora Indonesia']
 FOUNDING_DATE = '2019'
 EMPLOYEES = 13
 DESCRIPTION = ('Altora Indonesia adalah software house asal Kalimantan Timur yang berdiri sejak 2019 dan kini berkantor pusat di Balikpapan, '

@@ -1,7 +1,7 @@
 ---
 title: Sistem PO untuk Toko: Menghubungkan Penawaran, Nota, Surat Jalan, dan Tagihan
 seo_title: Sistem PO Toko: Penawaran, Nota, Surat Jalan & Tagihan
-description: Cara toko yang melayani proyek dan perusahaan mengelola nomor PO pembeli, penawaran, nota, surat jalan, invoice, dan piutang tanpa ketik ulang dan tanpa tagihan yang tercecer.
+description: Cara toko yang melayani proyek dan perusahaan mengelola PO pembeli, penawaran, nota, surat jalan, invoice, dan piutang tanpa ketik ulang dan tagihan tercecer.
 date: 2026-11-08
 category: Perencanaan
 image: /assets/img/blog/cover/sistem-po-toko.webp

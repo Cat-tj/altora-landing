@@ -27,7 +27,7 @@ python3 scripts/build_liputan.py
 python3 scripts/build_beranda_hero.py   # hero flat-lay di index.html (sesudah build_trust, sebelum build_gedung yang menyalinnya ke beranda.html)
 python3 scripts/build_makna.py          # hanya membersihkan sisa Makna Altora dari index.html (section kini hanya di /about)
 python3 scripts/build_gedung.py
-python3 scripts/purge_removed.py services.html algora.html 404.html
+python3 scripts/purge_removed.py services.html 404.html
 python3 scripts/apply_shell.py
 python3 scripts/apply_stage.py
 python3 scripts/apply_motion.py

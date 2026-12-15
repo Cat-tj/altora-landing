@@ -1,7 +1,7 @@
 ---
 title: Cara Memilih Software House di Samarinda dan Balikpapan: 8 Pertanyaan Sebelum Tanda Tangan
 seo_title: Cara Memilih Software House di Samarinda dan Balikpapan
-description: Checklist praktis memilih software house di Samarinda dan Balikpapan: cara mereka memahami masalah, kepemilikan source code, dan dukungan setelah sistem berjalan.
+description: Checklist memilih software house di Samarinda dan Balikpapan: cara mereka memahami masalah, kepemilikan source code, dan dukungan setelah sistem berjalan.
 date: 2026-10-11
 updated: 2026-11-19
 category: Panduan memilih vendor

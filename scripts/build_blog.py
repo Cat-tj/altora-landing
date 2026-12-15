@@ -232,7 +232,7 @@ def build():
             more = ('<section class="bl-more"><div class="bl-wrap"><h2>Artikel lainnya</h2><div class="bl-grid">'
                     + ''.join(card(o) for o in others) + '</div></div></section>')
         msg = f'Halo Altora, saya baru membaca artikel "{p["title"]}" dan ingin berdiskusi.'
-        page = (head(p.get('seo_title', p['title']) + (' | Altora' if len(p.get('seo_title', p['title'])) <= 55 else ''), p['description'], url, 'article', p.get('image'),
+        page = (head(p.get('seo_title', p['title']) + (' | Altora' if len(p.get('seo_title', p['title'])) <= 51 else ''), p['description'], url, 'article', p.get('image'),
                      f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
                 + '<main class="bl-page">'
                 + '<article class="bl-article"><header class="bl-head"><div class="bl-wrap bl-narrow">'

@@ -9,9 +9,9 @@ head, rest = src[:_m.start()], src[_m.end():]
 footer = rest.split('</main>', 1)[1]
 
 URL = 'https://altora.id/jadwal-meeting'
-TITLE = 'Jadwalkan Meeting dengan Altora Indonesia | Online atau Tatap Muka'
-DESC = ('Pilih jadwal meeting dengan tim Altora: Senin–Jumat pukul 09.00–22.00 WITA, online dari mana saja '
-        'atau tatap muka di Balikpapan dan Samarinda. Jadwal dikonfirmasi admin lewat WhatsApp.')
+TITLE = 'Jadwalkan Meeting dengan Altora: Online atau Tatap Muka'
+DESC = ('Pilih jadwal meeting dengan tim Altora: Senin–Jumat pukul 09.00–22.00 WITA, online atau tatap muka '
+        'di Balikpapan dan Samarinda. Dikonfirmasi lewat WhatsApp.')
 OG_DESC = 'Pilih hari dan jam yang cocok. Online dari mana saja, atau tatap muka di Balikpapan dan Samarinda.'
 
 head = re.sub(r'<title>.*?</title>', f'<title>{TITLE}</title>', head, count=1, flags=re.S)

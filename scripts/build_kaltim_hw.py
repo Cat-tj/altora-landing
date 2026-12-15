@@ -75,7 +75,7 @@ STARLINK = {
         cases=[('Perkebunan & pabrik', 'Internet untuk kantor kebun, timbangan, dan mess.'),
                ('Site tambang', 'Kit Performance untuk kondisi lapangan yang berat.'),
                ('Desa', 'Internet untuk kantor desa, sekolah, dan usaha.')],
-        q=('Dari kantor mana Paser dilayani?', 'Paser kami layani dari cabang Balikpapan Utara. Jadwal survei dan pemasangan kami sepakati lewat WhatsApp.')),
+        q=('Dari kantor mana Paser dilayani?', 'Paser kami layani dari kantor pusat kami di Balikpapan Utara. Jadwal survei dan pemasangan kami sepakati lewat WhatsApp.')),
     'penajam-paser-utara': dict(where='site proyek konstruksi, kantor kontraktor, perkebunan, dan permukiman baru',
         kits=['starlink-enterprise', 'starlink-v4', 'starlink-performance-3'],
         cases=[('Kantor proyek', 'Internet cepat menyala di direksi keet dan kantor sementara.'),
@@ -169,9 +169,9 @@ def starlink_page(k):
     o = office_of(c)
     url = f'/jual-starlink-{k}'
     name = c['name']
-    title = f'Starlink {name}: Jual Kit & Jasa Pasang | Altora'
-    if len(title) > 65:
-        title = f'Starlink {name}: Kit & Pemasangan | Altora'
+    title = f'Jual Starlink {name}: Kit & Jasa Pasang | Altora'
+    if len(title) > 60:                                              # Google memotong judul > 60 karakter
+        title = f'Jual Starlink {name}: Kit & Pasang | Altora'
     desc = f'Kit Starlink di {name}: pengadaan kit, survei, mounting, grounding, Wi-Fi, dan daya surya oleh tim Altora dari {o["city"]}. Khusus Kalimantan Timur.'
     h1 = f'Jual kit Starlink dan pemasangan di {name}'
     lead = (f'Pengadaan kit Starlink beserta pemasangannya di {name}: untuk {d["where"]}. Tim kami dari {label_lc(o)} '

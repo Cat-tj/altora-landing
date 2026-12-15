@@ -19,7 +19,7 @@ IMG = '/assets/img/pengadaan/'
 e = lambda t: html.escape(str(t), quote=True)
 wa = lambda msg: WA + quote(msg)
 
-TITLE = 'Pengadaan Perangkat: CCTV, Starlink, Jaringan & Laptop | Altora'
+TITLE = 'Pengadaan Perangkat IT Kaltim: CCTV, Server & Starlink'
 DESC = ('Pengadaan CCTV VIGI dan Dahua, kit Starlink, rak server, GPS Teltonika, display, dan laptop/PC/server Lenovo, '
         'lengkap dengan jasa instalasi di Kalimantan Timur.')
 H1 = 'Pengadaan perangkat, sekaligus pemasangannya'

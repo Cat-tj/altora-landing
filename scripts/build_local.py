@@ -21,6 +21,11 @@ TODAY = '2026-11-20'
 TODAY_ID = '20 November 2026'
 e = lambda t: html.escape(t, quote=True)
 
+
+def fit_title(*opts, limit=60):
+    """Judul pertama yang <= limit karakter (Google memotong judul yang lebih panjang); kalau tidak ada, yang terakhir."""
+    return next((t for t in opts if len(t) <= limit), opts[-1])
+
 SERVICES = [
     ('/services/software-custom', 'Aplikasi & software custom', 'Web app, aplikasi HP, approval, dan laporan internal.'),
     ('/services/website-seo', 'Website', 'Company profile, website instansi, dan landing page yang cepat dan mudah diperbarui.'),
@@ -77,7 +82,7 @@ def guides_html():
 
 CITIES = [
     dict(slug='software-house-samarinda', city='Samarinda', area='Samarinda', rich=True, offices=['samarinda'],
-         title='Software House Samarinda | Tim In-House & Kantor Lokal',
+         title='Software House Samarinda: Aplikasi & ERP Custom | Altora',
          desc='Software house Samarinda sejak 2019: tim in-house 13 ahli, kantor cabang di Palaran, 50+ proyek. Aplikasi, website, AI, dan IoT.',
          h1='Software house Samarinda dengan tim in-house dan kantor cabang lokal',
          eyebrow='Altora Indonesia · Kantor cabang',
@@ -126,7 +131,7 @@ CITIES = [
                  ('/software-house-kutai-kartanegara', 'Software house Kutai Kartanegara'), ('/software-house-bontang', 'Software house Bontang'),
                  ('/blog/cara-memilih-software-house-samarinda-balikpapan', 'Cara memilih software house'), ('/portofolio', 'Semua portofolio')]),
     dict(slug='software-house-balikpapan', city='Balikpapan', area='Balikpapan', rich=True, offices=['balikpapan-utara'],
-         title='Software House Balikpapan | Kantor Pusat & Tim In-House',
+         title='Software House Balikpapan: Aplikasi & ERP Custom | Altora',
          desc='Software house Balikpapan: kantor pusat Altora di Balikpapan Utara (Jl. Soekarno Hatta), tim in-house untuk perusahaan jasa migas, logistik, dan instansi.',
          h1='Software house Balikpapan dengan kantor pusat dan tim in-house',
          eyebrow='Altora Indonesia · Kantor pusat',
@@ -170,7 +175,7 @@ CITIES = [
                  ('/blog/cara-memilih-software-house-samarinda-balikpapan', 'Cara memilih software house'), ('/portofolio', 'Semua portofolio')]),
     dict(slug='software-house-kalimantan-timur', city='Kalimantan Timur', area='Kalimantan Timur', rich=True, regions=True,
          offices=['balikpapan-utara', 'samarinda'],
-         title='Software House Kalimantan Timur – Aplikasi & Website | Altora',
+         title='Software House Kalimantan Timur: Aplikasi & Website | Altora',
          desc='Software house Kalimantan Timur sejak 2019: kantor pusat Balikpapan dan cabang Samarinda. Aplikasi, website, SEO, AI, IoT, dan pengadaan perangkat.',
          h1='Software house Kalimantan Timur: Balikpapan, Samarinda, dan seluruh Kaltim',
          eyebrow='Altora Indonesia · Kalimantan Timur',
@@ -418,7 +423,7 @@ def region_entry(k, r):
     if k in OFFICE_CITIES:
         return branch_entry(k, r, near)
     return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office=r['office'],
-        title=f'Software House {r["name"]} | Altora Indonesia',
+        title=fit_title(f'Software House {r["name"]}: Aplikasi & Website | Altora', f'Software House {r["name"]} | Altora'),
         desc=f'Software house untuk {r["name"]}: aplikasi custom, website, dan SEO. Dilayani tim Altora dari {o["city"]}, Kalimantan Timur, sejak 2019.',
         h1=f'Software house {r["name"]}',
         lead=f'Altora Indonesia melayani {r["name"]} dari {label_lc(o)}. Kami membuat aplikasi custom, website, dan SEO untuk {r["sectors"]}.',
@@ -444,7 +449,7 @@ def nasional_entry(k, r):
         return branch_entry(k, r, near)
     return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office='balikpapan-utara', remote=True, indexed=is_indexed(k),
         proof=r.get('proof', []), proof_head=f'Proyek kami untuk {r["name"]}', proof_note=f'Dikerjakan dari kantor kami di Balikpapan dan Samarinda untuk klien di {r["name"]}.',
-        title=f'Software House {r["name"]} | Aplikasi & Website | Altora',
+        title=fit_title(f'Software House {r["name"]}: Aplikasi & Website | Altora', f'Software House {r["name"]} | Altora'),
         desc=f'Software house untuk klien di {r["name"]}: aplikasi web dan HP, website, dan dashboard, dikerjakan jarak jauh oleh tim Altora Indonesia.',
         h1=f'Software house untuk {r["name"]}',
         lead=f'Altora Indonesia adalah software house asal Kalimantan Timur dengan kantor pusat di Balikpapan dan cabang di Samarinda dan Bekasi. Untuk perusahaan dan instansi di {r["name"]} ({r["seat"]}), kami membuat aplikasi web dan HP, website, dan dashboard, dikerjakan jarak jauh dengan demo rutin sampai serah terima.',

@@ -136,12 +136,11 @@ def short_desc(p):
 
 def detail(p):
     url = f'{URL}/{p["slug"]}'
-    title = f'{p["title"]} | Portofolio Altora'
-    if len(title) > 65:
-        title = f'{short_title(p)} | Portofolio Altora'
-    if len(title) > 65:
-        title = f'{short_title(p)} | Altora'
-    desc = short_desc(p)
+    # judul <= 60 karakter (Google memotong yang lebih panjang): akhiran pendek dulu, baru judul singkat
+    st = short_title(p)
+    title = next((t for t in (f'{p["title"]} | Portofolio Altora', f'{p["title"]} | Altora', f'{st} | Portofolio Altora', f'{st} | Altora')
+                  if len(t) <= 60), f'{st} | Altora')
+    desc = p.get('seo_desc') or short_desc(p)   # seo_desc: deskripsi meta 120-160 karakter bila desc proyek terlalu pendek
     msg = f'Halo Altora, saya tertarik dengan sistem serupa "{p["title"]}".'
     ext = p.get('link') and p['link'][0].startswith('http')
     acts = f'<a class="pf-btn pf-btn-primary" href="{wa_url(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a>'

@@ -1,7 +1,7 @@
 ---
 title: Altora Store: Aplikasi Toko untuk Suku Cadang dan Perlengkapan Industri
 seo_title: Altora Store: Aplikasi Toko Suku Cadang & Industri
-description: Altora Store adalah aplikasi toko untuk stok, kasir, piutang, nota PDF, dan laporan pajak. Kenali masalah yang diselesaikannya dan coba demo pribadinya tanpa daftar.
+description: Aplikasi toko Altora Store untuk stok, kasir, piutang, nota PDF, dan laporan pajak. Kenali masalah yang diselesaikannya dan coba demo pribadinya tanpa daftar.
 date: 2026-11-17
 category: Cerita Altora
 image: /assets/img/blog/cover/altora-store-aplikasi-toko-suku-cadang.webp

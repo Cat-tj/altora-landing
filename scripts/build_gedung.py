@@ -5,9 +5,10 @@ menampilkan hero beranda dan memenuhi layar -> kanvas disembunyikan, beranda asl
 Tanpa WebGL / prefers-reduced-motion / ?3d=0: adegan tidak tampil sama sekali, beranda biasa.
 Pemuatan (poster dulu, tanpa menahan scroll): skrip boot di <head> memilih mode dan memuat poster WebP (gambar adegan asli,
 assets/img/gedung/poster-{m,d}[-n].webp; HP/desktop, siang/malam) sebagai LCP; bundel 3D (assets/js/gedung3d.min.js) baru
-diunduh setelah halaman selesai dimuat (requestIdleCallback). Poster memudar saat frame 3D pertama tampil. Pengunjung yang sudah
-scroll tidak pernah ditarik balik: 3D menyusul saat ia kembali ke puncak. Mode (kelas di <html>):
-  gd-poster + gd-loading : poster lalu 3D otomatis (desktop/tablet yang tidak lite, HP yang mampu)
+diunduh pada interaksi pertama pengunjung (gerak/klik/ketuk, roda mouse, scroll, atau tombol keyboard); sebelum itu hanya poster.
+Poster memudar saat frame 3D pertama tampil. Pengunjung yang sudah scroll tidak pernah ditarik balik: 3D menyusul saat ia kembali
+ke puncak. Mode (kelas di <html>):
+  gd-poster + gd-loading : poster, lalu 3D setelah interaksi pertama (desktop/tablet yang tidak lite, HP yang mampu)
   gd-poster + gd-tap3d   : HP lemah: poster + tombol "Lihat gedung 3D" yang baru memuat 3D saat diketuk
   gd-lite                : beranda biasa (desktop lemah, tanpa WebGL)
 Animasi: assets/js/gedung3d.js (sumber) -> assets/js/gedung3d.min.js (bundel, `sh scripts/build_gedung_bundle.sh`);
@@ -65,8 +66,9 @@ BOOT = ('<script id="gd-boot">(function(){try{var d=document.documentElement;if(
         'd.classList.add("gd-poster",ok?"gd-loading":"gd-tap3d");window.__gdPoster=u;'
         'var k=document.createElement("link");k.rel="preload";k.as="image";k.href=u;k.setAttribute("fetchpriority","high");document.head.appendChild(k)'
         '}catch(e){}})()</script>')
-# Muat bundel 3D setelah halaman selesai dimuat & browser senggang (tidak bersaing dengan poster/LCP). Kembali dari halaman lantai
-# (gdBack): langsung. HP lemah: hanya saat tombol "Lihat gedung 3D" diketuk.
+# Muat bundel 3D pada interaksi pertama (pointermove/pointerdown/wheel/keydown/touchstart, atau scroll halaman), bukan otomatis setelah onload:
+# pemuatan awal (LCP/TBT) hanya poster, dan pengunjung yang tidak berinteraksi tidak mengunduh Three.js. Kembali dari halaman
+# lantai (gdBack): langsung. HP lemah: hanya saat tombol "Lihat gedung 3D" diketuk.
 JS = ('<script id="gd-load">(function(){var d=document.documentElement;if(!d.classList.contains("gd-poster"))return;'
       'var go=function(){if(go.d)return;go.d=1;d.classList.add("gd-loading");var s=document.createElement("script");s.type="module";'
       f's.src="/assets/js/gedung3d.min.js?v={JS_V}";s.onerror=function(){{d.classList.remove("gd-loading");d.classList.add("gd-off")}};document.body.appendChild(s)}};'
@@ -74,8 +76,10 @@ JS = ('<script id="gd-load">(function(){var d=document.documentElement;if(!d.cla
       'b.querySelector("span").textContent="Memuat gedung 3D…";b.disabled=true;go()})});'
       'if(d.classList.contains("gd-tap3d"))return;'
       'var back=0;try{back=sessionStorage.getItem("gdBack")}catch(e){}if(back)return go();'
-      'var idle=function(){window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):setTimeout(go,200)};'
-      'if(document.readyState==="complete")idle();else{addEventListener("load",idle);setTimeout(go,6000)}})()</script>')
+      'var E=["pointermove","pointerdown","wheel","scroll","keydown","touchstart"],o={passive:true,capture:true},'
+      'first=function(e){if(e.type==="scroll"&&e.target!==document)return;'   # scroll elemen lain (mis. carousel yang bergerak sendiri) bukan interaksi
+      'E.forEach(function(t){removeEventListener(t,first,o)});go()};'
+      'E.forEach(function(t){addEventListener(t,first,o)})})()</script>')
 
 
 def strip(s):
