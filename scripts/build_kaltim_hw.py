@@ -1,7 +1,11 @@
 """Halaman lokal perangkat untuk Kalimantan Timur yang dulu sudah punya peringkat di Google (Search Console, 2026-11):
 - /jual-starlink-<kota>      kit Starlink + pemasangan, KHUSUS Kalimantan Timur (keputusan pemilik 2026-11-18).
                              Altora bukan mitra resmi Starlink; tanpa harga; schema hanya Service (tanpa Product).
-- /jasa-pasang-cctv-<kota>   CCTV untuk perusahaan, site proyek, dan instansi (bukan CCTV rumahan: itu khusus Samarinda).
+- /jasa-pasang-cctv-<kota>   CCTV untuk perusahaan, site proyek, dan instansi. Sejak 15 Des 2026 (keputusan pemilik) tim pemasangan
+                             CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor Balikpapan dan Samarinda.
+- Halaman perangkat yang ditulis tangan (SEO Tahap 2a): isinya di infra_kota_data.py, dirender infra_page(): /rak-server-samarinda,
+  /rak-server-balikpapan, /jasa-instalasi-jaringan-samarinda, /jasa-instalasi-jaringan-balikpapan, /jasa-pasang-cctv-balikpapan,
+  /starlink-kapal-tongkang. Blok alihan bertanda infra-kota menggantikan wildcard lama /rak-server-* dan /jasa-instalasi-jaringan-*.
 Juga menulis blok alihan bertanda di _redirects: /jual-starlink-<kota lain> -> /pengadaan (pengganti aturan wildcard lama,
 karena Cloudflare Pages menjalankan alihan sebelum file statis). Jalankan lewat build_all.sh setelah hw_redirects.py."""
 import html, json, pathlib, re, sys
@@ -10,6 +14,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_area import shell, update_sitemap, CITIES as AREA, SITE, WA, office_of
 from site_data import ORG_ID, org, with_city, label_lc
 from pengadaan_data import PRODUCTS as PG
+from site_data import OFFICES, office_node, office_id
+from pengadaan_data import IMG_SIZE as PG_SIZE
+from infra_kota_data import PAGES as INFRA, OLD_SLUGS as INFRA_OLD
 from portofolio_data import BY as PF, card as pf_card
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -102,6 +109,7 @@ CCTV = {
         cases=[('Site konstruksi', 'Pemantauan progres dan keamanan material, termasuk deteksi APD berbasis AI.'),
                ('Gudang material', 'Kamera dengan deteksi penyusup di perimeter.'),
                ('Lokasi tanpa listrik', 'CCTV tenaga surya dan 4G yang bisa dipindah mengikuti proyek.')]),
+    'balikpapan': dict(page='/jasa-pasang-cctv-balikpapan'),   # isi lengkap di infra_kota_data.py (infra_page)
 }
 STARLINK_DOS = [('Survei titik pemasangan', 'Kami cek pandangan langit, halangan pohon dan bangunan, serta jalur kabel sebelum memasang.'),
                 ('Mounting yang kokoh', 'Tiang, dudukan atap, atau dudukan kapal yang tahan angin dan getaran.'),
@@ -130,11 +138,11 @@ def faq_ld(items):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
 
 
-def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, sections, faq, links, msg, facts=''):
+def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, sections, faq, links, msg, facts='', modified=TODAY):
     c = AREA[k]
     ld = {'@context': 'https://schema.org', '@graph': [org(),
         {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'id-ID',
-         'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': TODAY},
+         'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': modified},
         {'@type': 'Service', '@id': SITE + url + '#layanan', 'name': h1, 'description': desc, 'url': SITE + url, 'serviceType': kind,
          'areaServed': {'@type': 'City' if k in ('samarinda', 'balikpapan', 'bontang') else 'AdministrativeArea', 'name': c['name']},
          'provider': {'@id': ORG_ID}},
@@ -218,6 +226,8 @@ def starlink_page(k):
 
 
 def cctv_page(k):
+    if 'page' in CCTV[k]:
+        return infra_page(CCTV[k]['page'])
     c, d = AREA[k], CCTV[k]
     o = office_of(c)
     url = f'/jasa-pasang-cctv-{k}'
@@ -234,8 +244,9 @@ def cctv_page(k):
 <section class="svd-sec" id="layanan"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2><p>Perangkat lengkap ada di <a href="/pengadaan#cctv">katalog pengadaan CCTV</a>.</p></div><div class="svd-dos">{dos}</div></div></section>
 <section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek CCTV dan pemantauan kami</h2><p>Proyek nyata tim Altora di Kalimantan Timur. Nama klien tertera di setiap kartu.</p></div><div class="pf-grid">{proof}</div></div></section>
 <section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>Dilayani dari {e(label_lc(o))}</h2><p>{e(c["base"])}</p>
-<p class="lc-note">Halaman ini untuk CCTV perusahaan, site proyek, dan instansi. Pasang CCTV rumahan saat ini khusus Samarinda.</p></div></div></section>'''
-    faq = [('Apakah melayani CCTV untuk rumah di ' + name + '?', 'Untuk saat ini pasang CCTV rumahan khusus Samarinda. Di ' + name + ' kami melayani CCTV untuk perusahaan, site proyek, dan instansi.'),
+<p class="lc-note">Halaman ini membahas CCTV untuk perusahaan, site proyek, dan instansi. Tim pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda.</p></div></div></section>'''
+    faq = [(f'Apakah tim CCTV Altora datang ke {name}?', 'Ya. Tim pemasangan CCTV melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda; '
+            f'{name} kami layani dari {label_lc(o)}. Jadwal survei kami sepakati lewat WhatsApp.'),
            ('Merek CCTV apa yang dipasang?', 'VIGI by TP-Link dan Dahua sebagai mitra resmi; Hikvision dan HiLook juga tersedia sesuai kebutuhan proyek.'),
            ('Apakah CCTV bisa mendeteksi pelanggaran APD?', 'Bisa. Analitik AI dapat mengenali helm, rompi, dan sepatu safety, lalu mencatat kejadian beserta fotonya untuk tim K3.'),
            ('Bagaimana untuk lokasi tanpa listrik dan internet?', 'Kami pasang CCTV tenaga surya dengan modem 4G, atau digabung dengan kit Starlink untuk lokasi tanpa sinyal seluler.'),
@@ -243,10 +254,120 @@ def cctv_page(k):
            ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.')]
     links = [('/pengadaan#cctv', 'Katalog CCTV'), ('/infrastruktur-hardware-kaltim', 'CCTV AI untuk perusahaan (Kaltim)'), (f'/jual-starlink-{k}', f'Kit Starlink {name}'),
              (f'/software-house-{k}', f'Software house {name}'), (f'/jasa-pembuatan-aplikasi-{k}', f'Jasa pembuatan aplikasi {name}')]
+    hub = 'samarinda' if o['key'] == 'samarinda' else 'balikpapan'   # halaman rak & jaringan kota kantor yang melayani daerah ini
+    links += [('/jasa-pasang-cctv-balikpapan', 'Jasa pasang CCTV Balikpapan'), (f'/rak-server-{hub}', f'Rak server {AREA[hub]["name"]}'),
+              (f'/jasa-instalasi-jaringan-{hub}', f'Instalasi jaringan {AREA[hub]["name"]}')]
     msg = f'Halo Altora, saya di {name} dan butuh pemasangan CCTV untuk perusahaan/proyek.'
     return url, common('Pemasangan CCTV untuk perusahaan dan instansi', k, url, title, desc, h1, lead, f'CCTV perusahaan & proyek · {name}',
                        '/assets/img/services/cctv.webp', f'Kamera CCTV terpasang untuk pemantauan area kerja di {name}', [name, 'Analitik AI', 'Tenaga surya & 4G'],
-                       sections, faq, links, msg)
+                       sections, faq, links, msg, modified=INFRA_DATE)
+
+
+# ── Halaman perangkat yang ditulis tangan (SEO Tahap 2a): rak server, instalasi jaringan, CCTV Balikpapan, Starlink kapal ──
+INFRA_DATE, INFRA_DATE_ID = '2026-12-15', '15 Desember 2026'   # tanggal isi halaman ini (dan perubahan halaman CCTV perusahaan) terakhir diubah
+OFFICE_KEY = {o['key']: o for o in OFFICES}
+PG_ITEM = {it[0]: it for cat in PG.values() for _, items in cat for it in items}
+
+
+def pg_card(pid, where):
+    """Kartu produk dari katalog /pengadaan (pengadaan_data.py), tanpa harga: tombol ke penawaran lewat WhatsApp."""
+    _, brand, name, img, desc, specs = PG_ITEM[pid]
+    w, h = PG_SIZE[img]
+    lis = ''.join(f'<li>{e(k)}: {e(v)}</li>' for k, v in specs)
+    msg = f'Halo Altora, saya {where} dan ingin penawaran {name} ({brand}) beserta pemasangannya.'
+    return (f'<article class="pk-item"><div class="pk-pic"><img alt="{e(brand)} {e(name)}" decoding="async" height="{h}" loading="lazy" '
+            f'src="/assets/img/pengadaan/{e(img)}" width="{w}"/></div><small>{e(brand)}</small><h3>{e(name)}</h3><p>{e(desc)}</p><ul>{lis}</ul>'
+            f'<div class="vg-act"><a class="vg-ask" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Minta penawaran</a></div></article>')
+
+
+def infra_section(sec, where):
+    kind = sec[0]
+    head = lambda h2, intro='': f'<div class="pd-block-head"><h2>{e(h2)}</h2>{f"<p>{e(intro)}</p>" if intro else ""}</div>'
+    if kind == 'pains':
+        _, h2, intro, items = sec
+        lis = ''.join(f'<li><b>{e(t)}</b><span>{e(x)}</span></li>' for t, x in items)
+        return f'<section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid">{head(h2, intro)}<ul>{lis}</ul></div></section>'
+    if kind == 'dos':
+        _, h2, intro, items = sec
+        cards = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(x)}</p></article>' for t, x in items)
+        return f'<section class="svd-sec" id="layanan"><div class="ct-wrap">{head(h2, intro)}<div class="svd-dos">{cards}</div></div></section>'
+    if kind == 'products':
+        _, h2, intro, ids = sec
+        anchor = '/pengadaan#' + next(cat for cat, groups in PG.items() for _, items in groups for it in items if it[0] == ids[0])
+        cards = ''.join(pg_card(i, where) for i in ids)
+        return (f'<section class="svd-sec" id="produk"><div class="ct-wrap"><div class="pd-block-head"><h2>{e(h2)}</h2><p>{e(intro)} '
+                f'Tipe lain ada di <a href="{anchor}">katalog pengadaan</a>.</p></div><div class="pk-grid">{cards}</div></div></section>')
+    if kind == 'steps':
+        _, h2, items = sec
+        lis = ''.join(f'<li><b>{e(t)}</b><span>{e(x)}</span></li>' for t, x in items)
+        return f'<section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid">{head(h2)}<ol class="lc-needs lc-steps">{lis}</ol></div></section>'
+    if kind == 'office':
+        _, h2, paras, note = sec
+        body = ''.join(f'<p>{e(x)}</p>' for x in paras) + (f'<p class="lc-note">{e(note)}</p>' if note else '')
+        return f'<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{e(h2)}</h2>{body}</div></div></section>'
+    if kind == 'proof':
+        _, h2, intro, slugs = sec
+        return (f'<section class="svd-sec" id="proyek"><div class="ct-wrap">{head(h2, intro)}'
+                f'<div class="pf-grid">{"".join(pf_card(PF[x]) for x in slugs)}</div></div></section>')
+    raise ValueError(kind)
+
+
+def infra_page(url):
+    """Halaman perangkat dari infra_kota_data.PAGES. Kerangka (hero, ringkasan, FAQ, lihat juga, CTA) sama dengan common();
+    schema: Organization, kantor (ProfessionalService), WebPage, Service, BreadcrumbList, FAQPage untuk FAQ yang terlihat."""
+    d = INFRA[url]
+    offices = [OFFICE_KEY[k] for k in d['offices']]
+    place, faq = d['place'], d['faq']
+    where = f'di {place}' if d['area'] == 'City' else 'butuh untuk kapal/tongkang di Kalimantan Timur'
+    ld = {'@context': 'https://schema.org', '@graph': [org()] + [office_node(o) for o in offices] + [
+        {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': d['title'], 'description': d['desc'], 'inLanguage': 'id-ID',
+         'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': INFRA_DATE},
+        {'@type': 'Service', '@id': SITE + url + '#layanan', 'name': d['h1'], 'description': d['desc'], 'url': SITE + url, 'serviceType': d['service_type'],
+         'areaServed': {'@type': d['area'], 'name': place},
+         'provider': {'@id': office_id(offices[0]) if len(offices) == 1 else ORG_ID}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Beranda', 'item': SITE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Pengadaan', 'item': SITE + '/pengadaan'},
+            {'@type': 'ListItem', 'position': 3, 'name': d['crumb'], 'item': SITE + url}]},
+        faq_ld(faq)]}
+    wa = WA + quote(d['msg'])
+    dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in d['facts'])
+    facts = (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts"><h2>Ringkasan: {e(d["crumb"])}</h2><dl>{dl}</dl>'
+             f'<p class="lc-note">Diperbarui <time datetime="{INFRA_DATE}">{INFRA_DATE_ID}</time>.</p></div></div></section>')
+    sections = '\n'.join(infra_section(sec, where) for sec in d['sections'])
+    faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    rel = ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in d['links'])
+    ch = ''.join(f'<span class="svd-chip svd-chip-{i}">{e(t)}</span>' for i, t in enumerate(d['chips']))
+    w, h = PG_SIZE.get(d['hero'].rsplit('/', 1)[1], (1600, 1000))
+    body = f'''<main class="ct-page svd-page lc-page pk-page">
+<section class="svd-hero"><div class="ct-wrap svd-hero-grid">
+<div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/pengadaan">Pengadaan</a><span>/</span><span>{e(d["crumb"])}</span></nav>
+<p class="eyebrow eyebrow-purple">{e(d["eyebrow"])}</p><h1>{e(d["h1"])}</h1><p class="ct-lead">{e(d["lead"])}</p>
+<div class="svd-actions"><a class="btn btn-purple" href="{wa}" rel="noopener" target="_blank">Minta penawaran</a><a class="svd-link" href="#layanan">Lihat layanan</a></div></div>
+<figure class="svd-hero-pic pk-hero-pic"><img alt="{e(d["hero_alt"])}" fetchpriority="high" height="{h}" src="{d["hero"]}" width="{w}"/>{ch}</figure>
+</div></section>
+{facts}
+{sections}
+<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq_html}</div></div></section>
+<section class="svd-sec" id="lihat-juga"><div class="ct-wrap"><div class="svd-related"><b>Lihat juga</b>{rel}</div></div></section>
+<section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>{e(d["cta"][0])}</h2><p>{e(d["cta"][1])}</p></div><a class="btn btn-purple" href="{wa}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
+</main>'''
+    assert len(d['title']) <= 60 and 120 <= len(d['desc']) <= 160, url
+    return url, shell(d['title'], d['desc'], url, SITE + d['hero'], ld, body, extra_head=PF_CSS + LOCAL_CSS)
+
+
+def write_infra_redirects():
+    """Ganti wildcard lama /rak-server-* dan /jasa-instalasi-jaringan-* (yang ikut menangkap halaman baru, karena Cloudflare Pages
+    menjalankan alihan sebelum file statis) dengan alihan eksplisit ke /pengadaan untuk URL lama yang tidak punya halaman."""
+    lines = [f'/{fam}-{k}    /pengadaan    301' for fam, keys in INFRA_OLD.items() for k in keys if f'/{fam}-{k}' not in INFRA]
+    p = root / '_redirects'; s = p.read_text(encoding='utf-8')
+    s = re.sub(r'# infra-kota:start.*?# infra-kota:end\n', '', s, flags=re.S)
+    for fam in INFRA_OLD:
+        s = s.replace(f'/{fam}-*    /pengadaan    301\n', '')
+    block = ('# infra-kota:start (scripts/build_kaltim_hw.py) rak server & instalasi jaringan: URL lama tanpa halaman -> /pengadaan\n'
+             + '\n'.join(lines) + '\n# infra-kota:end\n')
+    p.write_text(block + s.lstrip('\n'), encoding='utf-8')
+    return len(lines)
 
 
 def write_redirects():
@@ -269,8 +390,14 @@ if __name__ == '__main__':
     urls = []
     for k in STARLINK:
         url, page = starlink_page(k); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); urls.append(url)
-    for k in CCTV:
-        url, page = cctv_page(k); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); urls.append(url)
     update_sitemap(urls, lastmod=TODAY)
+    infra = []   # CCTV perusahaan per kota + halaman infra_kota_data (isi diubah 15 Des 2026)
+    for k in CCTV:
+        url, page = cctv_page(k); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); infra.append(url)
+    for url in INFRA:
+        if url not in infra:
+            url, page = infra_page(url); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); infra.append(url)
+    update_sitemap(infra, lastmod=INFRA_DATE)
     n = write_redirects()
-    print(f'perangkat Kaltim: {len(urls)} halaman, {n} alihan starlink luar Kaltim')
+    m = write_infra_redirects()
+    print(f'perangkat Kaltim: {len(urls) + len(infra)} halaman, {n} alihan starlink luar Kaltim, {m} alihan rak/jaringan lama')

@@ -1,6 +1,7 @@
 """Halaman /infrastruktur-hardware-kaltim + dua blok beranda (Infrastruktur & Hardware, Contoh pekerjaan).
 Penawaran ini untuk proyek infrastruktur perusahaan di Kalimantan Timur (Starlink, CCTV berbasis AI, jaringan & IoT).
-Layanan perangkat kecil (CCTV rumahan, smart lock, smart home, IT support bulanan) tetap hanya Samarinda, lihat hw_redirects.py.
+Smart lock, smart home, dan IT support bulanan tetap hanya Samarinda; pemasangan CCTV, rak server, dan jaringan melayani seluruh Kaltim
+(keputusan pemilik 15 Des 2026). Teks blok beranda (home_blocks) belum diubah: ikut alur beranda, lihat laporan Tahap 2a.
 Tanpa harga, tanpa nama klien, tanpa angka karangan. Jalankan sebelum apply_shell.py (lihat build_all.sh).
 Kartu portofolio dari portofolio_data.py. Blok beranda disisipkan di antara penanda <!-- infra:start --> ... <!-- infra:end -->."""
 import html, json, pathlib, re, sys
@@ -129,7 +130,7 @@ STEPS = ['Survei lokasi & kebutuhan', 'Rancangan & penawaran', 'Pemasangan & kon
 
 FAQ = [
     ('Kota apa saja yang dilayani untuk infrastruktur dan hardware?', 'Kalimantan Timur: Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya. Kantor pusat kami di Balikpapan Utara dan cabang di Samarinda, sehingga tim bisa datang ke lokasi untuk survei dan pemasangan.'),
-    ('Apakah pasang CCTV rumahan, smart lock, dan IT support bulanan juga melayani Balikpapan?', 'Belum. Layanan perangkat kecil itu saat ini hanya untuk Samarinda. Halaman ini untuk proyek infrastruktur perusahaan di Kalimantan Timur, seperti site terpencil, CCTV berbasis AI, dan jaringan multi-cabang.'),
+    ('Apakah smart lock dan IT support bulanan juga melayani Balikpapan?', 'Belum. Smart lock, smart home, dan IT support bulanan saat ini hanya untuk Samarinda. Pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda.'),
     ('Apakah Altora mitra resmi Starlink?', 'Tidak. Altora bukan mitra resmi Starlink. Kami membantu survei lokasi, pemasangan, grounding, dan integrasi ke jaringan Anda. Soal terminal dan langganan, kami bahas saat konsultasi. Starlink adalah merek dagang SpaceX.'),
     ('Apa yang bisa dikenali oleh CCTV AI?', 'Contohnya pelanggaran APD (helm, rompi, sepatu safety), orang yang masuk area perimeter, dan jumlah orang. Jenis deteksi yang cocok kami tentukan saat survei, karena hasilnya dipengaruhi sudut kamera dan pencahayaan.'),
     ('Merek kamera apa yang dipakai?', 'Kami menyediakan dan memasang kamera VIGI dan Dahua (keduanya mitra resmi), serta Hikvision dan HiLook. Mereknya disesuaikan dengan kebutuhan proyek dan perangkat yang sudah Anda punya.'),
@@ -146,7 +147,10 @@ def page():
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     offices = ''.join(f'<p><b>{e(o["label"])}</b>, {e(o["street"])}, {e(o["city"])}</p>' for o in OFFICES if o['region'] == 'Kalimantan Timur')
     related = ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in [
-        ('/pengadaan', 'Katalog pengadaan perangkat'), ('/services/cctv', 'Pasang CCTV (Samarinda)'), ('/services/iot-custom', 'IoT custom'), ('/services/tracking', 'Tracking armada & aset'),
+        ('/pengadaan', 'Katalog pengadaan perangkat'), ('/services/cctv', 'Pasang CCTV'), ('/jasa-pasang-cctv-balikpapan', 'Jasa pasang CCTV Balikpapan'),
+        ('/rak-server-samarinda', 'Rak server Samarinda'), ('/rak-server-balikpapan', 'Rak server Balikpapan'),
+        ('/jasa-instalasi-jaringan-samarinda', 'Instalasi jaringan Samarinda'), ('/jasa-instalasi-jaringan-balikpapan', 'Instalasi jaringan Balikpapan'),
+        ('/starlink-kapal-tongkang', 'Starlink kapal & tongkang'), ('/services/iot-custom', 'IoT custom'), ('/services/tracking', 'Tracking armada & aset'),
         ('/it-support-samarinda', 'IT support Samarinda'), ('/software-house-kalimantan-timur', 'Software house Kalimantan Timur'), ('/industri/pertambangan', 'Solusi tambang')])
     ld = {'@context': 'https://schema.org', '@graph': [org()] + [office_node(o) for o in OFFICES if o['region'] == 'Kalimantan Timur'] + [
         {'@type': 'Service', '@id': SITE + URL + '#layanan', 'name': 'Infrastruktur dan hardware di Kalimantan Timur', 'serviceType': 'Infrastruktur jaringan, Starlink, dan CCTV AI',
@@ -173,7 +177,7 @@ def page():
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2></div><div class="svd-dos">{dos}</div></div></section>
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Alur kerja</h2></div><ol class="svd-steps">{steps}</ol></div></section>
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh pekerjaan</h2></div><div class="pf-grid">{works}</div><div class="pf-actions"><a class="btn btn-white" href="/portofolio">Lihat semua portofolio →</a></div></div></section>
-<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>Cakupan wilayah</h2><p>Infrastruktur dan hardware untuk perusahaan dan instansi di Kalimantan Timur: Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya.</p><p>Pasang CCTV untuk rumah dan toko, smart lock, smart home, dan IT support bulanan saat ini hanya melayani Samarinda. Lihat <a href="/services/cctv">Pasang CCTV</a> dan <a href="/it-support-samarinda">IT support Samarinda</a>.</p>{offices}</div></div></section>
+<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>Cakupan wilayah</h2><p>Infrastruktur dan hardware untuk perusahaan dan instansi di Kalimantan Timur: Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya.</p><p>Pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda. Smart lock, smart home, dan IT support bulanan saat ini hanya melayani Samarinda; lihat <a href="/it-support-samarinda">IT support Samarinda</a>.</p>{offices}</div></div></section>
 <section class="svd-sec" id="lihat-juga"><div class="ct-wrap">
 <div class="svd-related"><b>Lihat juga</b>{related}</div></div></section>
 <section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div></div></section>
@@ -190,7 +194,7 @@ if __name__ == '__main__':
     update_sitemap([URL])
     sm = root / 'sitemap.xml'
     t = sm.read_text(encoding='utf-8')
-    t = re.sub(r'(<loc>' + re.escape(SITE + URL) + r'</loc><lastmod>)[^<]*', r'\g<1>2026-11-18', t)
+    t = re.sub(r'(<loc>' + re.escape(SITE + URL) + r'</loc><lastmod>)[^<]*', r'\g<1>2026-12-15', t)   # isi diubah 15 Des 2026 (SEO Tahap 2a)
     sm.write_text(t, encoding='utf-8')
     inject_home()
     print('halaman:', URL)

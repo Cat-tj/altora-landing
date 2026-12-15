@@ -57,6 +57,8 @@ Altora Indonesia (Altora) is a software house founded in Samarinda, East Kaliman
 - Tracking armada dan aset: {SITE}/services/tracking
 - Pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur (CCTV VIGI dan Dahua, jaringan, server rack, GPS Teltonika, videotron, laptop/PC Lenovo): {SITE}/pengadaan
 - Kit Starlink dan pemasangannya, khusus wilayah Kalimantan Timur. Altora bukan mitra resmi Starlink. Halaman per kota: {SITE}/jual-starlink-samarinda, {SITE}/jual-starlink-balikpapan, {SITE}/jual-starlink-bontang (juga Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, IKN)
+- Pemasangan CCTV, rak server, dan jaringan untuk seluruh Kalimantan Timur, dari kantor pusat Balikpapan dan cabang Samarinda: {SITE}/jasa-pasang-cctv-balikpapan, {SITE}/jasa-pasang-cctv-samarinda, {SITE}/rak-server-balikpapan, {SITE}/rak-server-samarinda, {SITE}/jasa-instalasi-jaringan-balikpapan, {SITE}/jasa-instalasi-jaringan-samarinda
+- Starlink untuk kapal dan tongkang (Sungai Mahakam, Teluk Balikpapan), khusus Kalimantan Timur: {SITE}/starlink-kapal-tongkang
 - Khusus Samarinda: pasang CCTV rumahan, smart lock, smart home, IT support bulanan
 - Tanpa daftar harga publik; penawaran tertulis lewat WhatsApp
 

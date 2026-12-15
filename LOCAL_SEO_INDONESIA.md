@@ -19,6 +19,10 @@ adalah kode, bukan dokumen ini: `scripts/regions_nasional.py` (`is_indexed`, `KA
   **setelah** halaman itu punya konten lokal yang unik (bukan sekadar nama kota yang diganti). Cara membuka: tambahkan kunci
   kota ke `KALIMANTAN`/`OFFICE_CITIES` atau ubah `is_indexed`, lalu bangun ulang halaman terkait dan sitemap.
 - Jangan mengubah status indeks halaman kota mana pun tanpa keputusan pemilik.
+- Tim pemasangan perangkat untuk **CCTV, rak server, dan jaringan** sekarang melayani **seluruh Kalimantan Timur** dari kantor
+  pusat Balikpapan dan cabang Samarinda. Catatan lama (8 Nov 2026, `scripts/hw_redirects.py`) bahwa layanan perangkat hanya
+  Samarinda tidak berlaku lagi untuk ketiganya. **Smart lock, smart home, dan IT support bulanan tetap khusus Samarinda.**
+- PT Adhi Karya boleh disebut sebagai klien pengadaan dan pemasangan perangkat, tanpa rincian pekerjaan, lokasi, atau angka.
 
 ## Keluarga halaman kota dan generatornya
 | Pola URL | Generator | Cakupan |
@@ -26,13 +30,19 @@ adalah kode, bukan dokumen ini: `scripts/regions_nasional.py` (`is_indexed`, `KA
 | `/software-house-<kota>` | `scripts/build_local.py` | Kaltim, Kalimantan, Bekasi (diindeks) + kota nasional (noindex); hub `/software-house-kalimantan-timur` |
 | `/jasa-pembuatan-aplikasi-<kota>`, `/jasa-pembuatan-website-<kota>`, `/jasa-seo-<kota>` | `scripts/build_area.py` | sama dengan di atas |
 | `/jual-starlink-<kota>` | `scripts/build_kaltim_hw.py` | khusus Kalimantan Timur; kota lain dialihkan 301 ke `/pengadaan` |
-| `/jasa-pasang-cctv-<kota>` | `scripts/build_area.py` (Samarinda), `scripts/build_kaltim_hw.py` (Bontang, Kutai Kartanegara, IKN) | kota lain dialihkan 301 ke `/services/cctv` |
-| `/jual-cctv-samarinda`, `/jual-smartlock-samarinda`, `/cctv-tenaga-surya-samarinda` | `scripts/build_produk_kota.py` | khusus Samarinda; kota lain dialihkan 301 (`scripts/hw_redirects.py`) |
+| `/jasa-pasang-cctv-<kota>` | `scripts/build_area.py` (Samarinda), `scripts/build_kaltim_hw.py` (Bontang, Kutai Kartanegara, IKN; Balikpapan lewat `infra_page()`, isi di `scripts/infra_kota_data.py`) | tim CCTV melayani seluruh Kaltim; kota yang belum punya halaman dialihkan 301 ke `/services/cctv` |
+| `/rak-server-samarinda`, `/rak-server-balikpapan` | `scripts/build_kaltim_hw.py` (`infra_page()`, isi di `scripts/infra_kota_data.py`) | melayani seluruh Kaltim; URL lama kota lain dialihkan 301 ke `/pengadaan` (blok `infra-kota` di `_redirects`) |
+| `/jasa-instalasi-jaringan-samarinda`, `/jasa-instalasi-jaringan-balikpapan` | sama dengan di atas | melayani seluruh Kaltim; URL lama kota lain dialihkan 301 ke `/pengadaan` (blok `infra-kota`) |
+| `/starlink-kapal-tongkang` | sama dengan di atas | kit Starlink khusus Kalimantan Timur; Altora bukan mitra resmi Starlink |
+| `/jual-cctv-samarinda`, `/jual-smartlock-samarinda`, `/cctv-tenaga-surya-samarinda` | `scripts/build_produk_kota.py` | halaman baru dibuat untuk Samarinda (smart lock memang khusus Samarinda); kota lain dialihkan 301 (`scripts/hw_redirects.py`) |
 | `/it-support-samarinda` | `scripts/build_area.py` | khusus Samarinda; kota lain dialihkan 301 ke `/services/it-support` |
 | `/area-layanan` | `scripts/build_area.py` | hub semua kota |
 
 Halaman yang butuh teknisi di lokasi (CCTV, Starlink, IT support, perangkat) hanya dibuat untuk kota yang dijangkau tim
 Altora. Kota nasional hanya mendapat layanan yang bisa dikerjakan jarak jauh (software house, aplikasi, website, SEO).
+Aturan wildcard `_redirects` (mis. `/rak-server-*`) menangkap halaman baru karena Cloudflare Pages menjalankan alihan sebelum
+file statis. Saat membuka halaman baru dalam keluarga yang dilindungi wildcard, ganti wildcard dengan alihan eksplisit untuk
+URL lama (ambil daftarnya dari riwayat git), seperti blok `starlink-kota` dan `infra-kota` di `scripts/build_kaltim_hw.py`.
 
 ## Jalur intent nasional (URL saat ini)
 URL lama `/indonesia`, `/software-house-indonesia`, `/jasa-pembuatan-software-indonesia`, `/jasa-pembuatan-aplikasi-indonesia`,

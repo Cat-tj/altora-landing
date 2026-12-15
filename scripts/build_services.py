@@ -158,10 +158,10 @@ SERVICES = [
          steps=['Menentukan kebutuhan pelacakan', 'Integrasi perangkat pelacak', 'Pengembangan peta & laporan', 'Uji lapangan', 'Peluncuran & pendampingan'],
          related=[('/services/iot-custom', 'IoT custom'), ('/services/mobile-app-custom', 'Aplikasi mobile custom'), ('/aplikasi', 'Aplikasi buatan Altora'), ('/pengadaan#gps', 'Katalog GPS tracker Teltonika')],
          faq=[('Apakah Altora menjual perangkat pelacak?', 'Bisa. GPS tracker Teltonika, sensor BBM, dan kamera kendaraan tersedia di katalog pengadaan kami, lengkap dengan pemasangannya. Perangkat pelacak yang sudah Anda miliki juga bisa diintegrasikan.'), ('Bisa untuk aset selain kendaraan?', 'Bisa, misalnya alat, kontainer, atau perangkat lapangan, selama ada perangkat yang mengirim posisi.'), ('Apakah data bisa dilihat dari HP?', 'Bisa, melalui web atau aplikasi mobile.')]),
-    dict(slug='cctv', name='Pasang CCTV', kicker='CCTV · Samarinda',
-         h1='Pasang CCTV di Samarinda, yang benar-benar terlihat saat dibutuhkan.',
-         lead='Survei titik kamera, kamera IP dan NVR dari principal resmi, pemasangan rapi, pantau dari HP, sampai CCTV tenaga surya dan 4G untuk lokasi tanpa listrik. Saat ini melayani Samarinda dan sekitarnya.',
-         meta='Survei titik kamera, kamera IP dan NVR dari principal resmi, pemasangan, pantau dari HP, sampai CCTV tenaga surya dan 4G. Melayani Samarinda dan sekitarnya.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
+    dict(slug='cctv', name='Pasang CCTV', kicker='CCTV · Kalimantan Timur',
+         h1='Pasang CCTV di Kalimantan Timur, yang benar-benar terlihat saat dibutuhkan.',
+         lead='Survei titik kamera, kamera IP dan NVR dari principal resmi, pemasangan rapi, pantau dari HP, sampai CCTV tenaga surya dan 4G untuk lokasi tanpa listrik. Melayani seluruh Kalimantan Timur dari kantor Balikpapan dan Samarinda.',
+         meta='Survei titik kamera, kamera IP dan NVR dari principal resmi, pemasangan, pantau dari HP, sampai CCTV tenaga surya dan 4G. Melayani seluruh Kaltim.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/services/cctv.webp', hero_pos='50% 40%', chips=['Survei titik', 'Pantau dari HP', 'Tenaga surya & 4G'],
          pains=[('Kamera ada, tapi tidak menangkap yang penting', 'Posisi kamera asal pasang sehingga wajah atau plat nomor tidak terbaca.'),
                 ('Rekaman hilang saat dibutuhkan', 'Penyimpanan penuh atau perekam mati tanpa ada yang tahu.'),
@@ -173,7 +173,8 @@ SERVICES = [
               ('brain', 'Analitik kamera', 'Deteksi orang dan kendaraan, garis batas, dan notifikasi ke HP pada kamera yang mendukung.'),
               ('tool', 'Perawatan berkala', 'Pembersihan kamera, cek rekaman dan penyimpanan, serta pembaruan firmware.')],
          steps=['Survei lokasi & titik kamera', 'Rancangan & penawaran', 'Pemasangan & penarikan kabel', 'Pengaturan aplikasi di HP', 'Serah terima & perawatan'],
-         related=[('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda'), ('/cctv-tenaga-surya-samarinda', 'CCTV tenaga surya Samarinda'), ('/jual-cctv-samarinda', 'Jual CCTV Samarinda'), ('/pengadaan#cctv', 'Katalog CCTV VIGI')],
+         related=[('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda'), ('/jasa-pasang-cctv-balikpapan', 'Jasa pasang CCTV Balikpapan'), ('/cctv-tenaga-surya-samarinda', 'CCTV tenaga surya Samarinda'), ('/jual-cctv-samarinda', 'Jual CCTV Samarinda'),
+                  ('/rak-server-samarinda', 'Rak server Samarinda'), ('/rak-server-balikpapan', 'Rak server Balikpapan'), ('/pengadaan#cctv', 'Katalog CCTV VIGI')],
          faq=[('Berapa kamera yang dibutuhkan?', 'Tergantung luas area dan titik yang ingin dipantau. Jumlah pastinya kami tentukan saat survei, supaya tidak berlebihan.'),
               ('Apakah bisa dipantau dari HP?', 'Bisa. Setelah terpasang, kami bantu atur aplikasinya di HP Anda.'),
               ('Apakah bisa dipasang di lokasi tanpa listrik?', 'Bisa, dengan CCTV tenaga surya dan kamera 4G. Kapasitas panel dan baterai kami hitung sesuai jumlah kamera.'),
@@ -286,3 +287,4 @@ import sys
 sys.path.insert(0, str(root / 'scripts'))
 from build_area import update_sitemap
 update_sitemap([f'/services/{sv["slug"]}' for sv in SERVICES])
+update_sitemap(['/services/cctv'], lastmod='2026-12-15')   # wilayah CCTV diubah 15 Des 2026 (SEO Tahap 2a)

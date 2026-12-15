@@ -1,7 +1,8 @@
 """Halaman /pengadaan: katalog pengadaan perangkat (CCTV VIGI, kit Starlink, jaringan & rak server, GPS tracker, display & kios,
 laptop/PC/tablet/server) beserta jasa instalasinya. Data produk di pengadaan_data.py (diporting dari katalog situs saudara).
 Aturan: tanpa harga (setiap kartu -> 'Minta penawaran' lewat WhatsApp), Altora bukan mitra resmi Starlink,
-layanan perangkat kecil (CCTV rumahan, smart lock, smart home, IT support bulanan) hanya Samarinda, proyek perusahaan se-Kaltim.
+smart lock, smart home, dan IT support bulanan hanya Samarinda; pemasangan CCTV, rak server, dan jaringan melayani seluruh Kaltim
+(keputusan pemilik 15 Des 2026); proyek perusahaan se-Kaltim.
 Schema: CollectionPage + ItemList (tanpa Product/Offer, supaya tidak ada harga atau rating karangan), Service + OfferCatalog jasa, FAQPage.
 Jalankan sebelum apply_shell.py (lihat build_all.sh)."""
 import html, json, pathlib, re, sys
@@ -54,7 +55,8 @@ CATS = [
      'Kirim denah atau foto lokasi, kami bantu hitung tipe dan jumlah kameranya.', 'vigi-turret-fullcolor.webp',
      ('Jasa pasang CCTV', 'Survei titik, pemasangan kamera dan NVR, sampai rekaman bisa dipantau dari HP.',
       ['Survei titik kamera', 'Kabel, tiang &amp; bracket', 'Setting NVR &amp; aplikasi HP', 'Analitik: APD/K3, perimeter, hitung orang']),
-     [('/infrastruktur-hardware-kaltim', 'CCTV AI untuk perusahaan (Kaltim)'), ('/services/cctv', 'Pasang CCTV rumah &amp; toko (Samarinda)'),
+     [('/infrastruktur-hardware-kaltim', 'CCTV AI untuk perusahaan (Kaltim)'), ('/services/cctv', 'Layanan pasang CCTV'),
+      ('/jasa-pasang-cctv-balikpapan', 'Jasa pasang CCTV Balikpapan'), ('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda'),
       ('/cctv-tenaga-surya-samarinda', 'CCTV tenaga surya &amp; 4G'), ('/jual-cctv-samarinda', 'Jual CCTV Samarinda')]),
     ('starlink', 'Starlink &amp; internet', 'Kit Starlink, instalasi, off-grid', 'sat', 'Kit Starlink · khusus Kalimantan Timur',
      'Kit Starlink untuk rumah, kantor, site tambang, kebun, dan kapal di Kalimantan Timur yang tidak terjangkau fiber. '
@@ -62,13 +64,16 @@ CATS = [
      ('Instalasi Starlink &amp; off-grid', 'Pemasangan lengkap: mounting, kabel, Wi-Fi, dan panel surya untuk lokasi tanpa PLN.',
       ['Survei titik &amp; mounting', 'Tiang &amp; grounding anti-petir', 'Wi-Fi repeater / mesh', 'Failover dual-WAN', 'Panel surya &amp; baterai']),
      [('/infrastruktur-hardware-kaltim', 'Starlink untuk lokasi terpencil (Kaltim)'), ('/jual-starlink-samarinda', 'Kit Starlink Samarinda'),
-      ('/jual-starlink-balikpapan', 'Kit Starlink Balikpapan'), ('/jual-starlink-berau', 'Kit Starlink Berau')]),
+      ('/jual-starlink-balikpapan', 'Kit Starlink Balikpapan'), ('/jual-starlink-berau', 'Kit Starlink Berau'),
+      ('/starlink-kapal-tongkang', 'Starlink kapal &amp; tongkang')]),
     ('jaringan', 'Jaringan &amp; infrastruktur', 'Rak server, PDU, data center, fiber optik', 'rack', 'HaganeRack · Indorack · Fasser · mitra resmi',
      'Rak server, PDU, sistem pendingin data center, dan alat ukur fiber optik untuk ruang server, kantor, dan proyek jaringan. '
      'Kabel LAN, WiFi, dan listriknya juga kami kerjakan.', 'hr-close-glass.webp',
      ('Instalasi jaringan, fiber &amp; listrik', 'LAN, access point, fiber, rak server, wireless bridge antar gedung, dan kelistrikannya.',
       ['Kabel LAN &amp; switch PoE', 'WiFi merata &amp; wireless bridge', 'Fusion splicing &amp; laporan OTDR', 'Panel, MCB &amp; grounding', 'Dokumentasi jalur']),
-     [('/infrastruktur-hardware-kaltim', 'Jaringan &amp; IoT untuk perusahaan (Kaltim)'), ('/services/iot-custom', 'IoT custom')]),
+     [('/infrastruktur-hardware-kaltim', 'Jaringan &amp; IoT untuk perusahaan (Kaltim)'), ('/rak-server-samarinda', 'Rak server Samarinda'),
+      ('/rak-server-balikpapan', 'Rak server Balikpapan'), ('/jasa-instalasi-jaringan-samarinda', 'Instalasi jaringan Samarinda'),
+      ('/jasa-instalasi-jaringan-balikpapan', 'Instalasi jaringan Balikpapan'), ('/services/iot-custom', 'IoT custom')]),
     ('gps', 'GPS tracker &amp; telematika', 'Tracker Teltonika, sensor, kamera kendaraan', 'pin', 'Teltonika · mitra resmi',
      'GPS tracker untuk mobil, motor, truk, alat berat, dan pekerja lapangan, ditambah sensor BBM, CAN, dan tekanan ban, serta kamera kabin.', 'telt-fmc920.webp',
      ('Pemasangan GPS tracker', 'Tracker, sensor BBM, TPMS, dan kamera di kendaraan dan alat berat.',
@@ -122,7 +127,7 @@ FAQ = [
     ('Apakah kit Starlink bisa dikirim ke luar Kalimantan Timur?', 'Tidak. Pengadaan dan pemasangan kit Starlink oleh Altora hanya untuk wilayah Kalimantan Timur: Samarinda, Balikpapan, Bontang, Berau, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Paser, Penajam Paser Utara, dan IKN.'),
     ('Merek apa saja yang tersedia?', 'Perangkat dari mitra resmi: CCTV VIGI by TP-Link dan Dahua, GPS tracker Teltonika, laptop, PC, dan server Lenovo, display HDe, rak server HaganeRack, rak server, PDU, dan smart plug Indorack, serta alat fiber optik Fasser. Hikvision dan HiLook juga tersedia, begitu pula merek lain yang bisa dibahas sesuai kebutuhan proyek.'),
     ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.'),
-    ('Wilayah mana yang dilayani untuk pemasangan?', 'Proyek perusahaan dan instansi di Kalimantan Timur: Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya. Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan saat ini hanya Samarinda. Di luar Kalimantan Timur, perangkat selain kit Starlink bisa dikirim; pemasangan di lokasi kami bahas per proyek. Kit Starlink khusus Kalimantan Timur.'),
+    ('Wilayah mana yang dilayani untuk pemasangan?', 'Proyek perusahaan dan instansi di Kalimantan Timur: Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya. Pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda. Smart lock, smart home, dan IT support bulanan saat ini hanya Samarinda. Di luar Kalimantan Timur, perangkat selain kit Starlink bisa dikirim; pemasangan di lokasi kami bahas per proyek. Kit Starlink khusus Kalimantan Timur.'),
 ]
 
 
@@ -177,7 +182,7 @@ def section(c):
     if key == 'starlink':
         note = '<p class="pgd-note">Wilayah layanan kit Starlink: Kalimantan Timur saja. Altora bukan mitra resmi Starlink; kami membantu pengadaan kit dan pemasangannya. Starlink adalah merek dagang SpaceX.</p>'
     if key == 'cctv':
-        note = '<p class="pgd-note">Smart lock dan pasang CCTV untuk rumah atau toko saat ini khusus Samarinda. CCTV untuk perusahaan dan site proyek melayani Kalimantan Timur.</p>'
+        note = '<p class="pgd-note">Pemasangan CCTV melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda. Smart lock saat ini khusus Samarinda.</p>'
     pts = ''.join(f'<li>{icon("check")}{p}</li>' for p in jpts)
     rel = ''.join(f'<a href="{u}">{t}</a>' for u, t in links)
     msg = 'Halo Altora, saya ingin minta penawaran ' + re.sub('<[^>]+>', '', html.unescape(title)).lower() + ' beserta pemasangannya.'
@@ -251,8 +256,8 @@ def page():
 <div class="pgd-svcs">{jasa}</div>
 </div></section>
 <section class="pgd-area"><div class="ct-wrap pgd-area-grid">
-<div class="pgd-area-card"><h2>Kalimantan Timur</h2><p>Proyek perusahaan dan instansi: CCTV dengan AI, Starlink, jaringan dan rak server, GPS armada, display, dan pengadaan komputer di Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya.</p><a href="/infrastruktur-hardware-kaltim">Infrastruktur &amp; hardware Kaltim</a></div>
-<div class="pgd-area-card"><h2>Khusus Samarinda</h2><p>Pasang CCTV rumah dan toko, smart lock, smart home, dan IT support bulanan untuk kantor saat ini hanya melayani Samarinda.</p><span class="pgd-area-links"><a href="/services/cctv">Pasang CCTV</a><a href="/services/smart-lock">Smart lock</a><a href="/services/smart-home">Smart home</a><a href="/services/it-support">IT support bulanan</a></span></div>
+<div class="pgd-area-card"><h2>Kalimantan Timur</h2><p>Proyek perusahaan dan instansi: CCTV dengan AI, Starlink, jaringan dan rak server, GPS armada, display, dan pengadaan komputer di Balikpapan, Samarinda, IKN, Kutai, dan sekitarnya. Pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur.</p><span class="pgd-area-links"><a href="/infrastruktur-hardware-kaltim">Infrastruktur &amp; hardware Kaltim</a><a href="/services/cctv">Pasang CCTV</a></span></div>
+<div class="pgd-area-card"><h2>Khusus Samarinda</h2><p>Smart lock, smart home, dan IT support bulanan untuk kantor saat ini hanya melayani Samarinda.</p><span class="pgd-area-links"><a href="/services/smart-lock">Smart lock</a><a href="/services/smart-home">Smart home</a><a href="/services/it-support">IT support bulanan</a></span></div>
 <div class="pgd-area-card pgd-area-office"><h2>Kantor kami</h2><ul>{offices}</ul><p>Di luar Kalimantan Timur, perangkat bisa dikirim. Pemasangan di lokasi kami bahas per proyek.</p></div>
 </div></section>
 <section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div></div></section>
@@ -269,6 +274,6 @@ if __name__ == '__main__':
     update_sitemap([URL])
     sm = root / 'sitemap.xml'
     t = sm.read_text(encoding='utf-8')
-    t = re.sub(r'(<loc>' + re.escape(SITE + URL) + r'</loc><lastmod>)[^<]*', r'\g<1>2026-11-18', t)
+    t = re.sub(r'(<loc>' + re.escape(SITE + URL) + r'</loc><lastmod>)[^<]*', r'\g<1>2026-12-15', t)   # isi diubah 15 Des 2026 (SEO Tahap 2a)
     sm.write_text(t, encoding='utf-8')
     print('halaman:', URL, sum(count(k) for k, *_ in CATS), 'produk')

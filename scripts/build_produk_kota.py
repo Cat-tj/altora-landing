@@ -181,7 +181,8 @@ def page(pkey, ckey):
 
 
 def products_for(ckey):
-    # perangkat dijual & dipasang hanya di Samarinda
+    # halaman produk per kota (jual CCTV, smart lock, CCTV tenaga surya) baru dibuat untuk Samarinda. Smart lock tetap khusus Samarinda;
+    # pemasangan CCTV sejak 15 Des 2026 melayani seluruh Kaltim (keputusan pemilik), tetapi halaman produk kota lain belum dibuat.
     return list(PRODUCTS) if ckey == 'samarinda' else []
 
 

@@ -1,4 +1,7 @@
-"""Alihan 301 untuk halaman perangkat per kota di luar Samarinda (CCTV, IT support, smart lock hanya melayani Samarinda).
+"""Alihan 301 untuk halaman perangkat per kota yang tidak punya halaman: jasa pasang CCTV (selain Samarinda dan kota di
+build_kaltim_hw.CCTV), IT support bulanan dan smart lock (layanan khusus Samarinda), serta jual CCTV dan CCTV tenaga surya (halamannya
+baru ada untuk Samarinda). Sejak 15 Des 2026 (keputusan pemilik) tim pemasangan CCTV, rak server, dan jaringan melayani seluruh
+Kalimantan Timur, jadi untuk CCTV alihan ini menandai halaman kota yang belum dibuat, bukan batas wilayah layanan.
 Menulis blok bertanda di _redirects (Cloudflare Pages) secara eksplisit per URL, karena aturan wildcard akan ikut menangkap
 halaman Samarinda. Juga menghapus file HTML kota lain yang tersisa. Aman dijalankan berulang (dipanggil build_all.sh)."""
 import pathlib, re, sys

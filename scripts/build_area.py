@@ -50,8 +50,13 @@ def is_nasional(ckey):
     return CITIES[ckey].get('scope') == 'nasional'
 
 
-# layanan perangkat (CCTV, IT support) hanya di Samarinda
+# Templat area layanan perangkat (CCTV, IT support) hanya dibuat untuk Samarinda. Sejak 15 Des 2026 (keputusan pemilik) tim pemasangan
+# CCTV, rak server, dan jaringan melayani seluruh Kaltim; halaman CCTV kota lain dibuat build_kaltim_hw.py (CCTV_PERUSAHAAN di bawah),
+# halaman rak & jaringan oleh build_kaltim_hw.infra_page(). IT support bulanan tetap khusus Samarinda.
 HW_ONLY = {'cctv': ('samarinda',), 'itsupport': ('samarinda',)}
+# Tautan dari /jasa-pasang-cctv-samarinda ke halaman perangkat terkait (Tahap 2a)
+CCTV_RELATED = {'samarinda': [('/jasa-pasang-cctv-balikpapan', 'Pasang CCTV Balikpapan'), ('/rak-server-samarinda', 'Rak server Samarinda'),
+                              ('/jasa-instalasi-jaringan-samarinda', 'Instalasi jaringan Samarinda')]}
 
 
 def services_for(ckey):
@@ -220,6 +225,8 @@ def page(skey, ckey):
     same_city = ''.join(f'<a href="/{fmt(SERVICES[k]["slug"], dict(CITIES[ckey], key=ckey))}">{e(SERVICES[k]["short"])} {e(c["name"])}</a>' for k in services_for(ckey) if k != skey)
     links = (''.join(f'<a href="/{fmt(s["slug"], dict(CITIES[k], key=k))}">{e(s["short"])} {e(CITIES[k]["name"])}</a>' for k in near if skey in services_for(k)) +
              f'<a href="{s["main"]}">{e(s["main_label"])}</a><a href="/software-house-{ckey}">Software house {e(c["name"])}</a>')
+    if skey == 'cctv':
+        links += ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in CCTV_RELATED.get(ckey, ()))
     msg = f'Halo Altora, saya di {c["name"]} dan butuh {s["short"].lower()}.'
     robots = 'index,follow,max-image-preview:large' if is_indexed(ckey) else 'noindex,follow'
     proof = [PF_BY[x] for x in proof_for(skey, ckey) if x in PF_BY]
@@ -268,7 +275,12 @@ def shell(title, desc, url, img, ld, body, robots='index,follow,max-image-previe
 
 
 # Kota dengan halaman CCTV perusahaan (harus sama dengan build_kaltim_hw.CCTV)
-CCTV_PERUSAHAAN = ('bontang', 'kutai-kartanegara', 'ikn')
+CCTV_PERUSAHAAN = ('bontang', 'kutai-kartanegara', 'ikn', 'balikpapan')
+# Halaman rak server, instalasi jaringan, dan Starlink kapal per kota kantor (build_kaltim_hw.infra_page, isi di infra_kota_data.py)
+HUB_INFRA = {'samarinda': [('/rak-server-samarinda', 'Rak server Samarinda'), ('/jasa-instalasi-jaringan-samarinda', 'Instalasi jaringan Samarinda'),
+                           ('/starlink-kapal-tongkang', 'Starlink kapal & tongkang')],
+             'balikpapan': [('/rak-server-balikpapan', 'Rak server Balikpapan'), ('/jasa-instalasi-jaringan-balikpapan', 'Instalasi jaringan Balikpapan'),
+                            ('/starlink-kapal-tongkang', 'Starlink kapal & tongkang')]}
 
 
 def hub(built):
@@ -292,10 +304,11 @@ def hub(built):
         links += f'<a class="lc-svc" href="/jual-starlink-{ckey}"><b>Kit Starlink {e(cdat["name"])}</b></a>'
         if ckey in CCTV_PERUSAHAAN:
             links += f'<a class="lc-svc" href="/jasa-pasang-cctv-{ckey}"><b>CCTV perusahaan {e(cdat["name"])}</b></a>'
+        links += ''.join(f'<a class="lc-svc" href="{u}"><b>{e(t)}</b></a>' for u, t in HUB_INFRA.get(ckey, ()))
         rows += (f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>{e(cdat["name"])}</h2><p>{e(cdat["base"])}</p></div>'
                  f'<div class="lc-svcs"><a class="lc-svc" href="/software-house-{ckey}"><b>Software house {e(cdat["name"])}</b></a>{links}</div></div></section>')
     body = ('<main class="ct-page svd-page lc-page"><section class="svd-hero"><div class="ct-wrap"><p class="eyebrow eyebrow-purple">Area layanan</p>'
-            '<h1>Area layanan Altora di Kalimantan Timur</h1><p class="ct-lead">Kantor pusat di Balikpapan Utara, cabang Samarinda, dan cabang Bekasi untuk Jabodetabek. Dari Kaltim kami melayani seluruh Kalimantan Timur, termasuk Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN Nusantara.</p>'
+            '<h1>Area layanan Altora di Kalimantan Timur</h1><p class="ct-lead">Kantor pusat di Balikpapan Utara, cabang Samarinda, dan cabang Bekasi untuk Jabodetabek. Dari Kaltim kami melayani seluruh Kalimantan Timur, termasuk Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN Nusantara. Tim pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda.</p>'
             '<div class="svd-related"><b>Mulai dari</b><a href="/software-house-samarinda">Software house Samarinda</a><a href="/software-house-balikpapan">Software house Balikpapan</a><a href="/software-house-kalimantan-timur">Software house Kalimantan Timur</a></div></div></section>'
             + rows +
             '<section class="svd-sec" id="kalimantan"><div class="ct-wrap"><div class="pd-block-head"><h2>Kalimantan lainnya</h2>'
@@ -339,4 +352,5 @@ if __name__ == '__main__':
     (root / 'area-layanan.html').write_text(hub(built), encoding='utf-8')
     update_sitemap([u for ck, u, _ in built if is_indexed(ck)] + ['/area-layanan'],
                    drop=[u for ck, u, _ in built if not is_indexed(ck)], lastmod='2026-11-18')
+    update_sitemap(['/area-layanan', '/jasa-pasang-cctv-samarinda'], lastmod='2026-12-15')   # isi diubah 15 Des 2026 (SEO Tahap 2a)
     print('area:', len(built), 'halaman +', '/area-layanan')

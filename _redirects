@@ -1,3 +1,56 @@
+# infra-kota:start (scripts/build_kaltim_hw.py) rak server & instalasi jaringan: URL lama tanpa halaman -> /pengadaan
+/rak-server-ambon    /pengadaan    301
+/rak-server-banda-aceh    /pengadaan    301
+/rak-server-bandar-lampung    /pengadaan    301
+/rak-server-bandung    /pengadaan    301
+/rak-server-banjarmasin    /pengadaan    301
+/rak-server-barito-utara    /pengadaan    301
+/rak-server-batam    /pengadaan    301
+/rak-server-bekasi    /pengadaan    301
+/rak-server-berau    /pengadaan    301
+/rak-server-bogor    /pengadaan    301
+/rak-server-bontang    /pengadaan    301
+/rak-server-denpasar    /pengadaan    301
+/rak-server-depok    /pengadaan    301
+/rak-server-ikn    /pengadaan    301
+/rak-server-jakarta    /pengadaan    301
+/rak-server-jambi    /pengadaan    301
+/rak-server-jayapura    /pengadaan    301
+/rak-server-kendari    /pengadaan    301
+/rak-server-kupang    /pengadaan    301
+/rak-server-kutai-barat    /pengadaan    301
+/rak-server-kutai-kartanegara    /pengadaan    301
+/rak-server-kutai-timur    /pengadaan    301
+/rak-server-mahakam-ulu    /pengadaan    301
+/rak-server-makassar    /pengadaan    301
+/rak-server-malang    /pengadaan    301
+/rak-server-manado    /pengadaan    301
+/rak-server-mataram    /pengadaan    301
+/rak-server-medan    /pengadaan    301
+/rak-server-padang    /pengadaan    301
+/rak-server-palangka-raya    /pengadaan    301
+/rak-server-palembang    /pengadaan    301
+/rak-server-palu    /pengadaan    301
+/rak-server-paser    /pengadaan    301
+/rak-server-pekanbaru    /pengadaan    301
+/rak-server-penajam-paser-utara    /pengadaan    301
+/rak-server-pontianak    /pengadaan    301
+/rak-server-semarang    /pengadaan    301
+/rak-server-solo    /pengadaan    301
+/rak-server-surabaya    /pengadaan    301
+/rak-server-tangerang    /pengadaan    301
+/rak-server-tarakan    /pengadaan    301
+/rak-server-yogyakarta    /pengadaan    301
+/jasa-instalasi-jaringan-berau    /pengadaan    301
+/jasa-instalasi-jaringan-bontang    /pengadaan    301
+/jasa-instalasi-jaringan-ikn    /pengadaan    301
+/jasa-instalasi-jaringan-kutai-barat    /pengadaan    301
+/jasa-instalasi-jaringan-kutai-kartanegara    /pengadaan    301
+/jasa-instalasi-jaringan-kutai-timur    /pengadaan    301
+/jasa-instalasi-jaringan-mahakam-ulu    /pengadaan    301
+/jasa-instalasi-jaringan-paser    /pengadaan    301
+/jasa-instalasi-jaringan-penajam-paser-utara    /pengadaan    301
+# infra-kota:end
 # starlink-kota:start (scripts/build_kaltim_hw.py) kit Starlink khusus Kaltim; kota lain -> /pengadaan
 /jual-starlink-jakarta    /pengadaan    301
 /jual-starlink-tangerang    /pengadaan    301
@@ -34,7 +87,6 @@
 /jual-starlink-jayapura    /pengadaan    301
 # starlink-kota:end
 # perangkat-kota:start (scripts/hw_redirects.py)
-/jasa-pasang-cctv-balikpapan    /services/cctv    301
 /jasa-pasang-cctv-kutai-timur    /services/cctv    301
 /jasa-pasang-cctv-kutai-barat    /services/cctv    301
 /jasa-pasang-cctv-mahakam-ulu    /services/cctv    301
@@ -234,12 +286,10 @@
 /katalog/*    /pengadaan    301
 /katalog-cctv-vigi/*    /pengadaan    301
 /mesin-kiosk-*    /pengadaan    301
-/rak-server-*    /pengadaan    301
 /interactive-flat-panel-*    /pengadaan    301
 /alat-fiber-optik-*    /pengadaan    301
 /videotron-*    /pengadaan    301
 /gps-tracker-kendaraan-*    /pengadaan    301
-/jasa-instalasi-jaringan-*    /pengadaan    301
 /services/pengadaan-*    /pengadaan    301
 /services/instalasi-*    /pengadaan    301
 /services/starlink-*    /pengadaan    301
