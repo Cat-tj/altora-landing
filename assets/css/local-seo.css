@@ -8,6 +8,8 @@
 .lc-facts span{color:#5A6785;font-size:.86rem;line-height:1.4}
 .lc-more{margin:18px 0 0}.lc-more a{color:#5B3FC4;font-weight:700;text-decoration:none}
 .lc-note{margin:14px 0 0;color:#5A6785;font-size:.9rem;line-height:1.6}
+/* tautan di dalam kalimat (halaman kota utama): warna tautan brand seperti .lc-office a / .lc-more a */
+.lc-note a,.lc-needs span a,.lc-about p a{color:#5B3FC4;font-weight:700}
 .lc-page .pf-grid{margin-top:22px}
 .lc-nap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
 .lc-nap h3{margin:20px 0 6px;color:#10224F;font-size:1rem;font-weight:800}
