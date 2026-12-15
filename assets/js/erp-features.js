@@ -1,11 +1,12 @@
 /* Altora ERP (/aplikasi/erp), fitur andalan: tab berjalan + klip layar. Hanya dimuat di halaman ERP.
    - Tab aktif memutar klipnya. Garis progres (CSS, durasi --erp-dur) memindah ke tab berikut saat animasinya selesai,
      jadi jeda garis = jeda rotasi. Durasi = panjang klip bila sudah diketahui, cadangan DUR_MS bila belum atau klip gagal.
-   - Jeda (.is-paused, klip ikut jeda): halaman belum selesai dimuat, daftar tab di-hover/disentuh, fokus di dalam
-     bagian, bagian < 25% terlihat, atau tab browser tersembunyi.
+   - Jeda (.is-paused, klip ikut jeda): halaman belum selesai dimuat (paling lama LOAD_MS), daftar tab di-hover/disentuh,
+     fokus di dalam bagian, bagian < 25% terlihat, atau tab browser tersembunyi.
    - Pengunjung memilih tab (klik/panah) atau menggeser baris tab sendiri = rotasi berhenti; klip diputar sekali
      dan tidak diulang otomatis (diulang hanya bila tab-nya dipilih lagi).
-   - Klip baru diunduh saat tab-nya aktif, bagiannya terlihat, dan halaman selesai dimuat (event load).
+   - Klip baru diunduh saat tab-nya aktif, bagiannya terlihat, dan halaman selesai dimuat (event load, atau LOAD_MS
+     setelah skrip jalan bila load tak kunjung datang).
    - Kurangi gerak: tanpa rotasi dan tanpa klip, poster saja.
    - Tanpa JS: semua tab dan poster tampil bertumpuk (lihat blok Altora ERP di apps.css). */
 (function () {
@@ -13,6 +14,7 @@
   var root = document.querySelector('[data-erp-hl]');
   if (!root) return;
   var DUR_MS = 7000;
+  var LOAD_MS = 6000;   // batas tunggu event load; sesudahnya klip tetap boleh mulai
   var list = root.querySelector('[role="tablist"]');
   var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
   var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
@@ -152,7 +154,9 @@
   root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { focus = false; sync(); } });
   document.addEventListener('visibilitychange', function () { sync(); });
 
-  if (!loaded) window.addEventListener('load', function () { loaded = true; fit(); sync(); });
+  /* Halaman selesai dimuat: event load, atau LOAD_MS bila load macet (aset menggantung). Jalurnya sama, sekali saja. */
+  function onLoad() { if (loaded) return; loaded = true; fit(); sync(); }
+  if (!loaded) { window.addEventListener('load', onLoad); setTimeout(onLoad, LOAD_MS); }
   var lastW = -1;
   if ('ResizeObserver' in window) {
     new ResizeObserver(function () { var w = list.clientWidth; if (w !== lastW) { lastW = w; fit(); } }).observe(list);
