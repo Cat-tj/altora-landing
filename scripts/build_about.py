@@ -37,8 +37,10 @@ STEPS = [('Konsultasi', 'Memahami kebutuhan dan tujuan Anda. Gratis.'), ('Analis
          ('Serah terima & dukungan', 'Pelatihan pengguna dan dukungan setelah dipakai.')]
 COLLAGE = ['/assets/img/apps/office-board.webp', '/assets/img/apps/teams-overview.webp', '/assets/img/apps/word-main.webp']
 MOSAIC = ['/assets/img/apps/office-board.webp', '/assets/img/apps/office-project.webp', '/assets/img/apps/control-center-board.webp']
-APPS = [('fieldops', 'Altora FieldOps', 'Operasional lapangan tambang dan migas', 'fieldops-overview'), ('office', 'Altora Office', 'Proyek, tugas, dan operasional kantor', 'office-board'), ('teams', 'Altora Teams', 'KPI, cuti, dan kalender kerja tim', 'teams-overview'),
-        ('control-center', 'Altora Control Center', 'Pusat kendali server, website, dan proyek', 'control-center-board'), ('word', 'Altora Word', 'Pengolah kata dengan format .docx', 'word-main'),
+# Grid 3 kolom: tetap 6 aplikasi. Altora ERP paling depan; Altora Word (juga Sheets, Slides) tetap ada di /aplikasi dan footer.
+APPS = [('erp', 'Altora ERP', 'Penjualan, pembelian, gudang, keuangan, dan pajak', 'erp-overview'),
+        ('fieldops', 'Altora FieldOps', 'Operasional lapangan tambang dan migas', 'fieldops-overview'), ('office', 'Altora Office', 'Proyek, tugas, dan operasional kantor', 'office-board'), ('teams', 'Altora Teams', 'KPI, cuti, dan kalender kerja tim', 'teams-overview'),
+        ('control-center', 'Altora Control Center', 'Pusat kendali server, website, dan proyek', 'control-center-board'),
         ('store', 'Altora Store', 'Stok, PO, nota, dan laporan toko', 'store-penjualan')]
 SERVICES = [('software-custom', 'Software custom', 'Aplikasi dan sistem internal mengikuti proses Anda.'), ('web-custom', 'Web custom', 'Portal, dashboard, dan aplikasi web dari nol.'),
             ('mobile-app-custom', 'Aplikasi mobile', 'Android dan iOS untuk tim lapangan dan pelanggan.'), ('ai-custom', 'AI custom', 'Asisten, otomasi dokumen, analisis data, visi komputer.'),
@@ -107,7 +109,7 @@ def build():
 <section class="ab-sec ab-dark"><div class="ct-wrap ab-vm">
 <div class="ab-vision"><p class="eyebrow">Cara kerja</p><ol class="ab-mission">{''.join(f'<li>{e(t)}: {e(d)}</li>' for t, d in STEPS)}</ol></div>
 <div><p class="eyebrow">Prinsip kami</p><div class="ab-values">{values}</div></div></div></section>
-<section class="ab-sec ab-soft"><div class="ct-wrap"><div class="ab-head"><p class="eyebrow eyebrow-purple">Aplikasi buatan sendiri</p><h2>Lebih dari 20 aplikasi, kami pakai sendiri</h2><p class="ab-p">Beberapa yang paling sering kami tunjukkan ke klien. Setiap aplikasi bisa didemokan dan disesuaikan.</p></div>
+<section class="ab-sec ab-soft"><div class="ct-wrap"><div class="ab-head"><p class="eyebrow eyebrow-purple">Aplikasi buatan sendiri</p><h2>Lebih dari 20 aplikasi yang kami kembangkan</h2><p class="ab-p">Beberapa yang paling sering kami tunjukkan ke klien. Setiap aplikasi bisa didemokan dan disesuaikan.</p></div>
 <div class="ab-appgrid">{apps}</div><p class="ab-more"><a class="pd-link" href="/aplikasi">Lihat semua aplikasi →</a></p></div></section>
 <section class="ab-sec"><div class="ct-wrap ab-split ab-split-even">
 <div class="ab-legal"><p class="eyebrow eyebrow-purple">Dokumen</p><h2>Administrasi yang rapi</h2>

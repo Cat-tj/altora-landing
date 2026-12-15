@@ -1,4 +1,5 @@
-"""Periksa halaman Altora ERP (/aplikasi/erp) dan titik masuknya (hub /aplikasi, kartu beranda, sitemap).
+"""Periksa halaman Altora ERP (/aplikasi/erp) dan titik masuknya (hub /aplikasi, kartu beranda, sitemap), serta integrasinya
+ke seluruh situs (halaman SEO /aplikasi-erp, footer, /about, llms.txt).
 Mencetak setiap pelanggaran dan keluar dengan kode 1 bila ada yang gagal; "OK" dan kode 0 bila semua lulus.
 Jalankan: python3 scripts/check_erp_page.py"""
 import html, pathlib, re, sys
@@ -307,6 +308,85 @@ else:
         fail(f'aplikasi/teams.html: judul berubah menjadi {title_desc(teams)[0]!r}')
     if 'erp-features.js' in teams:
         fail('aplikasi/teams.html memuat erp-features.js')
+
+
+# ── Integrasi ke seluruh situs: halaman SEO /aplikasi-erp, footer, /about, llms.txt, sitemap ──
+SHELL_SKIP = ('id/', 'admin/', 'leads/', 'outreach/', 'design/', 'partials/', 'ops/', 'dist/', 'node_modules/', 'scripts/', '.')
+
+
+def footer_hrefs(s):
+    m = re.search(r'<footer\b.*?</footer>', s or '', re.S)
+    return re.findall(r'href="([^"]*)"', m.group(0)) if m else None
+
+
+def check_footer(rel, s):
+    """Kolom Aplikasi di footer: Altora ERP tepat setelah "Semua aplikasi" (sebelum FieldOps), Teams tetap ada."""
+    hrefs = footer_hrefs(s)
+    if hrefs is None:
+        fail(f'{rel}: footer tidak ditemukan'); return
+    for u in ('/aplikasi', '/aplikasi/erp', '/aplikasi/fieldops', '/aplikasi/teams'):
+        if u not in hrefs:
+            fail(f'{rel}: footer tanpa tautan {u}')
+    if all(u in hrefs for u in ('/aplikasi', '/aplikasi/erp', '/aplikasi/fieldops')):
+        i = hrefs.index('/aplikasi/erp')
+        if not hrefs.index('/aplikasi') + 1 == i < hrefs.index('/aplikasi/fieldops'):
+            fail(f'{rel}: footer: /aplikasi/erp harus tepat setelah /aplikasi dan sebelum /aplikasi/fieldops')
+
+
+for rel in ('index.html', 'aplikasi/teams.html'):
+    s = read(rel)
+    if s is None:
+        fail(f'{rel} tidak ada')
+    else:
+        check_footer(rel, s)
+# footer yang sama dipasang apply_shell.py di semua halaman publik: tidak boleh ada yang tertinggal
+stale = sorted(p.relative_to(root).as_posix() for p in root.rglob('*.html')
+               if not p.relative_to(root).as_posix().startswith(SHELL_SKIP) and not p.name.startswith('google')
+               and (h := footer_hrefs(p.read_text(encoding='utf-8'))) is not None and '/aplikasi/erp' not in h)
+if stale:
+    fail(f'{len(stale)} halaman dengan footer tanpa /aplikasi/erp, mis. {", ".join(stale[:3])}')
+
+rel = 'aplikasi-erp.html'
+s = read(rel)
+if s is None:
+    fail(f'{rel} tidak ada')
+else:
+    doc = Tree(s).root
+    main = doc.find('main')
+    if main is None or not main.find_all('a', href='/aplikasi/erp'):
+        fail(f'{rel}: tidak ada tautan ke /aplikasi/erp di <main>')
+    if '<link href="https://altora.id/aplikasi-erp" rel="canonical"/>' not in s:
+        fail(f'{rel}: canonical bukan https://altora.id/aplikasi-erp')
+    if 'ERP' not in title_desc(s)[0]:
+        fail(f'{rel}: <title> tidak menyebut ERP')
+    steps = main.find('ol', cls='st-flow') if main is not None else None
+    names = [li.find('b').get_text() for li in steps.find_all('li') if li.find('b')] if steps else None
+    if names != FLOW:
+        fail(f'{rel}: alur {names}, harus {FLOW}')
+    m = re.search(SELF_USE, html.unescape(s), re.I)
+    if m:
+        fail(f'{rel}: klaim "{m.group(0)}"')
+    check_words(rel, s)
+    check_seo(rel, s)
+
+ab = read('about.html') or ''
+sec = re.search(r'<section\b[^>]*\bclass="[^"]*\bab-soft\b.*?</section>', ab, re.S)
+if not sec:
+    fail('about.html: bagian aplikasi (section.ab-soft) tidak ditemukan')
+else:
+    m = re.search(SELF_USE, html.unescape(sec.group(0)), re.I)
+    if m:
+        fail(f'about.html: bagian aplikasi memuat klaim "{m.group(0)}"')
+    app = Tree(sec.group(0)).root.find('a', cls='ab-app')
+    if not app or app.attrs.get('href') != '/aplikasi/erp':
+        fail(f'about.html: aplikasi pertama menaut {app.attrs.get("href") if app else None!r}, harus /aplikasi/erp')
+
+llms = read('llms.txt') or ''
+for want in ('Altora ERP', 'https://altora.id/aplikasi/erp'):
+    if want not in llms:
+        fail(f'llms.txt tidak memuat {want!r}')
+if '<loc>https://altora.id/aplikasi-erp</loc>' not in sm:
+    fail('sitemap.xml tidak memuat https://altora.id/aplikasi-erp')
 
 for e in errors:
     print('GAGAL:', e)
