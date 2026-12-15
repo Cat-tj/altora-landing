@@ -24,22 +24,35 @@
 .hm-trust h2{margin:0 auto 30px;max-width:34ch;text-align:center;font-size:clamp(1.25rem,1rem + .8vw,1.6rem);letter-spacing:-.02em}
 .hm-partners{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 40px}
 .hm-partners img:hover{filter:none;opacity:1}
-/* Logo klien berjalan (marquee, hanya CSS; markup dari build_trust.logo_marquee). Tinggi --h dan margin --m tiap logo dihitung
+/* Logo klien berjalan (marquee, animasi CSS; markup dari build_trust.logo_marquee). Tinggi --h dan margin --m tiap logo dihitung
    generator supaya bobot visualnya setara; --k = skala HP. Dua set identik di satu track: geser -50% = satu set, loop mulus.
-   Berhenti saat disorot/difokus; gerak dikurangi: statis, membungkus, tanpa salinan. */
+   Berhenti saat disorot/difokus dan lewat tombol jeda/putar di ujung kanan (home-sections.js: .is-paused);
+   gerak dikurangi: statis, membungkus, tanpa salinan dan tanpa tombol. */
 @keyframes hm-marquee{to{transform:translateX(-50%)}}
-.hm-logos{--k:1;--gap:56px;--fade:72px;border-radius:12px}
-.hm-logos:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hm-logos{position:relative;--k:1;--gap:56px;--fade:72px}
 .hm-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
   mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
 .hm-marquee-track{display:flex;width:max-content;animation:hm-marquee var(--dur,40s) linear infinite}
-.hm-logos:hover .hm-marquee-track,.hm-logos:focus-within .hm-marquee-track{animation-play-state:paused}
+/* hover/fokus hanya di area logo (.hm-marquee); tombol di luarnya, jadi menekan Putar langsung terlihat berjalan */
+.hm-marquee:hover .hm-marquee-track,.hm-marquee:focus-within .hm-marquee-track,.hm-logos.is-paused .hm-marquee-track{animation-play-state:paused}
 .hm-marquee-set{display:flex;align-items:center;gap:calc(var(--gap) * var(--k));margin:0;padding:0 calc(var(--gap) * var(--k) / 2);list-style:none}
 .hm-marquee-set li{display:flex;flex:none}
 .hm-marquee-set img{display:block;width:auto;max-width:none;height:calc(var(--h) * var(--k) * 1px);margin-inline:calc(var(--m,0) * var(--k) * 1px);
   filter:grayscale(1);opacity:.7;transition:filter .2s ease,opacity .2s ease}
 .hm-marquee-set img[src*="/mbc"]{filter:grayscale(1) brightness(.62) contrast(1.5);opacity:.85}
 @media (hover:hover) and (pointer:fine){.hm-marquee-set img:hover{filter:none;opacity:1}}
+/* tombol jeda/putar: lingkaran 32px di area pudar ujung kanan, area sentuh 44px (::before) */
+.hm-marquee-btn{position:absolute;z-index:1;right:0;top:calc(50% - 16px);display:grid;place-items:center;width:32px;height:32px;padding:0;
+  border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--deep);cursor:pointer;transition:border-color .15s ease,color .15s ease,transform .12s ease}
+.hm-marquee-btn::before{content:"";position:absolute;inset:-7px}  /* dari tepi dalam border 1px: 30 + 2x7 = 44px */
+.hm-marquee-btn[hidden]{display:none}
+.hm-marquee-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}  /* sama dengan cincin fokus situs (unify.css) dan .hm-btn */
+.hm-marquee-btn:active{transform:scale(.97)}
+.hm-mq-ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hm-mq-play{display:none;fill:currentColor;stroke-width:1.6}
+.hm-logos.is-paused .hm-mq-pause{display:none}
+.hm-logos.is-paused .hm-mq-play{display:inline}
+@media (hover:hover) and (pointer:fine){.hm-marquee-btn:hover{border-color:var(--accent);color:var(--accent)}}
 .hm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
 .hm-stat{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .hm-stat-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--deep)}
@@ -135,7 +148,7 @@
   .hm-marquee{-webkit-mask-image:none;mask-image:none}
   .hm-marquee-track{display:block;width:auto;animation:none}
   .hm-marquee-set{flex-wrap:wrap;justify-content:center;row-gap:calc(24px * var(--k))}
-  .hm-marquee-set[aria-hidden="true"]{display:none}
+  .hm-marquee-set[aria-hidden="true"],.hm-marquee-btn{display:none}
 }
 /* Desktop: peta penuh di setengah kanan section sampai tepi layar, seperti beranda situs saudara */
 @media(min-width:981px){
