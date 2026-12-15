@@ -179,10 +179,10 @@ SERVICES = [
               ('Apakah bisa dipantau dari HP?', 'Bisa. Setelah terpasang, kami bantu atur aplikasinya di HP Anda.'),
               ('Apakah bisa dipasang di lokasi tanpa listrik?', 'Bisa, dengan CCTV tenaga surya dan kamera 4G. Kapasitas panel dan baterai kami hitung sesuai jumlah kamera.'),
               ('CCTV lama bisa dipakai lagi?', 'Sering kali bisa, tergantung usia dan kualitas kamera. Kami cek saat survei, lalu tentukan mana yang dipertahankan dan mana yang diganti.')]),
-    dict(slug='smart-lock', name='Smart Lock', kicker='Smart lock · Samarinda',
+    dict(slug='smart-lock', name='Smart Lock', kicker='Smart lock · Kalimantan Timur',
          h1='Smart lock untuk rumah, kantor, kos, dan gudang di Samarinda.',
-         lead='Kunci pintu digital yang dibuka dengan aplikasi, PIN, kartu, sidik jari, atau wajah. Kami bantu pilih tipe yang pas dengan pintu Anda, pasang rapi, atur pengguna dan akses tamu, lalu rawat setelahnya. Saat ini melayani Samarinda dan sekitarnya.',
-         meta='Kunci pintu digital: buka dengan aplikasi, PIN, kartu, sidik jari, atau wajah. Kami bantu pilih, pasang, dan atur aksesnya. Melayani Samarinda dan sekitarnya.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
+         lead='Kunci pintu digital yang dibuka dengan aplikasi, PIN, kartu, sidik jari, atau wajah. Kami bantu pilih tipe yang pas dengan pintu Anda, pasang rapi, atur pengguna dan akses tamu, lalu rawat setelahnya. Melayani seluruh Kalimantan Timur dari kantor Balikpapan dan Samarinda.',
+         meta='Kunci pintu digital: buka dengan aplikasi, PIN, kartu, sidik jari, atau wajah. Kami bantu pilih, pasang, dan atur aksesnya. Melayani seluruh Kaltim.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/hardware/smartlock.webp', hero_pos='50% 50%', chips=['Aplikasi & PIN', 'Akses tamu', 'Riwayat masuk'],
          pains=[('Kunci dan kartu sering hilang', 'Menggandakan kunci dan mengganti silinder memakan waktu dan biaya.'),
                 ('Tidak tahu siapa masuk kapan', 'Tidak ada catatan keluar-masuk untuk pintu kantor, gudang, atau kamar.'),
@@ -198,10 +198,10 @@ SERVICES = [
          faq=[('Apakah smart lock bisa dipasang di pintu yang sudah ada?', 'Umumnya bisa. Kami cek ketebalan dan jenis pintu saat survei supaya tipe kuncinya pas.'),
               ('Kalau baterai habis bagaimana?', 'Aplikasi memberi peringatan sebelum baterai habis, dan tersedia kunci darurat atau port daya cadangan sesuai tipe.'),
               ('Bisa memberi akses sementara untuk tamu?', 'Bisa. Akses tamu dapat dibatasi waktu dari aplikasi.')]),
-    dict(slug='smart-home', name='Smart Home', kicker='Smart home · Samarinda',
+    dict(slug='smart-home', name='Smart Home', kicker='Smart home · Kalimantan Timur',
          h1='Smart home: kunci, lampu, AC, dan kamera dalam satu aplikasi.',
-         lead='Pemasangan dan integrasi perangkat rumah pintar untuk rumah, ruko, villa, dan kantor kecil: smart lock, saklar dan lampu, AC, sensor pintu dan gerak, kamera, serta jadwal dan otomasi yang bisa diatur dari HP. Saat ini melayani Samarinda dan sekitarnya.',
-         meta='Smart lock, saklar dan lampu, AC, sensor, dan kamera untuk rumah, ruko, villa, dan kantor kecil, diatur dari HP. Saat ini melayani Samarinda dan sekitarnya.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
+         lead='Pemasangan dan integrasi perangkat rumah pintar untuk rumah, ruko, villa, dan kantor kecil: smart lock, saklar dan lampu, AC, sensor pintu dan gerak, kamera, serta jadwal dan otomasi yang bisa diatur dari HP. Melayani seluruh Kalimantan Timur dari kantor Balikpapan dan Samarinda.',
+         meta='Smart lock, saklar dan lampu, AC, sensor, dan kamera untuk rumah, ruko, villa, dan kantor kecil, diatur dari HP. Melayani seluruh Kalimantan Timur.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/services/smart-home.webp', hero_pos='50% 50%', chips=['Satu aplikasi', 'Otomasi & jadwal', 'Pantau dari luar'],
          pains=[('Perangkat beda merek, beda aplikasi', 'Lampu, AC, kunci, dan kamera masing-masing punya aplikasi sendiri.'),
                 ('Lupa mematikan perangkat', 'Lampu dan AC menyala saat rumah atau kantor kosong.'),
@@ -217,10 +217,10 @@ SERVICES = [
          faq=[('Apakah perangkat dari merek berbeda bisa disatukan?', 'Sebisa mungkin kami pilih perangkat yang bisa dikelola dari satu aplikasi. Bila perlu, perangkat yang sudah ada kami cek kecocokannya lebih dulu.'),
               ('Apakah tetap bisa dipakai saat internet mati?', 'Saklar dan kunci tetap bisa dipakai manual. Fungsi jarak jauh kembali saat internet tersambung.'),
               ('Apakah bisa untuk kantor kecil atau ruko?', 'Bisa, termasuk akses pintu karyawan dan jadwal lampu serta AC jam kantor.')]),
-    dict(slug='it-support', name='IT Support Bulanan', kicker='IT support bulanan · Samarinda',
+    dict(slug='it-support', name='IT Support Bulanan', kicker='IT support bulanan · Kalimantan Timur',
          h1='IT support bulanan untuk kantor dan perusahaan di Samarinda.',
-         lead='Satu tim yang menangani komputer, jaringan dan WiFi, server dan backup, printer, CCTV, serta akun karyawan, dengan bantuan lewat WhatsApp untuk masalah ringan dan kunjungan berkala ke kantor sesuai kontrak. Saat ini untuk perusahaan di Samarinda dan sekitarnya.',
-         meta='IT support bulanan untuk komputer, jaringan dan WiFi, server dan backup, printer, CCTV, serta akun karyawan. Untuk perusahaan di Samarinda dan sekitarnya.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
+         lead='Satu tim yang menangani komputer, jaringan dan WiFi, server dan backup, printer, CCTV, serta akun karyawan, dengan bantuan lewat WhatsApp untuk masalah ringan dan kunjungan berkala ke kantor sesuai kontrak. Melayani perusahaan di seluruh Kalimantan Timur dari kantor Balikpapan dan Samarinda.',
+         meta='IT support bulanan untuk komputer, jaringan dan WiFi, server dan backup, printer, CCTV, serta akun karyawan. Untuk perusahaan di seluruh Kalimantan Timur.',   # deskripsi meta <= 160 karakter (lead terlalu panjang)
          hero='/assets/img/services/it-support.webp', hero_pos='50% 40%', chips=['Kontrak bulanan', 'Bantuan WhatsApp', 'Kunjungan berkala'],
          pains=[('Tidak punya tim IT sendiri', 'Masalah komputer dan jaringan ditangani seadanya oleh staf yang sedang tidak sibuk.'),
                 ('Masalah kecil menghentikan pekerjaan', 'Printer, WiFi, atau email bermasalah dan tidak ada yang bisa segera membantu.'),
@@ -239,6 +239,13 @@ SERVICES = [
 ]
 
 
+# Layanan perangkat dan IT support yang dikerjakan tim lapangan: seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda
+# (keputusan pemilik 16 Des 2026; sebelumnya smart lock, smart home, dan IT support bulanan khusus Samarinda). Schema areaServed
+# mengikuti teks halaman, tanpa "Indonesia". H1 smart lock dan IT support sengaja tetap menyebut Samarinda (kata kunci).
+KALTIM_ONLY = {'cctv', 'smart-lock', 'smart-home', 'it-support'}
+KALTIM_AREA = [{'@type': 'AdministrativeArea', 'name': 'Kalimantan Timur'}, {'@type': 'City', 'name': 'Balikpapan'}, {'@type': 'City', 'name': 'Samarinda'}]
+
+
 def build(sv):
     url = f'/services/{sv["slug"]}'
     chips = ''.join(f'<span class="svd-chip svd-chip-{i}">{e(c)}</span>' for i, c in enumerate(sv['chips']))
@@ -254,7 +261,7 @@ def build(sv):
     ld = {'@context': 'https://schema.org', '@graph': [org(),
         {'@type': 'Service', '@id': 'https://altora.id' + url + '#layanan', 'name': sv['name'], 'description': sv['lead'], 'url': 'https://altora.id' + url,
          'provider': {'@id': ORG_ID},
-         'areaServed': ['Balikpapan', 'Samarinda', 'Kalimantan Timur', 'Indonesia']},
+         'areaServed': KALTIM_AREA if sv['slug'] in KALTIM_ONLY else ['Balikpapan', 'Samarinda', 'Kalimantan Timur', 'Indonesia']},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in sv['faq']]}]}
     title = f'{sv["name"]} | Layanan Altora Indonesia'
     return f'''<!DOCTYPE html>
@@ -287,4 +294,4 @@ import sys
 sys.path.insert(0, str(root / 'scripts'))
 from build_area import update_sitemap
 update_sitemap([f'/services/{sv["slug"]}' for sv in SERVICES])
-update_sitemap(['/services/cctv'], lastmod='2026-12-15')   # wilayah CCTV diubah 15 Des 2026 (SEO Tahap 2a)
+update_sitemap(['/services/cctv', '/services/smart-lock', '/services/smart-home', '/services/it-support'], lastmod='2026-12-16')   # wilayah layanan perangkat: seluruh Kaltim (keputusan pemilik 16 Des 2026)

@@ -1,6 +1,7 @@
 """Isi halaman perangkat per kota yang ditulis tangan (SEO Tahap 2a, 15 Des 2026), dirender oleh build_kaltim_hw.infra_page().
 Keputusan pemilik 15 Des 2026: tim pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat
-Balikpapan dan cabang Samarinda (smart lock, smart home, dan IT support bulanan tetap khusus Samarinda).
+Balikpapan dan cabang Samarinda. Keputusan pemilik 16 Des 2026: smart lock, smart home, dan IT support bulanan juga melayani seluruh
+Kalimantan Timur. Halaman yang isinya diubah sesudah 15 Des membawa tanggalnya sendiri (`updated`, dibaca build_kaltim_hw.infra_page()).
 Aturan isi: setiap fakta (merek, angka, klien, proses) harus sudah ada di repo. Sumber utama: pengadaan_data.py (produk),
 build_pengadaan.py (STEPS, JASA, FAQ), build_infra.py (DOS), build_kaltim_hw.py (STARLINK), portofolio_data.py (proyek, klien),
 build_area.py/regions.py (kantor, sektor klien), site_data.py (alamat, kontak). Tanpa harga. PT Adhi Karya hanya boleh disebut
@@ -13,10 +14,12 @@ BALIKPAPAN_OFFICE = 'Kantor pusat Balikpapan, Jl. Soekarno Hatta, Muara Rapak, B
 CONTACT = 'WhatsApp/telepon +62 851-9091-1170 · hello@altora.id'
 KALTIM_TEAM = 'Tim pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda.'
 ADHI = 'PT Adhi Karya termasuk klien pengadaan dan pemasangan perangkat kami.'
+REV_1612 = ('2026-12-16', '16 Desember 2026')   # revisi review Tahap 2 (keterangan bukti proyek, ringkasan, tautan Starlink kapal)
 
 PAGES = {
     # ── Rak server Samarinda ──
     '/rak-server-samarinda': dict(
+        updated=REV_1612,
         place='Samarinda', area='City', offices=('samarinda',), crumb='Rak server Samarinda',
         service_type='Pengadaan dan pemasangan rak server',
         title='Rak Server Samarinda: Pengadaan & Pemasangan | Altora',
@@ -58,7 +61,7 @@ PAGES = {
                 'Cabang Altora ada di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda. Di kota ini klien kami antara lain kantor kelurahan dan dinas, kampus, sekolah, klinik, perkantoran, dan UMKM.',
                 'Di Fakultas Farmasi Universitas Mulawarman, tim kami memasang lebih dari 50 kamera VIGI beserta jaringan dan perekamnya. ' + ADHI,
                 KALTIM_TEAM], ''),
-            ('proof', 'Contoh pekerjaan perangkat kami', 'Proyek nyata tim Altora. Nama klien tertera di setiap kartu.',
+            ('proof', 'Contoh pekerjaan perangkat kami', 'Proyek nyata tim Altora.',
              ['cctv-ai-farmasi-unmul', 'iot-monitoring-gudang'])],
         faq=[('Ukuran rak server apa yang cocok untuk kantor kecil?', 'Untuk switch, NVR, dan patch panel di kantor kecil atau ruang CCTV, rak dinding 4–15U biasanya cukup. Bila ada server rak dan UPS, kami sarankan rak berdiri. Ukuran pastinya kami hitung saat survei dari jumlah perangkat sekarang dan rencana penambahannya.'),
              ('Apa beda rak dinding dan rak berdiri?', 'Rak dinding dipasang ke tembok dengan dynabolt dan menahan beban hingga 60 kg (seri wallmount HaganeRack), cocok untuk perangkat jaringan kecil. Rak berdiri untuk ruang server, dengan beban hingga 800 kg pada Close Rack HaganeRack dan pilihan pintu kaca atau perforated.'),
@@ -76,6 +79,7 @@ PAGES = {
 
     # ── Rak server Balikpapan ──
     '/rak-server-balikpapan': dict(
+        updated=REV_1612,
         place='Balikpapan', area='City', offices=('balikpapan-utara',), crumb='Rak server Balikpapan',
         service_type='Pengadaan dan pemasangan rak server',
         title='Rak Server Balikpapan: Rak, PDU & Ruang Server | Altora',
@@ -116,7 +120,7 @@ PAGES = {
             ('office', 'Dilayani dari kantor pusat Balikpapan', [
                 'Kantor pusat Altora ada di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara 76125. Klien kami di Balikpapan antara lain perusahaan jasa migas, logistik, kontraktor, perkantoran, sekolah, dan klinik. ' + ADHI,
                 'Dari kantor ini kami juga melayani Penajam Paser Utara, Paser, dan IKN. ' + KALTIM_TEAM], ''),
-            ('proof', 'Contoh pekerjaan ruang server dan jaringan', 'Proyek nyata tim Altora. Nama klien tertera di setiap kartu.',
+            ('proof', 'Contoh pekerjaan ruang server dan jaringan', 'Proyek nyata tim Altora.',
              ['iot-monitoring-gudang', 'rm-payakumbuah'])],
         faq=[('Kapan perlu rak heavy duty?', 'Saat rak akan diisi perangkat besar atau berat. Heavy Duty Rack HaganeRack dan seri PRO Indorack (42–47U) menahan beban hingga 1.500 kg; seri PRO dilengkapi digital lock, PDU vertikal 12 outlet, 4 kipas, dan cable tray.'),
              ('Apakah bisa sekaligus mengadakan server?', 'Bisa. Server Lenovo ThinkSystem SR250, SR630, atau SR650 V3 (rak 1U atau 2U) bisa diadakan bersama rak dan UPS, lalu kami siapkan OS, akun, domain, dan backup-nya.'),
@@ -134,6 +138,7 @@ PAGES = {
 
     # ── Instalasi jaringan Samarinda ──
     '/jasa-instalasi-jaringan-samarinda': dict(
+        updated=REV_1612,
         place='Samarinda', area='City', offices=('samarinda',), crumb='Instalasi jaringan Samarinda',
         service_type='Instalasi jaringan LAN, Wi-Fi, dan fiber optik',
         title='Jasa Instalasi Jaringan Samarinda: LAN & Wi-Fi | Altora',
@@ -175,7 +180,7 @@ PAGES = {
                 'Tim berangkat dari cabang Altora di Jl. Dayak ASB, Bukuan, Kec. Palaran. Di Samarinda klien kami antara lain kantor kelurahan dan dinas, kampus, sekolah, klinik, perkantoran, dan UMKM. Di Fakultas Farmasi Universitas Mulawarman, tim kami memasang lebih dari 50 kamera VIGI beserta jaringan dan perekamnya langsung di lokasi.',
                 'Untuk lokasi di Palaran, Sambutan, atau Samarinda Utara yang belum terjangkau fiber, kit Starlink bisa menjadi jalur internet utama atau cadangan di router dual-WAN.',
                 ADHI + ' ' + KALTIM_TEAM], ''),
-            ('proof', 'Contoh pekerjaan jaringan kami', 'Proyek nyata tim Altora. Nama klien tertera di setiap kartu.',
+            ('proof', 'Contoh pekerjaan jaringan kami', 'Proyek nyata tim Altora.',
              ['rm-payakumbuah', 'cctv-ai-farmasi-unmul'])],
         faq=[('Apakah Wi-Fi tamu bisa dipisah dari jaringan kantor?', 'Bisa. Kami pisahkan jaringan dengan VLAN, misalnya tamu, kasir, CCTV, dan staf, sehingga tamu tidak bisa mengakses perangkat kantor.'),
              ('Bagaimana menyambung gedung lain tanpa menarik kabel?', 'Dengan wireless bridge 5 GHz antar gedung. Bila jaraknya jauh atau butuh jalur yang lebih stabil, kami tawarkan kabel fiber optik dengan pengujian OTDR.'),
@@ -193,6 +198,7 @@ PAGES = {
 
     # ── Instalasi jaringan Balikpapan ──
     '/jasa-instalasi-jaringan-balikpapan': dict(
+        updated=REV_1612,
         place='Balikpapan', area='City', offices=('balikpapan-utara',), crumb='Instalasi jaringan Balikpapan',
         service_type='Instalasi jaringan LAN, fiber optik, dan Wi-Fi',
         title='Jasa Instalasi Jaringan Balikpapan: LAN & Fiber | Altora',
@@ -233,7 +239,7 @@ PAGES = {
             ('office', 'Dari kantor pusat Balikpapan ke seluruh Kaltim', [
                 'Kantor pusat Altora ada di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara 76125. Klien kami di Balikpapan antara lain perusahaan jasa migas, logistik, kontraktor, perkantoran, sekolah, dan klinik.',
                 'Penajam Paser Utara, Paser, dan IKN juga kami layani dari kantor ini. ' + ADHI + ' ' + KALTIM_TEAM], ''),
-            ('proof', 'Contoh pekerjaan jaringan dan pemantauan', 'Proyek nyata tim Altora. Nama klien tertera di setiap kartu.',
+            ('proof', 'Contoh pekerjaan jaringan dan pemantauan', 'Proyek nyata tim Altora.',
              ['rm-payakumbuah', 'iot-monitoring-gudang'])],
         faq=[('Bisakah internet kantor tetap jalan saat fiber putus?', 'Bisa, dengan failover dual-WAN: router Mikrotik memakai dua jalur internet dan berpindah otomatis saat salah satunya putus. Kit Starlink bisa menjadi jalur kedua.'),
              ('Bagaimana menyambung gudang atau yard yang jauh dari kantor?', 'Dengan kabel fiber optik yang disambung fusion splicing dan diuji OTDR, atau dengan wireless bridge 5 GHz bila menarik kabel tidak memungkinkan.'),
@@ -310,6 +316,7 @@ PAGES = {
 
     # ── Starlink kapal & tongkang ──
     '/starlink-kapal-tongkang': dict(
+        updated=REV_1612,
         place='Kalimantan Timur', area='AdministrativeArea', offices=('balikpapan-utara', 'samarinda'), crumb='Starlink kapal & tongkang',
         service_type='Pengadaan dan pemasangan kit Starlink di kapal',
         title='Starlink Kapal & Tongkang: Kit & Pemasangan Kaltim | Altora',
@@ -332,7 +339,7 @@ PAGES = {
                 ('Laporan perjalanan menunggu kapal sandar', 'Tanpa koneksi di perjalanan, data operasional dan foto baru bisa dikirim saat kapal kembali ke dermaga.'),
                 ('Awak dan kantor sulit terhubung', 'Koordinasi dengan kantor dan kabar ke keluarga bergantung pada sinyal yang tidak menentu.'),
                 ('Internet harus ikut bergerak', 'Kapal berpindah rute, sehingga koneksinya tidak bisa bergantung pada satu lokasi.')]),
-            ('products', 'Kit Starlink yang cocok untuk kapal', 'Tipe pastinya kami tentukan setelah melihat kapalnya. Semua kit ada di katalog pengadaan.',
+            ('products', 'Kit Starlink yang cocok untuk kapal', 'Tipe pastinya kami tentukan setelah melihat kapalnya.',
              ['starlink-mini', 'starlink-performance-2', 'starlink-performance-3']),
             ('dos', 'Pemasangan Starlink di kapal', '', [
                 ('Survei di kapal', 'Kami cek titik antena yang bebas halangan ke langit, jalur kabel ke ruang kemudi atau kabin, dan sumber daya kapal.'),
@@ -352,7 +359,7 @@ PAGES = {
                 'Kami pernah memasang GPS tracker untuk armada logistik tambang di Kalimantan Timur dan radio marine VHF untuk komunikasi transportasi perairan di Sungai Mahakam.'],
              'Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit Starlink dan pemasangannya, khusus wilayah Kalimantan Timur. '
              'Paket dan pemakaian saat berlayar mengikuti ketentuan Starlink yang berlaku saat pemesanan. Starlink adalah merek dagang SpaceX.'),
-            ('proof', 'Pekerjaan kami di kapal', 'Proyek nyata tim Altora di perairan Mahakam.', ['fleet-radio-kapal'])],
+            ('proof', 'Pekerjaan kami di kapal', 'Proyek nyata tim Altora.', ['fleet-radio-kapal'])],
         faq=[('Kit Starlink mana yang cocok untuk kapal?', 'Starlink Mini ringkas dan memakai daya DC, cocok untuk kapal dan pemakaian berpindah. Performance Gen 2 untuk instalasi permanen dengan wedge mount. Performance Gen 3 untuk kondisi berat: angin kencang, panas, getaran, dan pemakaian sambil bergerak. Tipe pastinya kami tentukan setelah melihat kapalnya.'),
              ('Apakah Starlink bisa dipakai saat kapal berlayar di Sungai Mahakam?', 'Starlink Performance (Gen 3) dirancang untuk pemakaian sambil bergerak. Paket dan ketentuan pemakaian saat berlayar mengikuti aturan Starlink yang berlaku saat pemesanan; kami bahas saat konsultasi.'),
              ('Dari mana listrik untuk Starlink di kapal?', 'Kit Mini memakai daya DC dan bisa diambil dari aki kapal. Untuk kit lain, kebutuhan dayanya kami hitung dari sumber listrik kapal saat survei.'),
@@ -361,7 +368,7 @@ PAGES = {
              ('Apakah Altora mitra resmi Starlink untuk pemasangan di kapal?', 'Tidak. Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit, survei di kapal, dudukan, kabel, daya, dan Wi-Fi. Aktivasi dan pilihan langganan kami bahas saat konsultasi. Starlink adalah merek dagang SpaceX.'),
              ('Apakah tim Altora juga memasang perangkat lain di kapal?', 'Ya. Kami pernah memasang dan menguji radio marine VHF untuk komunikasi transportasi perairan di Sungai Mahakam.'),
              ('Berapa harga Starlink untuk kapal?', 'Kami tidak memasang daftar harga karena kit, dudukan, kabel, dan daya berbeda di setiap kapal. Paketnya mengikuti ketentuan Starlink yang berlaku saat pemesanan. Kirim data kapal lewat WhatsApp; kami balas dengan penawaran tertulis.')],
-        links=[('/jual-starlink-samarinda', 'Kit Starlink Samarinda'), ('/jual-starlink-balikpapan', 'Kit Starlink Balikpapan'),
+        links=[('/jual-starlink-samarinda', 'Jasa pasang Starlink Samarinda'), ('/jual-starlink-balikpapan', 'Jasa pasang Starlink Balikpapan'),
                ('/pengadaan#starlink', 'Katalog kit Starlink'), ('/infrastruktur-hardware-kaltim', 'Starlink untuk lokasi terpencil (Kaltim)'),
                ('/portofolio/fleet-radio-kapal', 'Proyek GPS armada & radio kapal'), ('/blog/integrasi-erp-logistik-maritim-kaltim', 'ERP logistik maritim & tongkang'),
                ('/jasa-instalasi-jaringan-balikpapan', 'Instalasi jaringan Balikpapan')],

@@ -2,7 +2,7 @@
 import re, html, pathlib, sys
 from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_area import shell, SITE, WA
+from build_area import shell, SITE, WA, update_sitemap
 from build_trust import STATS
 from build_makna import makna_html, CSS_LINK as MAKNA_CSS
 from site_data import OFFICES, ORG_ID, SITE as _SITE, one_line, maps_link, org_full, office_node, map_html, HOME_FAQ, ORG_FAQ, person_node
@@ -97,7 +97,7 @@ def build():
 {makna_html()}
 <section class="ab-sec ab-facts-sec" id="profil"><div class="ct-wrap ab-facts"><div><p class="eyebrow eyebrow-purple">Profil singkat</p><h2>Tentang Altora Indonesia</h2></div>
 <div class="ab-facts-text"><p>Altora Indonesia (Altora) adalah software house yang berkantor pusat di Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur. Altora berdiri di Samarinda pada 2019 dan memiliki kantor cabang di Samarinda (Jl. Dayak ASB, Bukuan, Kecamatan Palaran) dan di Bekasi (Kaliabang Tengah, Bekasi Utara, Jawa Barat).</p>
-<p>Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat seperti CCTV, jaringan, server rack, GPS tracker, dan kit Starlink untuk perusahaan dan instansi di Kalimantan Timur. Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan dilayani khusus di Samarinda.</p>
+<p>Altora membuat software custom, aplikasi web dan mobile, website, SEO, AI, dan IoT, serta menyediakan pengadaan dan pemasangan perangkat seperti CCTV, jaringan, server rack, GPS tracker, dan kit Starlink untuk perusahaan dan instansi di Kalimantan Timur. Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan juga dilayani di seluruh Kalimantan Timur.</p>
 <p>Selama lebih dari 6 tahun, Altora telah menyelesaikan lebih dari 50 proyek bersama 13 ahli in-house. Klien Altora antara lain Pemerintah Kota Samarinda, Universitas Mulawarman, Institut Teknologi Kalimantan, STT Migas Balikpapan, dan Diskominfosandi Kabupaten Barito Utara.</p>
 <p>Kontak: telepon/WhatsApp +62 851-9091-1170, email hello@altora.id, situs <a href="/">altora.id</a>. Halaman kota: <a href="/software-house-samarinda">software house Samarinda</a>, <a href="/software-house-balikpapan">software house Balikpapan</a>, dan <a href="/software-house-kalimantan-timur">software house Kalimantan Timur</a>.</p>
 <p><b>Diliput media.</b> Pendiri Altora, Richard Chandra Tjiang, menjadi pembicara talkshow &ldquo;Agentic Employee&rdquo; di IDE.IND Samarinda yang diliput sejumlah media. <a href="/liputan">Lihat liputan media</a>.</p></div></div></section>
@@ -130,6 +130,7 @@ def build():
 
 if __name__ == '__main__':
     (root / 'about.html').write_text(build(), encoding='utf-8')
+    update_sitemap(['/about'], lastmod='2026-12-16')   # wilayah layanan perangkat: seluruh Kaltim (keputusan pemilik 16 Des 2026)
     # peta kantor pusat juga di /contact (halaman tulisan tangan; disisipkan di antara penanda)
     c = root / 'contact.html'; t = c.read_text(encoding='utf-8')
     block = f'<!-- peta:start -->{map_html()}<!-- peta:end -->'

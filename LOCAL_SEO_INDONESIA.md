@@ -21,8 +21,19 @@ adalah kode, bukan dokumen ini: `scripts/regions_nasional.py` (`is_indexed`, `KA
 - Jangan mengubah status indeks halaman kota mana pun tanpa keputusan pemilik.
 - Tim pemasangan perangkat untuk **CCTV, rak server, dan jaringan** sekarang melayani **seluruh Kalimantan Timur** dari kantor
   pusat Balikpapan dan cabang Samarinda. Catatan lama (8 Nov 2026, `scripts/hw_redirects.py`) bahwa layanan perangkat hanya
-  Samarinda tidak berlaku lagi untuk ketiganya. **Smart lock, smart home, dan IT support bulanan tetap khusus Samarinda.**
+  Samarinda tidak berlaku lagi untuk ketiganya.
 - PT Adhi Karya boleh disebut sebagai klien pengadaan dan pemasangan perangkat, tanpa rincian pekerjaan, lokasi, atau angka.
+
+## Keputusan pemilik (16 Desember 2026)
+- **Semua layanan perangkat dan pemasangan melayani seluruh Kalimantan Timur** dari kantor pusat Balikpapan dan cabang Samarinda:
+  CCTV untuk rumah dan toko, CCTV untuk perusahaan/proyek/instansi, smart lock, smart home, IT support bulanan, rak server,
+  jaringan, dan Starlink (kit Starlink sejak awal khusus Kaltim). Catatan lama "khusus/hanya Samarinda" atau "Samarinda dan
+  sekitarnya" untuk layanan ini tidak berlaku lagi dan sudah diganti di generator dan halaman.
+- **Tidak ada halaman kota baru** untuk smart lock, smart home, dan IT support bulanan. URL kota lama (`/it-support-<kota>`,
+  `/jual-smartlock-<kota>`, `/jasa-pasang-cctv-<kota>` tanpa halaman, dst.) **tetap dialihkan 301** (`scripts/hw_redirects.py`,
+  `_redirects` tidak diubah) karena halamannya memang tidak ada; tujuannya (`/services/...`, `/pengadaan`) kini mencakup seluruh Kaltim.
+- Judul/H1 halaman layanan yang memakai "Samarinda" sebagai kata kunci (mis. H1 `/services/smart-lock`, `/services/it-support`)
+  sengaja tidak diubah; isi, deskripsi meta, dan schema `areaServed` sudah menyatakan seluruh Kalimantan Timur.
 
 ## Keluarga halaman kota dan generatornya
 | Pola URL | Generator | Cakupan |
@@ -34,8 +45,8 @@ adalah kode, bukan dokumen ini: `scripts/regions_nasional.py` (`is_indexed`, `KA
 | `/rak-server-samarinda`, `/rak-server-balikpapan` | `scripts/build_kaltim_hw.py` (`infra_page()`, isi di `scripts/infra_kota_data.py`) | melayani seluruh Kaltim; URL lama kota lain dialihkan 301 ke `/pengadaan` (blok `infra-kota` di `_redirects`) |
 | `/jasa-instalasi-jaringan-samarinda`, `/jasa-instalasi-jaringan-balikpapan` | sama dengan di atas | melayani seluruh Kaltim; URL lama kota lain dialihkan 301 ke `/pengadaan` (blok `infra-kota`) |
 | `/starlink-kapal-tongkang` | sama dengan di atas | kit Starlink khusus Kalimantan Timur; Altora bukan mitra resmi Starlink |
-| `/jual-cctv-samarinda`, `/jual-smartlock-samarinda`, `/cctv-tenaga-surya-samarinda` | `scripts/build_produk_kota.py` | halaman baru dibuat untuk Samarinda (smart lock memang khusus Samarinda); kota lain dialihkan 301 (`scripts/hw_redirects.py`) |
-| `/it-support-samarinda` | `scripts/build_area.py` | khusus Samarinda; kota lain dialihkan 301 ke `/services/it-support` |
+| `/jual-cctv-samarinda`, `/jual-smartlock-samarinda`, `/cctv-tenaga-surya-samarinda` | `scripts/build_produk_kota.py` | halaman baru dibuat untuk Samarinda; layanannya melayani seluruh Kaltim (16 Des 2026), kota lain tanpa halaman dialihkan 301 (`scripts/hw_redirects.py`) |
+| `/it-support-samarinda` | `scripts/build_area.py` | halaman kota hanya untuk Samarinda; IT support bulanan melayani seluruh Kaltim (16 Des 2026), kota lain dialihkan 301 ke `/services/it-support` |
 | `/area-layanan` | `scripts/build_area.py` | hub semua kota |
 
 Halaman yang butuh teknisi di lokasi (CCTV, Starlink, IT support, perangkat) hanya dibuat untuk kota yang dijangkau tim

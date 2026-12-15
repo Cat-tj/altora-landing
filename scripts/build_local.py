@@ -32,7 +32,9 @@ SERVICES = [
     ('/services/website-seo', 'Website', 'Company profile, website instansi, dan landing page yang cepat dan mudah diperbarui.'),
     ('/services/seo', 'SEO', 'Audit, perbaikan on-page, dan SEO lokal supaya mudah ditemukan di Google.'),
 ]
-# Daftar layanan lengkap untuk halaman kota utama. 'home' = layanan perangkat rumahan/kantor kecil, khusus Samarinda.
+# Daftar layanan lengkap untuk halaman kota utama. 'home' = pasang CCTV, smart lock & smart home, dan IT support bulanan: sejak 16 Des 2026
+# (keputusan pemilik) melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda, jadi tampil di semua halaman
+# kota utama Kaltim (HOME_CITIES). Sebelumnya khusus Samarinda.
 SERVICES_FULL = [
     ('/services/software-custom', 'Software custom', 'Sistem internal, approval, ERP ringan, dan integrasi mengikuti proses Anda.', ''),
     ('/services/web-custom', 'Aplikasi web', 'Portal, dashboard, dan aplikasi berbasis browser yang dibangun dari nol.', ''),
@@ -47,6 +49,7 @@ SERVICES_FULL = [
     ('/services/smart-lock', 'Smart lock & smart home', 'Kunci pintu digital, akses tamu, dan perangkat rumah pintar.', 'home'),
     ('/services/it-support', 'IT support bulanan', 'Komputer, jaringan, server, dan backup untuk kantor.', 'home'),
 ]
+HOME_CITIES = {'Samarinda', 'Balikpapan', 'Kalimantan Timur'}   # halaman kota utama yang dijangkau tim lapangan Kaltim
 HERO = '/assets/img/apps/office-board.webp'
 HERO_ALT = 'Tampilan Altora Office, aplikasi manajemen proyek buatan Altora Indonesia'
 STATS = [(FACTS['since'], 'berdiri di Samarinda'), (FACTS['projects'], 'proyek terdeliver'), (FACTS['team'], 'ahli in-house'), (str(len(OFFICES)), 'kantor: Balikpapan, Samarinda, Bekasi')]
@@ -147,7 +150,7 @@ CITIES = [
                'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Pemerintah Kota Samarinda termasuk klien kami.'),
               ('Selain software, apakah Altora juga memasang CCTV dan perangkat?',
                'Ya. Untuk perusahaan dan instansi di Kalimantan Timur kami menyediakan pengadaan dan pemasangan perangkat (CCTV, jaringan, server rack, GPS tracker, dan kit Starlink). '
-               'Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus kami layani di Samarinda.')],
+               'Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan juga kami layani di Samarinda dan seluruh Kalimantan Timur.')],
          nearby=[('/software-house-balikpapan', 'Software house Balikpapan'), ('/software-house-kalimantan-timur', 'Software house Kalimantan Timur'),
                  ('/software-house-kutai-kartanegara', 'Software house Kutai Kartanegara'), ('/software-house-bontang', 'Software house Bontang'),
                  ('/blog/cara-memilih-software-house-samarinda-balikpapan', 'Cara memilih software house'), ('/portofolio', 'Semua portofolio')]),
@@ -239,6 +242,7 @@ CITIES = [
          visit=('Dari Samarinda dan Balikpapan kami melayani Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN Nusantara. '
                 'Diskusi dan pelatihan dijadwalkan bersama; pengerjaan software berjalan dengan demo berkala.'),
          directions='Kantor pusat di Balikpapan Utara; cabang di Samarinda. Kabari kami lewat WhatsApp sebelum berkunjung.',
+         updated=UPDATED,   # layanan perangkat seluruh Kaltim + FAQ proyek GPS/radio (16 Des 2026)
          faq=[('Apa software house di Kalimantan Timur yang punya kantor sendiri?',
                'Altora Indonesia: kantor pusat di Balikpapan Utara (Jl. Soekarno Hatta, Muara Rapak), dan cabang di Jl. Dayak ASB, Bukuan, Kec. Palaran, Samarinda. Beroperasi sejak 2019.'),
               ('Kota mana saja yang dilayani?',
@@ -246,7 +250,7 @@ CITIES = [
                'dilayani dari kantor terdekat. Untuk software, kami juga melayani klien di seluruh Indonesia secara jarak jauh.'),
               ('Apa contoh proyek Altora di Kalimantan Timur?',
                'Fleet management armada hauling tambang, deteksi APD berbasis AI untuk PT Multi Harapan Utama, HRIS mobile untuk Bukit Baiduri Energi, absensi pengenalan wajah untuk '
-               'Universitas Mulawarman, sensor lahan sawit, serta GPS armada dan radio VHF untuk logistik di Sungai Mahakam.'),
+               'Universitas Mulawarman, sensor lahan sawit, serta GPS tracker untuk armada logistik tambang dan radio marine VHF untuk transportasi perairan di Sungai Mahakam.'),
               ('Apakah aplikasinya bisa dipakai di lokasi yang sinyalnya lemah?',
                'Bisa. Aplikasi dapat dirancang menyimpan data sementara di perangkat lalu mengirimnya saat sinyal tersedia.'),
               PRICE_QA('Kalimantan Timur'), SUPPORT_QA,
@@ -270,10 +274,10 @@ def proof_html(c):
 
 
 def services_full_html(c):
-    items = [x for x in SERVICES_FULL if not x[3] or c['city'] == 'Samarinda']
+    items = [x for x in SERVICES_FULL if not x[3] or c['city'] in HOME_CITIES]
     svcs = ''.join(f'<a class="lc-svc" href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for u, t, d, _ in items)
-    note = ('' if c['city'] == 'Samarinda' else
-            '<p class="lc-note">Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus kami layani di Samarinda.</p>')
+    note = ('' if c['city'] in HOME_CITIES else
+            '<p class="lc-note">Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan kami layani di seluruh Kalimantan Timur.</p>')
     return (f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Layanan software house kami</h2>'
             '<p>Bisa diambil satu per satu atau digabung dalam satu proyek.</p></div>'
             f'<div class="lc-svcs">{svcs}</div>{note}</div></section>')
@@ -414,7 +418,7 @@ def page(c):
         local_offices = [OFFICE[k] for k in c['offices']]
     else:
         local_offices = [o for o in OFFICES if not c.get('remote') and o['city'] == c['city']]
-    svc_items = ([(u, t) for u, t, _, h in SERVICES_FULL if not h or c['city'] == 'Samarinda'] if c.get('rich')
+    svc_items = ([(u, t) for u, t, _, h in SERVICES_FULL if not h or c['city'] in HOME_CITIES] if c.get('rich')
                  else [(u, t) for u, t, _ in (SERVICES[:2] if c.get('remote') else SERVICES)])
     crumbs = ([('Beranda', '/'), ('Area layanan', '/area-layanan'), (c['city'], url)] if c.get('rich') else [('Beranda', '/'), (c['h1'], url)])
     ld = {'@context': 'https://schema.org', '@graph': [org()] + [office_node(o) for o in local_offices] + [

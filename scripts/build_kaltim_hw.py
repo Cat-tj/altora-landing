@@ -283,6 +283,7 @@ def cctv_page(k):
 
 # ── Halaman perangkat yang ditulis tangan (SEO Tahap 2a): rak server, instalasi jaringan, CCTV Balikpapan, Starlink kapal ──
 INFRA_DATE, INFRA_DATE_ID = '2026-12-15', '15 Desember 2026'   # tanggal isi halaman ini (dan perubahan halaman CCTV perusahaan) terakhir diubah
+# Halaman yang isinya diubah lagi sesudahnya membawa tanggalnya sendiri: infra_kota_data.PAGES[url]['updated'] (mis. revisi 16 Des 2026).
 OFFICE_KEY = {o['key']: o for o in OFFICES}
 PG_ITEM = {it[0]: it for cat in PG.values() for _, items in cat for it in items}
 
@@ -330,16 +331,23 @@ def infra_section(sec, where):
     raise ValueError(kind)
 
 
+def summary_head(crumb):
+    """Judul 'Ringkasan: ...' memakai huruf kecil di awal (sentence case, sama dengan halaman kota Tahap 2b), kecuali nama
+    diri/singkatan di awal: 'Rak server Samarinda' -> 'rak server Samarinda', 'Starlink kapal & tongkang' dan 'CCTV Balikpapan' tetap."""
+    return crumb if crumb.startswith(('Starlink', 'CCTV')) else crumb[:1].lower() + crumb[1:]
+
+
 def infra_page(url):
     """Halaman perangkat dari infra_kota_data.PAGES. Kerangka (hero, ringkasan, FAQ, lihat juga, CTA) sama dengan common();
     schema: Organization, kantor (ProfessionalService), WebPage, Service, BreadcrumbList, FAQPage untuk FAQ yang terlihat."""
     d = INFRA[url]
+    mod, mod_id = d.get('updated', (INFRA_DATE, INFRA_DATE_ID))
     offices = [OFFICE_KEY[k] for k in d['offices']]
     place, faq = d['place'], d['faq']
     where = f'di {place}' if d['area'] == 'City' else 'butuh untuk kapal/tongkang di Kalimantan Timur'
     ld = {'@context': 'https://schema.org', '@graph': [org()] + [office_node(o) for o in offices] + [
         {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': d['title'], 'description': d['desc'], 'inLanguage': 'id-ID',
-         'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': INFRA_DATE},
+         'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': mod},
         {'@type': 'Service', '@id': SITE + url + '#layanan', 'name': d['h1'], 'description': d['desc'], 'url': SITE + url, 'serviceType': d['service_type'],
          'areaServed': {'@type': d['area'], 'name': place},
          'provider': {'@id': office_id(offices[0]) if len(offices) == 1 else ORG_ID}},
@@ -350,8 +358,8 @@ def infra_page(url):
         faq_ld(faq)]}
     wa = WA + quote(d['msg'])
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in d['facts'])
-    facts = (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts"><h2>Ringkasan: {e(d["crumb"])}</h2><dl>{dl}</dl>'
-             f'<p class="lc-note">Diperbarui <time datetime="{INFRA_DATE}">{INFRA_DATE_ID}</time>.</p></div></div></section>')
+    facts = (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts"><h2>Ringkasan: {e(summary_head(d["crumb"]))}</h2><dl>{dl}</dl>'
+             f'<p class="lc-note">Diperbarui <time datetime="{mod}">{mod_id}</time>.</p></div></div></section>')
     sections = '\n'.join(infra_section(sec, where) for sec in d['sections'])
     faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     rel = ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in d['links'])
@@ -417,6 +425,9 @@ if __name__ == '__main__':
         if url not in infra:
             url, page = infra_page(url); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); infra.append(url)
     update_sitemap(infra, lastmod=INFRA_DATE)
+    for url in INFRA:   # halaman yang isinya diubah lagi sesudah 15 Des 2026
+        if INFRA[url].get('updated'):
+            update_sitemap([url], lastmod=INFRA[url]['updated'][0])
     n = write_redirects()
     m = write_infra_redirects()
     print(f'perangkat Kaltim: {len(urls) + len(infra)} halaman, {n} alihan starlink luar Kaltim, {m} alihan rak/jaringan lama')

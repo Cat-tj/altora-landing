@@ -53,7 +53,9 @@ def is_nasional(ckey):
 
 # Templat area layanan perangkat (CCTV, IT support) hanya dibuat untuk Samarinda. Sejak 15 Des 2026 (keputusan pemilik) tim pemasangan
 # CCTV, rak server, dan jaringan melayani seluruh Kaltim; halaman CCTV kota lain dibuat build_kaltim_hw.py (CCTV_PERUSAHAAN di bawah),
-# halaman rak & jaringan oleh build_kaltim_hw.infra_page(). IT support bulanan tetap khusus Samarinda.
+# halaman rak & jaringan oleh build_kaltim_hw.infra_page(). Sejak 16 Des 2026 (keputusan pemilik) IT support bulanan, smart lock, dan
+# smart home juga melayani seluruh Kaltim, tetapi halaman kotanya tetap hanya Samarinda; URL kota lain tetap dialihkan 301 ke halaman
+# layanan (hw_redirects.py) karena halamannya tidak ada, dan halaman layanan itu kini mencakup seluruh Kaltim.
 HW_ONLY = {'cctv': ('samarinda',), 'itsupport': ('samarinda',)}
 # Tautan dari /jasa-pasang-cctv-samarinda ke halaman perangkat terkait (Tahap 2a)
 CCTV_RELATED = {'samarinda': [('/jasa-pasang-cctv-balikpapan', 'Pasang CCTV Balikpapan'), ('/rak-server-samarinda', 'Rak server Samarinda'),
@@ -328,7 +330,7 @@ def hub(built):
         rows += (f'<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>{e(cdat["name"])}</h2><p>{e(cdat["base"])}</p></div>'
                  f'<div class="lc-svcs"><a class="lc-svc" href="/software-house-{ckey}"><b>Software house {e(cdat["name"])}</b></a>{links}</div></div></section>')
     body = ('<main class="ct-page svd-page lc-page"><section class="svd-hero"><div class="ct-wrap"><p class="eyebrow eyebrow-purple">Area layanan</p>'
-            '<h1>Area layanan Altora di Kalimantan Timur</h1><p class="ct-lead">Kantor pusat di Balikpapan Utara, cabang Samarinda, dan cabang Bekasi untuk Jabodetabek. Dari Kaltim kami melayani seluruh Kalimantan Timur, termasuk Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN Nusantara. Tim pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda.</p>'
+            '<h1>Area layanan Altora di Kalimantan Timur</h1><p class="ct-lead">Kantor pusat di Balikpapan Utara, cabang Samarinda, dan cabang Bekasi untuk Jabodetabek. Dari Kaltim kami melayani seluruh Kalimantan Timur, termasuk Bontang, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, dan IKN Nusantara. Tim lapangan kami melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda: pemasangan CCTV, rak server, jaringan, smart lock, dan smart home, serta IT support bulanan.</p>'
             '<div class="svd-related"><b>Mulai dari</b><a href="/software-house-samarinda">Software house Samarinda</a><a href="/software-house-balikpapan">Software house Balikpapan</a><a href="/software-house-kalimantan-timur">Software house Kalimantan Timur</a></div></div></section>'
             + rows +
             '<section class="svd-sec" id="kalimantan"><div class="ct-wrap"><div class="pd-block-head"><h2>Kalimantan lainnya</h2>'
@@ -372,6 +374,7 @@ if __name__ == '__main__':
     (root / 'area-layanan.html').write_text(hub(built), encoding='utf-8')
     update_sitemap([u for ck, u, _ in built if is_indexed(ck)] + ['/area-layanan'],
                    drop=[u for ck, u, _ in built if not is_indexed(ck)], lastmod='2026-11-18')
-    update_sitemap(['/area-layanan', '/jasa-pasang-cctv-samarinda'], lastmod='2026-12-15')   # isi diubah 15 Des 2026 (SEO Tahap 2a)
+    update_sitemap(['/jasa-pasang-cctv-samarinda'], lastmod='2026-12-15')   # isi diubah 15 Des 2026 (SEO Tahap 2a)
+    update_sitemap(['/area-layanan'], lastmod='2026-12-16')   # 15 Des 2026 (Tahap 2a) + 16 Des 2026 (wilayah layanan perangkat: seluruh Kaltim)
     update_sitemap(['/' + fmt(SERVICES[sk]['slug'], dict(CITIES[ck], key=ck)) for sk, ck in LOCAL], lastmod=UPDATED[0])   # isi khusus kota
     print('area:', len(built), 'halaman +', '/area-layanan')

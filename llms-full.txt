@@ -28,7 +28,7 @@ Altora Indonesia (Altora) is a software house founded in Samarinda, East Kaliman
 - Kit Starlink dan pemasangannya, khusus wilayah Kalimantan Timur. Altora bukan mitra resmi Starlink. Halaman per kota: https://altora.id/jual-starlink-samarinda, https://altora.id/jual-starlink-balikpapan, https://altora.id/jual-starlink-bontang (juga Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, IKN)
 - Pemasangan CCTV, rak server, dan jaringan untuk seluruh Kalimantan Timur, dari kantor pusat Balikpapan dan cabang Samarinda: https://altora.id/jasa-pasang-cctv-balikpapan, https://altora.id/jasa-pasang-cctv-samarinda, https://altora.id/rak-server-balikpapan, https://altora.id/rak-server-samarinda, https://altora.id/jasa-instalasi-jaringan-balikpapan, https://altora.id/jasa-instalasi-jaringan-samarinda
 - Starlink untuk kapal dan tongkang (Sungai Mahakam, Teluk Balikpapan), khusus Kalimantan Timur: https://altora.id/starlink-kapal-tongkang
-- Khusus Samarinda: pasang CCTV rumahan, smart lock, smart home, IT support bulanan
+- Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan untuk seluruh Kalimantan Timur, dari kantor pusat Balikpapan dan cabang Samarinda: https://altora.id/services/cctv, https://altora.id/services/smart-lock, https://altora.id/services/smart-home, https://altora.id/services/it-support
 - Tanpa daftar harga publik; penawaran tertulis lewat WhatsApp
 
 ## Area layanan
@@ -262,8 +262,11 @@ Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh
 - Jasa Pembuatan Aplikasi Bekasi: Software Custom: https://altora.id/jasa-pembuatan-aplikasi-bekasi
 - Jasa SEO Bekasi: Audit, On-Page & SEO Lokal: https://altora.id/jasa-seo-bekasi
 - Jasa Pasang CCTV Balikpapan untuk Kantor & Gudang: https://altora.id/jasa-pasang-cctv-balikpapan
+- Rak Server Samarinda: Pengadaan & Pemasangan: https://altora.id/rak-server-samarinda
+- Rak Server Balikpapan: Rak, PDU & Ruang Server: https://altora.id/rak-server-balikpapan
 - Jasa Instalasi Jaringan Samarinda: LAN & Wi-Fi: https://altora.id/jasa-instalasi-jaringan-samarinda
 - Jasa Instalasi Jaringan Balikpapan: LAN & Fiber: https://altora.id/jasa-instalasi-jaringan-balikpapan
+- Starlink Kapal & Tongkang: Kit & Pemasangan Kaltim: https://altora.id/starlink-kapal-tongkang
 
 ## Aplikasi buatan Altora
 - Aplikasi Buatan Altora: https://altora.id/aplikasi

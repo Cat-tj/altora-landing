@@ -97,7 +97,7 @@ AREA[('aplikasi', 'samarinda')] = dict(
            ('Yang Anda terima', 'Aplikasi yang sudah diuji pengguna, pelatihan, dokumentasi, kode sumber sesuai kontrak, dan berita acara serah terima'),
            ('Biaya', 'Tanpa daftar harga; penawaran tertulis setelah lingkup jelas. Diskusi awal gratis')],
     proof_note='Absensi pengenalan wajah untuk Universitas Mulawarman dan sistem antrian untuk klinik swasta di Samarinda, ditambah HRIS mobile '
-               'untuk Bukit Baiduri Energi. Nama klien tertera di setiap kartu.',
+               'untuk Bukit Baiduri Energi.',
     sections=[
         list_sec('Aplikasi custom, software jadi, atau cukup website?',
                  'Tidak semua kebutuhan harus dibuat dari nol. Ini cara kami menilainya bersama Anda.',
@@ -162,7 +162,7 @@ AREA[('aplikasi', 'balikpapan')] = dict(
            ('Yang Anda terima', 'Aplikasi yang sudah diuji di lapangan, pelatihan, dokumentasi, kode sumber sesuai kontrak, dan berita acara'),
            ('Biaya', 'Tanpa daftar harga; penawaran tertulis setelah lingkup jelas')],
     proof_note='Monitoring rute armada untuk operator logistik di Balikpapan, HRIS mobile untuk Bukit Baiduri Energi, dan fleet management armada hauling '
-               'untuk kontraktor tambang di Kalimantan Timur. Nama klien tertera di setiap kartu.',
+               'untuk kontraktor tambang di Kalimantan Timur.',
     sections=[
         list_sec('Aplikasi mobile, web, atau software jadi?',
                  'Pilihannya bergantung pada dari mana data datang dan siapa yang memakainya.',
@@ -225,7 +225,7 @@ AREA[('website', 'samarinda')] = dict(
         list_sec('Company profile, website instansi, atau aplikasi?', '',
                  [('Company profile', 'Untuk usaha yang ingin dikenal dan dihubungi: layanan, portofolio, dan kontak dijelaskan dengan jelas.'),
                   ('Website instansi atau kampus', 'Untuk berita, layanan publik, dan dokumen yang mudah dicari warga. Bila penulisnya banyak, isi bisa melewati alur '
-                                                   'tulis, tinjau, lalu terbitkan, seperti di website FEB Unmul.'),
+                                                   'editorial di CMS, seperti di website FEB Unmul.'),
                   ('Landing page', 'Satu halaman fokus untuk promosi atau layanan tertentu. Untuk FEB dan Farmasi Unmul kami juga membuat landing page kedua fakultas.'),
                   ('Aplikasi', 'Bila pengguna perlu login, mengajukan, atau memproses data, misalnya sistem surat-menyurat kampus. '
                                'Lihat [jasa pembuatan aplikasi Samarinda](/jasa-pembuatan-aplikasi-samarinda).')]),
@@ -248,7 +248,7 @@ AREA[('website', 'samarinda')] = dict(
           'Website dan sistem informasi Fakultas Ekonomi dan Bisnis Universitas Mulawarman (2024) serta website resmi Fakultas Farmasi Universitas Mulawarman (2023). '
           'Pada 2025 kami juga membuat landing page untuk kedua fakultas tersebut.'),
          ('Apakah staf kami bisa menulis berita dan pengumuman sendiri?',
-          'Bisa. Website dilengkapi CMS, dan bila penulisnya banyak, isi bisa melewati alur tulis, tinjau, lalu terbitkan, seperti di website FEB Unmul. '
+          'Bisa. Website dilengkapi CMS, dan bila penulisnya banyak, isi bisa melewati alur editorial di CMS, seperti di website FEB Unmul. '
           'Pengelola isi kami latih saat serah terima.'),
          ('Bisakah website dan aplikasi dikerjakan sekaligus?',
           'Bisa. Untuk dua fakultas Universitas Mulawarman, kami memperbarui sistem surat-menyurat dan administrasi internal sekaligus membuat landing page kedua fakultas.'),
@@ -341,7 +341,7 @@ STARLINK_LOCAL['samarinda'] = dict(
                    ('Performance untuk pemasangan permanen', 'Gen 2 dipasang permanen dengan wedge mount; Gen 3 dibuat untuk angin kencang, panas, getaran, '
                                                              'dan pemakaian sambil bergerak.'),
                    ('Dudukan, kabel, dan daya kapal', 'Dudukan permanen, kabel yang dirapikan, dan daya dari aki kapal, lalu Wi-Fi diatur dan koneksi diuji bersama Anda.')],
-                  note='Pekerjaan terkait yang sudah kami kerjakan: pemasangan GPS tracker armada dan radio marine VHF untuk transportasi perairan di Sungai Mahakam, '
+                  note='Pekerjaan terkait yang sudah kami kerjakan: pemasangan GPS tracker untuk armada logistik tambang di Kalimantan Timur dan radio marine VHF untuk transportasi perairan di Sungai Mahakam, '
                        'termasuk uji sinyal dan serah terima ke tim operasional ([lihat proyeknya](/portofolio/fleet-radio-kapal)). '
                        'Untuk armada kapal dan tongkang, lihat juga [Starlink kapal dan tongkang](/starlink-kapal-tongkang).',
                   sec_id='kapal'),
@@ -368,7 +368,7 @@ STARLINK_LOCAL['samarinda'] = dict(
           'pernah mempercayakan pengadaan hardware dan komputer untuk 9 kelurahan kepada kami.')],
     links=[('/jasa-pembuatan-aplikasi-samarinda', 'Jasa pembuatan aplikasi Samarinda'), ('/jasa-pembuatan-website-samarinda', 'Jasa pembuatan website Samarinda'),
            ('/jasa-instalasi-jaringan-samarinda', 'Jasa instalasi jaringan Samarinda'), ('/rak-server-samarinda', 'Rak server Samarinda'),
-           ('/portofolio/fleet-radio-kapal', 'Proyek GPS dan radio kapal Mahakam'), ('/area-layanan', 'Area layanan')],
+           ('/portofolio/fleet-radio-kapal', 'Proyek GPS armada & radio kapal'), ('/area-layanan', 'Area layanan')],
 )
 
 STARLINK_LOCAL['balikpapan'] = dict(

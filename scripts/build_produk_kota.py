@@ -169,7 +169,7 @@ def page(pkey, ckey):
 <section class="svd-sec" id="produk"><div class="ct-wrap"><div class="pd-block-head"><h2>Produk yang tersedia di {e(c["name"])}</h2><p>Tanyakan ketersediaan lewat WhatsApp; detail dan penawaran kami kirim lewat chat.</p></div>
 <div class="pk-grid">{items}</div></div></section>
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>{"Pengadaan sampai pengiriman" if nas else "Pengadaan sampai perawatan"}</h2></div><div class="svd-dos">{dos}</div></div></section>
-<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Pengiriman ke " + e(c["name"]) if nas else "Melayani " + e(c["name"]) + " dan sekitarnya"}</h2><p>{e(NAT_FAQ[1][1].replace("{C}", c["name"]) if nas else c["base"])}</p>{"" if c.get("needs") else f"<p>Klien kami di {e(c['name'])} antara lain {e(c['sectors'])}.</p>"}</div></div></section>
+<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Pengiriman ke " + e(c["name"]) if nas else "Melayani " + e(c["name"]) + " dan seluruh Kalimantan Timur"}</h2><p>{e(NAT_FAQ[1][1].replace("{C}", c["name"]) if nas else c["base"])}</p>{"" if c.get("needs") else f"<p>Klien kami di {e(c['name'])} antara lain {e(c['sectors'])}.</p>"}</div></div></section>
 {needs_html(c)}
 {proof_sec}
 <section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div>
@@ -181,15 +181,16 @@ def page(pkey, ckey):
 
 
 def products_for(ckey):
-    # halaman produk per kota (jual CCTV, smart lock, CCTV tenaga surya) baru dibuat untuk Samarinda. Smart lock tetap khusus Samarinda;
-    # pemasangan CCTV sejak 15 Des 2026 melayani seluruh Kaltim (keputusan pemilik), tetapi halaman produk kota lain belum dibuat.
+    # halaman produk per kota (jual CCTV, smart lock, CCTV tenaga surya) baru dibuat untuk Samarinda. Pemasangan CCTV (sejak 15 Des 2026)
+    # dan smart lock (sejak 16 Des 2026) melayani seluruh Kaltim (keputusan pemilik), tetapi halaman produk kota lain belum dibuat;
+    # URL lamanya tetap dialihkan 301 ke halaman layanan (hw_redirects.py), yang kini mencakup seluruh Kaltim.
     return list(PRODUCTS) if ckey == 'samarinda' else []
 
 
 def hub_section(built):
     links = ''.join(f'<a class="lc-svc" href="{u}"><b>{e(h)}</b></a>' for (ck, u, h) in built)
     return ('<!-- produk-kota:start --><section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Perangkat di Samarinda</h2>'
-            '<p>Penjualan, pemasangan, dan perawatan CCTV dan smart lock untuk Samarinda dan sekitarnya.</p></div>'
+            '<p>Penjualan, pemasangan, dan perawatan CCTV dan smart lock di Samarinda; layanan yang sama menjangkau seluruh Kalimantan Timur.</p></div>'
             f'<div class="lc-svcs">{links}</div></div></section><!-- produk-kota:end -->')
 
 if __name__ == '__main__':
@@ -208,5 +209,5 @@ if __name__ == '__main__':
         else:
             s = s.replace(anchor, sec + anchor, 1)
         fp.write_text(s, encoding='utf-8')
-    update_sitemap([u for _, u, _ in built])
+    update_sitemap([u for _, u, _ in built], lastmod='2026-12-16')   # judul wilayah: Samarinda dan seluruh Kaltim (keputusan pemilik 16 Des 2026)
     print('produk x kota:', len(built), 'halaman')

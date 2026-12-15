@@ -171,7 +171,8 @@ def _view(cls, img, label, hq, hq_lbl, pins, hq_name='Kalimantan Timur'):
 
 
 def reach_block():
-    """'Dari Kalimantan Timur, sejak 2019' + peta titik Kalimantan/dunia dengan tab Hardware/Software (perilaku: home-sections.js)."""
+    """'Dari Kalimantan Timur, sejak 2019' + peta titik Kalimantan/dunia dengan tab Hardware/Software (perilaku: home-sections.js).
+    Semua layanan perangkat, termasuk CCTV rumahan, smart lock, smart home, dan IT support bulanan, melayani seluruh Kaltim (keputusan pemilik 16 Des 2026)."""
     hw = _view('hw', 'borneo.svg', 'Peta Kalimantan: area layanan hardware Altora di Kalimantan Timur', HQ_PIN, 'l', [p + (_arc(HQ_PIN, p[1], p[2]),) for p in HW_PINS],
                'Balikpapan · Kantor pusat')
     sw = _view('sw', 'world.svg', 'Peta dunia: software dan AI Altora dikerjakan dari Kalimantan Timur untuk klien di mana saja', (50.05, 55.40), 'b', SW_PINS)
@@ -187,7 +188,7 @@ def reach_block():
             '<button aria-selected="false" data-mode="sw" role="tab" tabindex="-1" type="button"><b>Software</b><span>Seluruh dunia</span></button></div>'
             f'<div class="reach-map">{hw}{sw}</div>'
             '<p aria-live="polite" class="reach-cap"><span class="hw">Tim lapangan kami survei, memasang, dan merawat perangkat proyek di seluruh Kalimantan Timur. '
-            'Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan khusus Samarinda.</span>'
+            'Termasuk pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan.</span>'
             '<span class="sw">Software, AI, dan dashboard kami kerjakan dari Balikpapan dan Samarinda untuk klien di mana pun.</span></p></div></div></section>')
 
 
