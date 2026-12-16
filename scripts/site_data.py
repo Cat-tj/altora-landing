@@ -15,9 +15,11 @@ OFFICES = [
     dict(key='samarinda', label='Cabang Samarinda', city='Samarinda', street='Jl. Dayak ASB, Bukuan',
          district='Kec. Palaran', region='Kalimantan Timur', postal='', hq=False, geo=(-0.5810649, 117.2105898)),
     # Cabang Bekasi (dikonfirmasi pemilik 2026-11-20). Atas permintaan pemilik alamat sengaja ditampilkan samar
-    # (tingkat kelurahan, tanpa nama jalan, RT/RW, atau titik pin). Layanan: software, website, SEO.
+    # (tingkat kelurahan, tanpa nama jalan, RT/RW, atau titik pin). Layanan: software, website, SEO untuk seluruh Jabodetabek.
+    # Kantor ini TIDAK menerima kunjungan tamu (keputusan pemilik 16 Des 2026): pertemuan tatap muka diatur di lokasi klien lewat
+    # WhatsApp, jadi tanpa tautan "Buka di Google Maps" di blok kantor dan tanpa hasMap di schema (terima_tamu=False).
     dict(key='bekasi', label='Cabang Bekasi', city='Bekasi', street='Kaliabang Tengah',
-         district='Kec. Bekasi Utara', region='Jawa Barat', postal='17125', hq=False),
+         district='Kec. Bekasi Utara', region='Jawa Barat', postal='17125', hq=False, terima_tamu=False),
 ]
 
 # Titik kantor pusat Balikpapan: pin Google Business Profile "Altora" dari pemilik (2026-12-08).
@@ -179,6 +181,8 @@ def office_node(o):
          'telephone': PHONE, 'email': EMAIL, 'address': postal_address(o),
          'hasMap': maps_link(o), 'parentOrganization': {'@id': ORG_ID},
          'areaServed': [{'@type': 'City', 'name': o['city']}, {'@type': 'AdministrativeArea', 'name': o['region']}]}
+    if o.get('terima_tamu') is False:   # kantor tanpa kunjungan tamu (cabang Bekasi): tanpa tautan peta di schema
+        del n['hasMap']
     g = OFFICE_HQ_GEO if o.get('hq') else o.get('geo')
     if g:
         n['geo'] = {'@type': 'GeoCoordinates', 'latitude': g[0], 'longitude': g[1]}
@@ -220,7 +224,9 @@ HOME_FAQ = [
     ('Apakah Altora melayani instansi pemerintah?',
      'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.'),
     ('Apakah bisa dikerjakan untuk klien di luar Kalimantan Timur?',
-     'Bisa. Pekerjaan lapangan kami tangani langsung di Kalimantan Timur, sedangkan pengembangan software bisa dikerjakan jarak jauh untuk klien di seluruh Indonesia.'),
+     'Bisa. Pengembangan software kami kerjakan jarak jauh untuk klien di seluruh Indonesia, dan untuk Jabodetabek pertemuan tatap muka '
+     'di lokasi Anda diatur oleh cabang Bekasi. Perangkat selain kit Starlink bisa kami kirim ke luar Kalimantan Timur; pemasangan di lokasi '
+     'kami bahas per proyek.'),
     ('Bagaimana pendampingan setelah proyek selesai?',
      'Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh, serta kunjungan ke lokasi bila perlu, sesuai kontrak.'),
 ]

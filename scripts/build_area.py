@@ -7,7 +7,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_data import OFFICES, ORG_ID, org, office_node, label_lc
 from regions import REGIONS
-from regions_nasional import NASIONAL, is_indexed, OFFICE_CITIES
+from regions_nasional import NASIONAL, is_indexed, OFFICE_CITIES, DILAYANI_CABANG
 from portofolio_data import BY as PF_BY, card as pf_card
 from kota_utama_data import AREA as LOCAL, UPDATED, facts_sec, text_sec, link as t2a_link
 import kota_tahap2c as T2C   # isi khas kota SEO Tahap 2c (aplikasi/website/SEO x 15 kota)
@@ -45,7 +45,14 @@ for _k, _r in NASIONAL.items():
     if _k in OFFICE_CITIES:
         _o = OFFICE_BY_KEY[OFFICE_CITIES[_k]]
         CITIES[_k].update(office=_o['key'], base=f"Cabang Altora di {_r['name']}: {_o['street']}, {_o['district']}, {_r['name']}, {_o['region']} {_o['postal']}. "
-                          f"Dari cabang ini kami melayani software, aplikasi, website, dan SEO untuk klien di {_r['name']} dan sekitarnya; diskusi kebutuhan dan pelatihan pengguna bisa dilakukan langsung.")
+                          f"Dari cabang ini kami melayani software, aplikasi, website, dan SEO untuk klien di {_r['name']} dan seluruh Jabodetabek. Kantor ini tidak "
+                          "menerima kunjungan; diskusi kebutuhan dan pelatihan pengguna kami lakukan tatap muka di lokasi Anda, dengan jadwal yang diatur lewat WhatsApp.")
+    elif _k in DILAYANI_CABANG:   # Jabodetabek tanpa kantor: dilayani cabang Bekasi (keputusan pemilik 16 Des 2026)
+        _o = OFFICE_BY_KEY[DILAYANI_CABANG[_k]]
+        CITIES[_k].update(served_by=_o['key'], base=f"Klien di {_r['name']} kami layani dari {label_lc(_o)}. Diskusi kebutuhan, demo, dan pelatihan pengguna "
+                          "bisa tatap muka di lokasi Anda, dengan jadwal yang kami atur lewat WhatsApp. Analisis, desain, dan pengembangan dikerjakan tim inti "
+                          f"Altora di Kalimantan Timur, dan progres tiap tahap bisa dicoba di server uji. Altora tidak punya kantor di {_r['name']}, dan kantor "
+                          f"{label_lc(_o)} tidak menerima kunjungan.")
 
 
 def is_nasional(ckey):
@@ -237,7 +244,8 @@ def page(skey, ckey):
         desc = desc[:157].rsplit(' ', 1)[0].rstrip(',.:;') + '.'
     dos = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(fmt(d, c))}</p></article>' for t, d in s['dos'])
     nas = c.get('scope') == 'nasional'
-    last_q = (f'Apakah bisa dikerjakan dari jauh untuk klien di {c["name"]}?' if nas else 'Apakah tim Altora bisa datang ke lokasi Anda?')
+    last_q = (f'Bagaimana proyek {"SEO" if skey == "seo" else skey} untuk klien di {c["name"]} berjalan?' if c.get('served_by') else   # unik per halaman
+              f'Apakah bisa dikerjakan dari jauh untuk klien di {c["name"]}?' if nas else 'Apakah tim Altora bisa datang ke lokasi Anda?')
     faq_items = [(fmt(q, c), fmt(a, c)) for q, a in s['faq']] + [(last_q, c['base'])]
     if L:
         faq_items = L['faq']
@@ -279,7 +287,8 @@ def page(skey, ckey):
     # menyebut kantor yang melayani, bukan "Tim lokal" (review SEO Tahap 2c, 16 Des 2026). Samarinda dan Balikpapan (punya kantor) serta
     # kota di luar Kaltim (nas) tidak berubah.
     served_from = None if nas or local_offices else office_of(c)
-    chip_1 = ('Dikerjakan jarak jauh' if nas and not local_offices else ('Cabang ' + c['name'] if nas else
+    chip_1 = ('Dilayani dari ' + OFFICE_BY_KEY[c['served_by']]['city'] if c.get('served_by') else   # Jabodetabek: cabang Bekasi
+              'Dikerjakan jarak jauh' if nas and not local_offices else ('Cabang ' + c['name'] if nas else
               'Dilayani dari ' + served_from['city'] if served_from else 'Tim lokal'))
     office_head = ('Cara kami bekerja untuk klien di ' + c['name'] if nas else
                    'Kunjungan dari ' + label_lc(served_from) if served_from else 'Tim lokal dan kunjungan ke lokasi')
@@ -342,7 +351,8 @@ def hub(built):
                 cab += f'<div class="pk-hubcity"><h3>{e(cdat["name"])} <small>{e(cdat["seat"])}</small></h3><p>{e(cdat["base"])}</p><div class="svd-related"><a href="/software-house-{ckey}">Software house {e(cdat["name"])}</a>{links}</div></div>'
                 continue
             if not is_indexed(ckey):
-                remote.append(e(cdat["name"]))
+                if ckey not in DILAYANI_CABANG:   # Jabodetabek disebut di blok cabang Bekasi, bukan di daftar jarak jauh
+                    remote.append(e(cdat["name"]))
                 continue
             links = ''.join(f'<a href="{u}">{e(h)}</a>' for (ck, u, h) in built if ck == ckey)
             kal += f'<div class="pk-hubcity"><h3>{e(cdat["name"])} <small>{e(cdat["seat"])}</small></h3><div class="svd-related"><a href="/software-house-{ckey}">Software house {e(cdat["name"])}</a>{links}</div></div>'
@@ -363,9 +373,13 @@ def hub(built):
             '<p>Untuk Kalimantan Utara, Kalimantan Selatan, Kalimantan Tengah, dan Kalimantan Barat, aplikasi dan website kami kerjakan dari Balikpapan dan Samarinda dengan demo berkala; pertemuan langsung dijadwalkan bila perlu.</p></div>'
             + kal + '</div></section>'
             + ('<section class="svd-sec" id="cabang-jawa"><div class="ct-wrap"><div class="pd-block-head"><h2>Cabang di luar Kalimantan</h2>'
-               '<p>Untuk software, aplikasi, website, dan SEO. Pengadaan dan pemasangan perangkat tetap khusus Kalimantan Timur.</p></div>' + cab + '</div></section>' if cab else '') +
+               '<p>Untuk software, aplikasi, website, dan SEO di seluruh Jabodetabek: '
+               + ', '.join(e(CITIES[k]['name']) for k in DILAYANI_CABANG) + ', dan Bekasi. Diskusi, demo, dan pelatihan bisa tatap muka di lokasi Anda, '
+               'dengan jadwal yang kami atur lewat WhatsApp. Perangkat selain kit Starlink bisa kami kirim ke Jabodetabek; pemasangan di lokasi kami '
+               'bahas per proyek.</p></div>' + cab + '</div></section>' if cab else '') +
             '<section class="svd-sec" id="nasional"><div class="ct-wrap"><div class="pd-block-head"><h2>Juga melayani jarak jauh</h2>'
-            '<p>Software, website, dan SEO juga kami kerjakan jarak jauh untuk klien di kota lain di Indonesia. Tim lapangan perangkat kami hanya ada di Kalimantan Timur.</p></div>'
+            '<p>Software, website, dan SEO juga kami kerjakan jarak jauh untuk klien di kota lain di Indonesia. Perangkat selain kit Starlink juga bisa kami kirim ke kota-kota ini, '
+            'dengan pemasangan di lokasi yang kami bahas per proyek; lihat <a href="/pengadaan">pengadaan perangkat</a>.</p></div>'
             '<p class="lc-remote">Kami juga melayani klien di ' + ', '.join(remote[:-1]) + ', dan ' + remote[-1] + ' secara jarak jauh.</p></div></section>'
             '<section class="svd-sec"><div class="ct-wrap"><div class="svd-related"><b>Wilayah lain</b><a href="/software-house-kalimantan-timur">Software house Kalimantan Timur</a><a href="/contact">Lokasi lain? Hubungi kami</a></div></div></section>'
             '</main>')

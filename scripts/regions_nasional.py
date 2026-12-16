@@ -1,6 +1,7 @@
 """Kota di luar Kalimantan Timur. Di sini Altora tidak punya kantor atau teknisi, jadi halaman untuk kota-kota ini
-HANYA memuat layanan yang dikerjakan jarak jauh (software house, aplikasi, website). Jangan membuat halaman
-jasa yang butuh teknisi di lokasi untuk kota di sini, kecuali sudah ada tim di sana.
+HANYA memuat layanan software (software house, aplikasi, website, SEO). Jangan membuat halaman jasa yang butuh teknisi
+di lokasi untuk kota di sini, kecuali sudah ada tim di sana. Kota Jabodetabek (DILAYANI_CABANG) dilayani cabang Bekasi:
+pertemuan tatap muka di lokasi klien, pengembangan oleh tim inti di Kalimantan Timur (keputusan pemilik 16 Des 2026).
 """
 
 # near = kota tetangga untuk tautan internal (harus ada di dict ini)
@@ -182,6 +183,12 @@ KALIMANTAN = {'banjarmasin', 'palangka-raya', 'barito-utara', 'pontianak', 'tara
 
 # Kota di luar Kaltim yang punya kantor cabang Altora (fakta lokal nyata), jadi halamannya diindeks. Kunci = key kantor di site_data.OFFICES.
 OFFICE_CITIES = {'bekasi': 'bekasi'}
+
+
+# Kota Jabodetabek tanpa kantor Altora yang dilayani cabang Bekasi (keputusan pemilik 16 Des 2026): diskusi, demo, dan pelatihan
+# tatap muka di lokasi klien (diatur lewat WhatsApp), pengembangan oleh tim inti di Kalimantan Timur. Kantor cabang Bekasi tidak
+# menerima kunjungan tamu. Kunci = key kantor di site_data.OFFICES. Tidak memengaruhi is_indexed (halamannya tetap noindex).
+DILAYANI_CABANG = {'jakarta': 'bekasi', 'bogor': 'bekasi', 'depok': 'bekasi', 'tangerang': 'bekasi'}
 
 
 def is_indexed(key):

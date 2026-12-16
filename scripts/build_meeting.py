@@ -44,7 +44,7 @@ main = f'''<main class="ct-page mt-page">
 <div class="ct-wrap">
 <p class="eyebrow eyebrow-purple">Jadwal meeting</p>
 <h1>Jadwalkan meeting dengan tim Altora</h1>
-<p class="ct-lead">Pilih hari dan jam yang cocok. Meeting berlangsung 60 menit, online dari mana saja, atau tatap muka bila Anda berada di Balikpapan atau Samarinda.</p>
+<p class="ct-lead">Pilih hari dan jam yang cocok. Meeting berlangsung 60 menit, online dari mana saja, atau tatap muka bila Anda berada di Balikpapan atau Samarinda. Untuk Jabodetabek, tatap muka di lokasi Anda kami atur lewat <a href="https://wa.me/6285190911170?text=Halo%20Altora%2C%20saya%20ingin%20mengatur%20jadwal%20meeting." rel="noopener" target="_blank">WhatsApp</a>.</p>
 <ul class="mt-facts">
 <li><b>Senin–Jumat</b><span>09.00–22.00 WITA</span></li>
 <li><b>60 menit</b><span>per sesi</span></li>

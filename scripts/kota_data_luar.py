@@ -5,9 +5,11 @@ Grup LUAR = kota di luar Kalimantan Timur yang halamannya diindeks: banjarmasin,
 
 Aturan yang dipegang di seluruh teks:
 - Di luar Kaltim tidak ada kantor, tim, atau kunjungan rutin. Pengerjaan jarak jauh dari kantor pusat Balikpapan; pertemuan langsung
-  hanya "bisa dijadwalkan bila diperlukan" (build_area.py:43). Bekasi punya cabang: diskusi, demo, dan pelatihan bisa langsung
-  (build_area.py:46-47, build_local.py:529); pengembangan bersama tim inti di Kaltim (build_local.py:524).
-- Pengadaan dan pemasangan perangkat hanya disebut sebagai TIDAK dilayani di kota-kota ini (build_area.py:350/352, build_local.py:528).
+  hanya "bisa dijadwalkan bila diperlukan" (build_area.py:43). Bekasi punya cabang untuk seluruh Jabodetabek: diskusi, demo, dan
+  pelatihan tatap muka di lokasi klien, diatur lewat WhatsApp; kantor cabang tidak menerima kunjungan tamu; pengembangan oleh tim inti
+  di Kaltim (keputusan pemilik 16 Des 2026).
+- Perangkat di luar Kaltim (keputusan pemilik 16 Des 2026): perangkat selain kit Starlink bisa dikirim, pemasangan di lokasi dibahas
+  per proyek, kit Starlink khusus Kalimantan Timur (rujukan: /pengadaan, scripts/build_pengadaan.py).
 - Proyek Kaltim hanya contoh jenis pekerjaan, dengan nama klien dan lokasi aslinya; tidak pernah disiratkan dikerjakan di kota ini.
 - Jam meeting online 09.00-22.00 WITA (build_meeting.py:13/49/61); WIB = WITA - 1 jam (Keppres 41/1987, lihat SUMBER).
 - FAQ dipilih supaya tidak mengulang topik FAQ bawaan halaman yang sama (build_local.py:504-507/528-530, build_area.py:128-165/238).
@@ -56,8 +58,9 @@ KOTA = {
                      'Penawaran, kontrak, invoice, dan berita acara serah terima kami siapkan sesuai kebutuhan administrasi perusahaan atau instansi '
                      'Anda. Serah terima, pelatihan pengguna, dan dukungan berjalan online, sedangkan pertemuan langsung bisa dijadwalkan bila memang diperlukan.'),
                     ('Apakah Altora bisa sekalian memasang CCTV atau jaringan kantor kami di Pontianak?',
-                     'Tidak. Pengadaan dan pemasangan perangkat seperti CCTV, jaringan, dan kit Starlink saat ini khusus Kalimantan Timur, karena tim '
-                     'lapangan kami hanya ada di sana. Untuk Pontianak, kami mengerjakan software, aplikasi, website, dan SEO dari jarak jauh.'),
+                     'Pemasangan di lokasi kami bahas per proyek. Perangkatnya, seperti kamera CCTV dan perangkat jaringan, bisa kami kirim ke '
+                     'Pontianak; yang khusus Kalimantan Timur hanya kit Starlink. Software, aplikasi, website, dan SEO untuk Pontianak kami kerjakan '
+                     'dari jarak jauh.'),
                     ('Bisakah aplikasi, website, dan SEO untuk usaha kami di Pontianak ditangani dalam satu proyek?',
                      'Bisa. Ketiganya dikerjakan tim yang sama, dengan satu kontak yang bertanggung jawab di pihak kami. Pengerjaannya bisa bertahap, '
                      'misalnya website lebih dulu, lalu aplikasi internal, dan SEO berjalan setelah website tayang, dengan jadwal tiap tahap tertulis di penawaran.'),
@@ -319,8 +322,9 @@ KOTA = {
                      'Selain perangkat daerah, Barito Utara punya kegiatan kehutanan, tambang batu bara, dan perkebunan kelapa sawit serta karet. Untuk '
                      'perusahaan di sektor ini kami mengerjakan bagian software: aplikasi pelaporan lapangan, absensi, dan dashboard yang dapat '
                      'dirancang tetap berjalan saat sinyal lemah. Untuk operasional tambang, <a href="/aplikasi-pertambangan">Altora FieldOps</a> sudah '
-                     'memuat Permit to Work, JSA, dan pencatatan insiden. Pengadaan dan pemasangan perangkat seperti CCTV, GPS tracker, atau jaringan '
-                     'tidak kami layani di luar Kalimantan Timur.'),
+                     'memuat Permit to Work, JSA, dan pencatatan insiden. Perangkat seperti CCTV, GPS tracker, atau perangkat jaringan bisa '
+                     'kami kirim ke Barito Utara, sedangkan pemasangan di lokasi kami bahas per proyek; kit Starlink tetap khusus Kalimantan Timur. '
+                     'Daftar perangkatnya ada di <a href="/pengadaan">halaman pengadaan</a>.'),
                 ],
                 faq=[
                     ('Apakah POMPy BATARA dan dashboard DAPODIK Barito Utara dibuat oleh Altora?',
@@ -444,8 +448,9 @@ KOTA = {
                      'Di Kota Seribu Sungai, sungai berperan dalam perdagangan dan transportasi. Kebutuhan yang umum di Banjarmasin datang dari usaha '
                      'angkutan sungai dan darat, pedagang dan distributor, serta instansi. Untuk armada, kami bisa membaca data GPS tracker yang sudah '
                      'terpasang ke dashboard rute dan laporan, seperti pada '
-                     '<a href="/portofolio/optimasi-rute-armada">monitoring rute armada untuk operator logistik di Balikpapan</a>. Pengadaan dan '
-                     'pemasangan perangkat di unit tidak kami layani di luar Kalimantan Timur; di sini kami mengerjakan software, website, dan SEO.'),
+                     '<a href="/portofolio/optimasi-rute-armada">monitoring rute armada untuk operator logistik di Balikpapan</a>. Bila unit '
+                     'belum punya GPS tracker, perangkatnya bisa kami kirim ke Banjarmasin, dan pemasangan di unit kami bahas per proyek. Hanya kit '
+                     'Starlink yang kami layani khusus di Kalimantan Timur.'),
                 ],
                 faq=[
                     ('Apakah ada selisih waktu antara Banjarmasin dan kantor Altora?',
@@ -478,7 +483,7 @@ KOTA = {
                 faq=[
                     ('Bisakah posisi kapal atau truk kami di Banjarmasin dibaca dari GPS tracker yang sudah terpasang?',
                      'Bisa, bila perangkatnya menyediakan akses data. Posisi dibaca ke dashboard untuk riwayat perjalanan, rute, dan waktu berhenti. '
-                     'Pengadaan atau pemasangan GPS tracker baru di Kalimantan Selatan tidak kami layani; layanan perangkat kami khusus Kalimantan Timur.'),
+                     'Bila butuh GPS tracker baru, perangkatnya bisa kami kirim ke Kalimantan Selatan; pemasangan di unit kami bahas per proyek.'),
                     ('Bisakah bukti terima barang dicatat dari HP sopir atau kru kapal?',
                      'Bisa dirancang begitu. Sopir atau kru memotret barang yang diterima, penerima menandatangani di layar HP, lalu data terkirim ke '
                      'kantor di Banjarmasin beserta waktu dan titik lokasinya. Admin tidak perlu lagi menunggu lembar surat jalan kembali.'),
@@ -575,8 +580,10 @@ KOTA = {
                 ],
                 faq=[
                     ('Tarakan dulu bagian dari Kalimantan Timur. Apakah layanan perangkat Altora menjangkaunya?',
-                     'Tidak. Sejak 2012 Tarakan masuk Provinsi Kalimantan Utara, sedangkan pengadaan dan pemasangan perangkat kami khusus Kalimantan '
-                     'Timur. Untuk Tarakan, Tanjung Selor, dan Nunukan kami menangani software, aplikasi, website, dan SEO secara jarak jauh.'),
+                     'Sebagian. Sejak 2012 Tarakan masuk Provinsi Kalimantan Utara, sehingga kit Starlink, yang kami layani khusus di Kalimantan Timur, '
+                     'tidak tersedia di sana. Perangkat lain seperti CCTV, jaringan, dan GPS tracker bisa kami kirim ke Tarakan, dan pemasangan di '
+                     'lokasi kami bahas per proyek. Software, aplikasi, website, dan SEO untuk Tarakan, Tanjung Selor, dan Nunukan kami tangani '
+                     'secara jarak jauh.'),
                     ('Siapa yang menjadi penghubung bila banyak pihak di perusahaan kami di Tarakan memberi masukan?',
                      'Di pihak kami ada satu kontak yang bertanggung jawab atas proyek Anda. Kami sarankan perusahaan Anda juga menunjuk satu orang yang '
                      'mengumpulkan masukan dan menyetujui keputusan, lalu hasil setiap rapat dicatat supaya semua pihak membaca keputusan yang sama.'),
@@ -688,12 +695,13 @@ KOTA = {
         ],
         halaman={
             'software-house': dict(
-                lead='Software house Bekasi dengan cabang di Kaliabang Tengah, Bekasi Utara. Dari cabang ini kami membahas kebutuhan, menunjukkan demo, '
-                     'dan melatih pengguna untuk klien di Bekasi dan sekitarnya.',
+                lead='Software house Bekasi dengan cabang di Kaliabang Tengah, Bekasi Utara, yang melayani klien di seluruh Jabodetabek. Diskusi '
+                     'kebutuhan, demo, dan pelatihan pengguna kami lakukan tatap muka di lokasi Anda, dengan jadwal yang diatur lewat WhatsApp.',
                 bagian=[
                     ('Pembagian kerja dalam proyek Anda',
-                     'Cabang Bekasi menjadi tempat diskusi kebutuhan, demo, dan pelatihan pengguna, baik di cabang maupun di lokasi Anda. Analisis, '
-                     'desain, dan pengembangan ditangani tim inti Altora di Kalimantan Timur. Pertemuan di cabang Bekasi kami atur lewat WhatsApp.'),
+                     'Cabang Bekasi menangani diskusi kebutuhan, demo, dan pelatihan pengguna untuk klien di Jakarta, Bogor, Depok, Tangerang, dan '
+                     'Bekasi. Pertemuannya kami adakan di lokasi Anda, karena kantor cabang tidak menerima kunjungan tamu. Analisis, desain, dan '
+                     'pengembangan ditangani tim inti Altora di Kalimantan Timur. Jadwal pertemuan kami atur lewat WhatsApp.'),
                     ('Kota Bekasi dan Kabupaten Bekasi',
                      'Cabang kami berada di Kota Bekasi, kota penyangga di sisi timur Jakarta yang berkembang sebagai tempat tinggal warga urban, dengan '
                      'kawasan industri di Rawa Lumbu dan Medan Satria serta kegiatan perdagangan, perhotelan, dan restoran. Kabupaten Bekasi, dengan ibu '
@@ -705,11 +713,11 @@ KOTA = {
                 faq=[
                     ('Apakah jadwal meeting online Altora memakai WIB?',
                      'Jadwal di halaman meeting kami tertulis dalam WITA. Untuk Bekasi, kurangi satu jam: slot 09.00–22.00 WITA sama dengan 08.00–21.00 '
-                     'WIB, Senin sampai Jumat di luar tanggal merah. Pertemuan tatap muka di Bekasi kami atur lewat WhatsApp.'),
+                     'WIB, Senin sampai Jumat di luar tanggal merah. Pertemuan tatap muka di lokasi Anda kami atur lewat WhatsApp.'),
                     ('Apakah perusahaan di Cikarang juga dilayani cabang Bekasi?',
                      'Ya, untuk software, aplikasi, website, dan SEO. Cikarang Pusat adalah ibu kota Kabupaten Bekasi, wilayah yang berbeda dari Kota '
-                     'Bekasi tempat cabang kami. Diskusi dan pelatihan bisa dijadwalkan di lokasi Anda, tetapi pengadaan dan pemasangan perangkat tidak '
-                     'kami layani di luar Kalimantan Timur.'),
+                     'Bekasi tempat cabang kami. Diskusi dan pelatihan bisa dijadwalkan di lokasi Anda. Perangkat seperti CCTV dan jaringan juga bisa '
+                     'kami kirim ke Cikarang; pemasangannya kami bahas per proyek, sedangkan kit Starlink khusus Kalimantan Timur.'),
                     ('Apakah klien di Bekasi ditangani tim yang sama dengan proyek Altora lainnya?',
                      'Ya. Klien di Bekasi ditangani tim in-house yang sama yang mengerjakan proyek kami lainnya, dengan kontrak tertulis, invoice, dan '
                      'berita acara serah terima yang sama.'),
@@ -717,7 +725,7 @@ KOTA = {
             ),
             'aplikasi': dict(
                 lead='Jasa pembuatan aplikasi di Bekasi untuk pabrik, distributor, klinik, dan usaha jasa: aplikasi web dan Android untuk absensi shift, '
-                     'stok, produksi, dan pemesanan, dibahas langsung di cabang Bekasi Utara atau di lokasi Anda.',
+                     'stok, produksi, dan pemesanan, dibahas langsung di lokasi Anda.',
                 bagian=[
                     ('Absensi dan jadwal untuk karyawan shift',
                      'Di Kabupaten Bekasi, industri pengolahan menyerap tenaga kerja terbanyak. Pabrik yang bekerja dalam beberapa shift butuh absensi '
@@ -736,8 +744,8 @@ KOTA = {
                      'Bisa, bila aplikasi dirancang dengan akses karyawan. Pada HRIS mobile untuk Bukit Baiduri Energi, karyawan membuka jadwal, '
                      'pengumuman, dan slip gaji dari aplikasi HP. Alur serupa bisa disesuaikan dengan aturan shift di pabrik Anda di Bekasi.'),
                     ('Apakah demo aplikasi bisa dilakukan di kantor kami di Kabupaten Bekasi?',
-                     'Bisa. Demo dan pelatihan pengguna dapat dijadwalkan di lokasi Anda atau di cabang kami di Bekasi Utara. Di antara pertemuan, hasil '
-                     'setiap tahap tetap bisa dicoba lewat server uji dari browser atau HP.'),
+                     'Bisa. Demo dan pelatihan pengguna kami jadwalkan di lokasi Anda lewat WhatsApp; kantor cabang kami di Bekasi Utara tidak menerima '
+                     'kunjungan. Di antara pertemuan, hasil setiap tahap tetap bisa dicoba lewat server uji dari browser atau HP.'),
                     ('Bagaimana data produksi harian dicatat bila operator jarang memegang komputer?',
                      'Lewat formulir singkat di HP atau tablet di area kerja, dengan pilihan yang sudah disiapkan agar pengisian cepat. Rekap per shift '
                      'masuk ke dashboard kantor dan bisa diekspor ke Excel atau PDF untuk rapat produksi di pabrik Anda di Bekasi.'),
@@ -745,7 +753,7 @@ KOTA = {
             ),
             'website': dict(
                 lead='Jasa pembuatan website di Bekasi untuk UMKM, klinik, sekolah, dan perusahaan: company profile dan landing page dengan CMS untuk '
-                     'calon pelanggan yang membandingkan banyak pilihan di Google, dibahas langsung di cabang Bekasi Utara.',
+                     'calon pelanggan yang membandingkan banyak pilihan di Google, dibahas langsung di tempat usaha Anda.',
                 bagian=[
                     ('Bersaing dengan penyedia dari seluruh Jabodetabek',
                      'Bekasi adalah bagian dari kawasan metropolitan Jakarta, jadi usaha Anda bersaing dengan penyedia dari Jakarta dan kota '
@@ -772,7 +780,7 @@ KOTA = {
             ),
             'seo': dict(
                 lead='Jasa SEO di Bekasi untuk usaha yang bersaing dengan penyedia dari Jakarta dan kota sekitar: audit teknis, riset kata kunci per '
-                     'kecamatan, perbaikan on-page, dan Profil Google Bisnis, dengan pembahasan hasil di cabang Bekasi Utara bila diperlukan.',
+                     'kecamatan, perbaikan on-page, dan Profil Google Bisnis, dengan pembahasan hasil secara tatap muka di kantor Anda bila diperlukan.',
                 bagian=[
                     ('Kata kunci per kecamatan, bukan hanya Bekasi',
                      'Kota Bekasi terbagi dalam dua belas kecamatan, dan pencari bisa menambahkan nama wilayahnya, seperti Bekasi Utara atau Bekasi '
@@ -782,8 +790,8 @@ KOTA = {
                     ('SEO untuk pemasok kawasan industri',
                      'Bagi usaha yang menjual jasa atau barang ke pabrik di Kabupaten Bekasi, calon pembelinya adalah bagian pengadaan yang mencari '
                      'dengan istilah teknis. Riset kata kunci memeriksa istilah itu satu per satu, lalu halaman layanan disusun dengan spesifikasi, '
-                     'standar, area layanan, dan cara meminta penawaran. Hasilnya kami laporkan berkala dan bisa dibahas bersama di cabang Bekasi Utara '
-                     'atau di kantor Anda. Lihat cakupan <a href="/services/seo">layanan SEO</a> kami.'),
+                     'standar, area layanan, dan cara meminta penawaran. Hasilnya kami laporkan berkala dan bisa dibahas bersama di kantor Anda. '
+                     'Lihat cakupan <a href="/services/seo">layanan SEO</a> kami.'),
                 ],
                 faq=[
                     ('Bisakah usaha di Bekasi Utara muncul saat orang di Bekasi Timur mencari layanan yang sama?',
@@ -826,14 +834,15 @@ CATATAN_KLAIM = [
      'scripts/build_local.py:504; scripts/site_data.py:9-20 (di HEAD a804d454)'),
     ('cabang Bekasi di Kaliabang Tengah, Kec. Bekasi Utara; melayani software, aplikasi, website, dan SEO untuk klien di Bekasi dan '
      'sekitarnya; diskusi kebutuhan dan pelatihan pengguna bisa langsung', 'scripts/site_data.py:16-20; scripts/build_area.py:46-47 (di HEAD a804d454)'),
-    ('diskusi kebutuhan, demo, dan pelatihan pengguna bisa dijadwalkan di cabang Bekasi atau di lokasi Anda', 'scripts/build_local.py:529 (di HEAD a804d454)'),
+    ('cabang Bekasi melayani seluruh Jabodetabek (Jakarta, Bogor, Depok, Tangerang, Bekasi); pertemuan tatap muka di lokasi klien, diatur '
+     'lewat WhatsApp; kantor cabang Bekasi tidak menerima kunjungan tamu', 'keputusan pemilik 16 Des 2026 (menggantikan klaim pertemuan di kantor '
+     'cabang, scripts/build_local.py:529 di HEAD a804d454)'),
     ('analisis, desain, dan pengembangan ditangani tim inti Altora di Kalimantan Timur; klien Bekasi ditangani tim in-house yang sama '
      '(13 ahli in-house)', 'scripts/build_local.py:524; scripts/site_data.py:31 (di HEAD a804d454)'),
-    ('pengadaan dan pemasangan perangkat (CCTV, Starlink) khusus Kalimantan Timur; tim lapangan perangkat hanya di Kaltim',
-     'scripts/build_local.py:528; scripts/build_area.py:350, 352 (di HEAD a804d454)'),
-    ('jenis perangkat yang dipasang Altora (jaringan, CCTV, server rack, GPS tracker, kit Starlink), dipakai hanya untuk menyatakan tidak '
-     'dilayani di kota-kota ini', 'scripts/site_data.py:218 (di HEAD a804d454)'),
-    ('pekerjaan lapangan di Kaltim; pengembangan software bisa jarak jauh untuk seluruh Indonesia', 'scripts/site_data.py:223 (di HEAD a804d454)'),
+    ('di luar Kalimantan Timur perangkat selain kit Starlink bisa dikirim; pemasangan di lokasi dibahas per proyek; kit Starlink khusus '
+     'Kalimantan Timur', 'keputusan pemilik 16 Des 2026; scripts/build_pengadaan.py (halaman /pengadaan)'),
+    ('jenis perangkat yang dipasang Altora (jaringan, CCTV, server rack, GPS tracker, kit Starlink)', 'scripts/site_data.py:218 (di HEAD a804d454)'),
+    ('pengembangan software bisa jarak jauh untuk seluruh Indonesia', 'scripts/site_data.py:223 (di HEAD a804d454)'),
     ('slot meeting online Senin–Jumat 09.00–22.00 WITA, 60 menit per sesi; akhir pekan dan tanggal merah tidak tersedia; link meeting '
      'dikirim setelah jadwal disetujui; tatap muka lewat formulir khusus Balikpapan dan Samarinda; jam lain diatur lewat WhatsApp',
      'scripts/build_meeting.py:13-14, 47-52, 61, 76-77, 103-110 (di HEAD a804d454)'),

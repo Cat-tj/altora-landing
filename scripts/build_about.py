@@ -82,8 +82,13 @@ def build():
     apps = ''.join(f'<a class="ab-app" href="/aplikasi/{k}"><span class="ab-app-pic"><img alt="{e(n)}" loading="lazy" src="/assets/img/apps/{im}.webp"/></span><b>{e(n)}</b><span>{e(d)}</span></a>' for k, n, d, im in APPS)
     svcs = ''.join(f'<a class="ab-svc" href="/services/{k}"><i>{n:02d}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for n, (k, t, d) in enumerate(SERVICES, 1))
     collage = ''.join(f'<figure class="ap2-shot ab-c{i}"><div class="ap2-bar"><i></i><i></i><i></i></div><img alt="" {"" if i == 1 else "loading=lazy "}src="{u}"/></figure>' for i, u in enumerate(COLLAGE, 1))
+    # kantor tanpa kunjungan tamu (cabang Bekasi, keputusan pemilik 16 Des 2026): alamat tetap tampil, tanpa tautan peta, dengan keterangan jujur
     offices = ''.join(f'<a class="ab-office" href="{e(maps_link(o))}" rel="noopener" target="_blank"><span class="ab-office-ico">{ico("pin")}</span>'
-                      f'<span><small>{"Kantor pusat" if o["hq"] else "Cabang"}</small><b>{e(o["label"])}</b><span>{e(one_line(o))}</span><em>Buka di Google Maps →</em></span></a>' for o in OFFICES)
+                      f'<span><small>{"Kantor pusat" if o["hq"] else "Cabang"}</small><b>{e(o["label"])}</b><span>{e(one_line(o))}</span><em>Buka di Google Maps →</em></span></a>'
+                      if o.get('terima_tamu', True) else
+                      f'<div class="ab-office"><span class="ab-office-ico">{ico("pin")}</span>'
+                      f'<span><small>Cabang</small><b>{e(o["label"])}</b><span>{e(one_line(o))}</span>'
+                      '<span>Kantor ini tidak menerima kunjungan; pertemuan tatap muka kami atur di lokasi Anda.</span></span></div>' for o in OFFICES)
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in ORG_FAQ + HOME_FAQ[:2])
     msg = 'Halo Altora, saya ingin berdiskusi tentang kebutuhan software, website, atau SEO.'
     body = f'''<main class="ct-page ab-page">
@@ -114,7 +119,7 @@ def build():
 <section class="ab-sec"><div class="ct-wrap ab-split ab-split-even">
 <div class="ab-legal"><p class="eyebrow eyebrow-purple">Dokumen</p><h2>Administrasi yang rapi</h2>
 <ul><li>Kontrak tertulis di setiap pekerjaan</li><li>Penawaran dan invoice yang jelas</li><li>Berita acara serah terima</li></ul></div>
-<div><p class="eyebrow eyebrow-purple">Kantor</p><h2>Datang ke kantor kami</h2><div class="ab-offices">{offices}</div>{map_html()}</div></div></section>
+<div><p class="eyebrow eyebrow-purple">Kantor</p><h2>Alamat kantor kami</h2><div class="ab-offices">{offices}</div>{map_html()}</div></div></section>
 <section class="ab-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan tentang Altora</h2></div><div>{faq}</div></div></section>
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Siap mulai? Ceritakan kebutuhan Anda.</h2><p>Konsultasi gratis, tanpa kewajiban lanjut.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a></div></section>
 </main>'''

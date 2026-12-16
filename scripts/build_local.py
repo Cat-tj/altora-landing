@@ -377,8 +377,11 @@ def branch_html(c):
     upd = c.get('updated', (TODAY, TODAY_ID))   # halaman berisi khas kota (Tahap 2c) membawa tanggalnya sendiri
     return (f'<section class="svd-sec" id="kantor"><div class="ct-wrap lc-nap"><div><div class="pd-block-head"><h2>Kantor Altora di {e(c["city"])}</h2></div>'
             f'<div class="lc-facts"><dl>{dl}</dl><p class="lc-note">Diperbarui <time datetime="{upd[0]}">{upd[1]}</time>.</p></div>'
-            f'<p class="lc-nap-contact"><a href="{e(maps_link(o))}" rel="noopener" target="_blank">Buka di Google Maps →</a></p></div>'
-            f'<div class="lc-nap-map">{map_html(o)}</div></div></section>')
+            + (f'<p class="lc-nap-contact"><a href="{e(maps_link(o))}" rel="noopener" target="_blank">Buka di Google Maps →</a></p></div>'
+               if o.get('terima_tamu', True) else
+               # kantor tanpa kunjungan tamu (cabang Bekasi, keputusan pemilik 16 Des 2026): tanpa ajakan datang, dengan keterangan jujur
+               '<p class="lc-nap-contact">Kantor ini tidak menerima kunjungan; pertemuan tatap muka kami atur di lokasi Anda.</p></div>')
+            + f'<div class="lc-nap-map">{map_html(o)}</div></div></section>')
 
 
 def plain_body(c, msg):
@@ -494,6 +497,14 @@ def nasional_entry(k, r):
     near = [n for n in r['near'] if n in AREA_CITIES and _idx(n)][:3]
     if k in OFFICE_CITIES:
         return branch_entry(k, r, near)
+    if k in DILAYANI_CABANG:
+        return cabang_area_entry(nasional_base(k, r, near), k, r)
+    return nasional_base(k, r, near)
+
+
+def nasional_base(k, r, near):
+    from build_area import CITIES as AREA_CITIES
+    from regions_nasional import is_indexed
     return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office='balikpapan-utara', remote=True, indexed=is_indexed(k),
         proof=r.get('proof', []), proof_head=f'Proyek kami untuk {r["name"]}', proof_note=f'Dikerjakan dari kantor kami di Balikpapan dan Samarinda untuk klien di {r["name"]}.',
         title=fit_title(f'Software House {r["name"]}: Aplikasi & Website | Altora', f'Software House {r["name"]} | Altora'),
@@ -511,6 +522,23 @@ def nasional_entry(k, r):
         nearby=[(f'/software-house-{n}', f'Software house {AREA_CITIES[n]["name"]}') for n in near] + [(f'/jasa-pembuatan-aplikasi-{k}', f'Jasa pembuatan aplikasi {r["name"]}'), (f'/jasa-pembuatan-website-{k}', f'Jasa pembuatan website {r["name"]}'), ('/area-layanan#nasional', 'Kota lain di Indonesia')])
 
 
+def cabang_area_entry(c, k, r):
+    """Kota Jabodetabek tanpa kantor (regions_nasional.DILAYANI_CABANG) yang dilayani cabang Bekasi (keputusan pemilik 16 Des 2026):
+    tatap muka di lokasi klien lewat WhatsApp, pengembangan oleh tim inti di Kalimantan Timur, tidak ada kantor di kota itu, dan kantor
+    cabang tidak menerima kunjungan. Title, description, H1, robots (noindex), dan sitemap tidak berubah; hanya isi halaman."""
+    n, o = r['name'], OFFICE[DILAYANI_CABANG[k]]
+    c.update(chip=f'Dilayani dari {o["city"]}', updated=UPDATED,
+        lead=f'Altora Indonesia adalah software house asal Kalimantan Timur dengan kantor pusat di Balikpapan dan cabang di Samarinda dan Bekasi. '
+             f'Perusahaan dan instansi di {n} ({r["seat"]}) kami layani dari {label_lc(o)}: diskusi, demo, dan pelatihan bisa tatap muka di lokasi Anda, '
+             'sedangkan aplikasi web dan HP, website, dan dashboard dikembangkan tim inti kami di Kalimantan Timur.',
+        why=[(f'Dilayani dari {label_lc(o)}', f'Diskusi kebutuhan, demo, dan pelatihan pengguna bisa tatap muka di lokasi Anda di {n}, dengan jadwal yang kami atur lewat WhatsApp. Di antara pertemuan, progres tiap tahap bisa dicoba di server uji.')] + c['why'][1:],
+        faq=[(f'Apakah Altora punya kantor di {n}?', f'Tidak. Klien di {n} kami layani dari {label_lc(o)}, dan pertemuan tatap muka kami atur di lokasi Anda lewat WhatsApp; kantor {label_lc(o)} sendiri tidak menerima kunjungan. Kantor pusat kami di Balikpapan, dengan cabang di Samarinda dan Bekasi.'),
+             (f'Layanan apa yang tersedia untuk {n}?', 'Pembuatan aplikasi web dan HP, website, SEO, dashboard, dan integrasi sistem. Pengembangannya dikerjakan tim inti di Kalimantan Timur, sedangkan diskusi, demo, dan pelatihan bisa tatap muka di lokasi Anda.'),
+             (f'Bagaimana memantau progres di antara pertemuan di {n}?', c['faq'][2][1]),
+             (f'Bagaimana pelatihan dan dukungan untuk klien di {n}?', 'Pelatihan pengguna bisa tatap muka di lokasi Anda atau online, lalu kendala ditangani lewat WhatsApp, tiket support, dan akses jarak jauh sesuai kesepakatan.')])
+    return c
+
+
 def branch_entry(k, r, near):
     """Kota di luar Kaltim yang punya cabang Altora (mis. Bekasi): halaman lokal diindeks, layanan software/website/SEO, tanpa klaim perangkat."""
     from build_area import CITIES as AREA_CITIES
@@ -523,13 +551,13 @@ def branch_entry(k, r, near):
         desc=f'Software house {n}: cabang Altora di Kaliabang Tengah, Bekasi Utara. Jasa pembuatan aplikasi, website, dan SEO untuk bisnis dan instansi di {n}.',
         h1=f'Software house {n} untuk aplikasi, website, dan SEO',
         lead=f'Altora Indonesia punya cabang di {n}, di Kaliabang Tengah, Bekasi Utara. Dari sini kami membuat aplikasi web dan HP, website, dashboard, dan SEO untuk perusahaan, UMKM, dan instansi di {n} dan Jabodetabek.',
-        why=[(f'Cabang di {n}', f'Diskusi kebutuhan, demo, dan pelatihan pengguna bisa dilakukan langsung di {n}, tidak hanya lewat video call.'),
+        why=[(f'Cabang di {n}', f'Diskusi kebutuhan, demo, dan pelatihan pengguna bisa dilakukan tatap muka di lokasi Anda di {n} dan Jabodetabek, tidak hanya lewat video call.'),
              ('Tim in-house sejak 2019', f'Dikerjakan bersama tim inti Altora di Kalimantan Timur: {FACTS["team"]} ahli in-house dan {FACTS["projects"]} proyek terdeliver.'),
              ('Bisa untuk instansi', 'Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi.')],
         needs=r['needs'],
         faq=[(f'Apakah Altora punya kantor di {n}?', f'Ya. Cabang Altora di {n} beralamat di {addr}. Kantor pusat kami di Balikpapan, Kalimantan Timur. Telepon/WhatsApp {PHONE_DISPLAY}.'),
-             (f'Layanan apa yang tersedia di {n}?', 'Pembuatan aplikasi web dan HP, software custom, website, SEO, dashboard, dan integrasi sistem. Pengadaan dan pemasangan perangkat (CCTV, Starlink) saat ini khusus Kalimantan Timur.'),
-             ('Apakah bisa bertemu langsung?', f'Bisa. Diskusi kebutuhan, demo, dan pelatihan pengguna bisa dijadwalkan di cabang {n} atau di lokasi Anda.'),
+             (f'Layanan apa yang tersedia di {n}?', 'Pembuatan aplikasi web dan HP, software custom, website, SEO, dashboard, dan integrasi sistem. Perangkat selain kit Starlink bisa kami kirim; pemasangan di lokasi kami bahas per proyek, dan kit Starlink khusus Kalimantan Timur.'),
+             ('Apakah bisa bertemu langsung?', f'Bisa. Diskusi kebutuhan, demo, dan pelatihan pengguna kami jadwalkan di lokasi Anda lewat WhatsApp. Kantor cabang {n} tidak menerima kunjungan.'),
              ('Bagaimana dukungan setelah aplikasi jalan?', 'Pelatihan pengguna, lalu kendala ditangani lewat WhatsApp, tiket support, dan akses jarak jauh sesuai kesepakatan.')],
         nearby=[(f'/jasa-pembuatan-aplikasi-{k}', f'Jasa pembuatan aplikasi {n}'), (f'/jasa-pembuatan-website-{k}', f'Jasa pembuatan website {n}'), (f'/jasa-seo-{k}', f'Jasa SEO {n}'),
                 ('/software-house-balikpapan', 'Software house Balikpapan (kantor pusat)')] + [(f'/software-house-{x}', f'Software house {AREA_CITIES[x]["name"]}') for x in near])
@@ -549,7 +577,7 @@ def with_2c(c, k):
 
 
 from regions import REGIONS
-from regions_nasional import NASIONAL, OFFICE_CITIES
+from regions_nasional import NASIONAL, OFFICE_CITIES, DILAYANI_CABANG
 CITIES += [with_2c(region_entry(k, r), k) for k, r in REGIONS.items()]
 CITIES += [with_2c(nasional_entry(k, r), k) for k, r in NASIONAL.items()]
 
@@ -560,5 +588,5 @@ if __name__ == '__main__':
     from build_area import update_sitemap
     update_sitemap(['/' + c['slug'] for c in CITIES if c.get('indexed', True)],
                    drop=['/' + c['slug'] for c in CITIES if not c.get('indexed', True)], lastmod=TODAY)
-    update_sitemap(['/' + c['slug'] for c in CITIES if c.get('updated')], lastmod=UPDATED[0])   # isi diperbarui terpisah (kota_utama_data)
+    update_sitemap(['/' + c['slug'] for c in CITIES if c.get('updated') and c.get('indexed', True)], lastmod=UPDATED[0])   # isi diperbarui terpisah (kota_utama_data); halaman noindex tidak masuk sitemap
     print('halaman lokal:', len(CITIES), '| noindex:', sum(1 for c in CITIES if not c.get('indexed', True)))
