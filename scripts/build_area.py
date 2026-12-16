@@ -246,7 +246,13 @@ def page(skey, ckey):
     nas = c.get('scope') == 'nasional'
     last_q = (f'Bagaimana proyek {"SEO" if skey == "seo" else skey} untuk klien di {c["name"]} berjalan?' if c.get('served_by') else   # unik per halaman
               f'Apakah bisa dikerjakan dari jauh untuk klien di {c["name"]}?' if nas else 'Apakah tim Altora bisa datang ke lokasi Anda?')
-    faq_items = [(fmt(q, c), fmt(a, c)) for q, a in s['faq']] + [(last_q, c['base'])]
+    last_a = c['base']
+    if skey == 'seo' and c.get('served_by'):   # Jabodetabek tanpa kantor (16 Des 2026, review): jawaban khusus SEO, bukan alur proyek aplikasi
+        _o = OFFICE_BY_KEY[c['served_by']]
+        last_a = (f"Klien di {c['name']} kami layani dari {label_lc(_o)}. Pembahasan hasil SEO bisa tatap muka di kantor Anda, dengan jadwal yang kami atur "
+                  "lewat WhatsApp; audit, perbaikan, dan laporan berkala dikerjakan tim inti Altora di Kalimantan Timur. "
+                  f"Altora tidak punya kantor di {c['name']}, dan kantor {label_lc(_o)} tidak menerima kunjungan.")
+    faq_items = [(fmt(q, c), fmt(a, c)) for q, a in s['faq']] + [(last_q, last_a)]
     if L:
         faq_items = L['faq']
     if K:   # FAQ khas kota + satu FAQ templat berkebijakan kontrak (aplikasi); kalimat base tetap tampil sekali di section kantor

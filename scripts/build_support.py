@@ -5,6 +5,7 @@ from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_area import shell, SITE, WA
 from site_data import OFFICES, one_line, maps_link, PHONE_DISPLAY, EMAIL
+SUPPORT_DATE = '2026-12-16'   # isi terakhir diubah (blok kantor Bekasi tanpa peta, 16 Des 2026): lastmod sitemap /support
 
 root = pathlib.Path(__file__).resolve().parent.parent
 e = lambda t: html.escape(str(t), quote=True)
@@ -105,4 +106,6 @@ def build():
 
 if __name__ == '__main__':
     (root / 'support.html').write_text(build(), encoding='utf-8')
+    from build_area import update_sitemap
+    update_sitemap(['/support'], lastmod=SUPPORT_DATE)
     print('support.html dibuat')

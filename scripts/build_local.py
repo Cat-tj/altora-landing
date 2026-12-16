@@ -374,15 +374,17 @@ def branch_html(c):
             ('Layanan', 'Aplikasi web & HP, software custom, website, SEO, dashboard'),
             ('Kantor pusat', 'Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur (berdiri di Samarinda sejak ' + FACTS['since'] + ')'),
             ('Rekam jejak', f'{FACTS["projects"]} proyek, {FACTS["team"]} ahli in-house')]
+    tamu = o.get('terima_tamu', True)
+    if not tamu:   # cabang Bekasi (16 Des 2026, review): keterangan kunjungan masuk kartu NAP, tepat sesudah Kontak
+        rows.insert(3, ('Kunjungan', 'Kantor ini tidak menerima tamu; pertemuan tatap muka kami atur di lokasi Anda.'))
     dl = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
     upd = c.get('updated', (TODAY, TODAY_ID))   # halaman berisi khas kota (Tahap 2c) membawa tanggalnya sendiri
-    tamu = o.get('terima_tamu', True)
     return (f'<section class="svd-sec" id="kantor"><div class="ct-wrap{" lc-nap" if tamu else ""}"><div><div class="pd-block-head"><h2>Kantor Altora di {e(c["city"])}</h2></div>'
             f'<div class="lc-facts"><dl>{dl}</dl><p class="lc-note">Diperbarui <time datetime="{upd[0]}">{upd[1]}</time>.</p></div>'
             + (f'<p class="lc-nap-contact"><a href="{e(maps_link(o))}" rel="noopener" target="_blank">Buka di Google Maps →</a></p></div>'
                if tamu else
-               # kantor tanpa kunjungan tamu (cabang Bekasi, keputusan pemilik 16 Des 2026): tanpa ajakan datang, dengan keterangan jujur
-               '<p class="lc-nap-contact">Kantor ini tidak menerima kunjungan; pertemuan tatap muka kami atur di lokasi Anda.</p></div>')
+               # kantor tanpa kunjungan tamu (cabang Bekasi, keputusan pemilik 16 Des 2026): tanpa ajakan datang; keterangannya ada di baris Kunjungan
+               '</div>')
             + (f'<div class="lc-nap-map">{map_html(o)}</div>' if tamu else '') + '</div></section>')
 
 

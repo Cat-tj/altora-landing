@@ -333,7 +333,7 @@ STARLINK_LOCAL['samarinda'] = dict(
     # 16 Des 2026: kata yang dipakai orang bertanya ke asisten AI ('jasa instalasi Starlink Samarinda', 'teknisi pasang Starlink', 'di mana')
     title='Jasa Instalasi Starlink Samarinda & Jual Kit | Altora',
     desc='Jasa instalasi Starlink Samarinda dari cabang Palaran: survei titik, mounting, grounding, dan Wi-Fi untuk rumah, kantor, serta kapal Mahakam. Khusus Kaltim.',
-    h1='Jasa instalasi dan pasang Starlink Samarinda untuk rumah, kantor, dan kapal Mahakam',
+    h1='Jasa instalasi Starlink Samarinda untuk rumah, kantor, dan kapal Mahakam',
     eyebrow='Jasa pasang Starlink · Samarinda · Kalimantan Timur',
     lead='Teknisi Altora dari kantor cabang Samarinda di Palaran mengerjakan instalasi Starlink untuk rumah dan ruko di pinggiran kota yang belum terjangkau fiber, kantor yang butuh '
          'internet cadangan, serta kapal dan tongkang di Sungai Mahakam. Pemasangan dimulai dari survei titik, lalu dudukan dan grounding, sampai Wi-Fi menyala di titik kerja.',
@@ -380,8 +380,8 @@ STARLINK_LOCAL['samarinda'] = dict(
 )
 
 STARLINK_LOCAL['balikpapan'] = dict(
-    title='Jasa Pasang Starlink Balikpapan & Jual Kit | Altora',
-    desc='Jasa pasang Starlink Balikpapan: internet cadangan kantor dan gudang dengan failover, Wi-Fi, dan grounding, juga di kapal dan tugboat. Jual kit, khusus Kaltim.',
+    title='Jasa Instalasi Starlink Balikpapan & Jual Kit | Altora',
+    desc='Jasa instalasi Starlink Balikpapan: internet cadangan kantor dan gudang dengan failover, Wi-Fi, dan grounding, juga di kapal dan tugboat. Khusus Kaltim.',
     h1='Jasa pasang Starlink Balikpapan untuk kantor, gudang, dan kapal',
     eyebrow='Jasa pasang Starlink · Balikpapan · Kalimantan Timur',
     lead='Tim Altora dari kantor pusat di Balikpapan Utara mengerjakan instalasi Starlink sebagai jalur internet kedua untuk kantor dan gudang, di kapal pendukung dan tugboat '

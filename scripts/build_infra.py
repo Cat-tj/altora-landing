@@ -55,7 +55,7 @@ AREAS = [
 
 
 
-# Perangkat dari mitra resmi (beranda): logo merek + enam kategori dengan foto produk (seperti situs saudara).
+# Perangkat dan pemasangannya (beranda): logo merek + enam kategori dengan foto produk (seperti situs saudara).
 PARTNERS = [('TP-Link', 'tplink.webp'), ('VIGI', 'vigi.webp'), ('Dahua', 'dahua.webp'), ('Teltonika', 'teltonika.webp'), ('Lenovo', 'lenovo.webp'), ('Indorack', 'indorack.webp'), ('GIDA', 'gida.webp'),
             ('Institut Teknologi Kalimantan', 'itk.webp')]
 KATALOG = [('/assets/img/vigi/s385dps.webp', 'CCTV &amp; keamanan', 'Kamera VIGI dan Dahua, NVR, tenaga surya, jasa pasang', '/pengadaan#cctv'),
@@ -80,9 +80,10 @@ def home_blocks():
     tiles = ''.join(f'<a class="hm-kc" href="{u}"><span class="hm-kc-pic"><img alt="" height="46" loading="lazy" src="{img}" width="46"/></span>'
                     f'<span class="hm-kc-txt"><b>{t}</b><small>{d}</small></span></a>' for img, t, d, u in KATALOG)
     infra = ('<section class="hm hm-devices" id="infrastruktur"><div class="hm-wrap"><div class="hm-head">'
-             '<h2>Perangkat dari <span class="hm-hl">mitra resmi</span></h2>'
-             '<p class="hm-lead">CCTV VIGI dan Dahua, GPS tracker Teltonika, Starlink, Lenovo, rak server, display, dan fiber optik. '
-             'Kami sediakan, pasang, dan rawat untuk proyek di Kalimantan Timur.</p></div>'
+             # 16 Des 2026 (review): Starlink bukan mitra resmi, jadi tidak lagi berada di bawah judul "mitra resmi"
+             '<h2>Perangkat dan <span class="hm-hl">pemasangannya</span></h2>'
+             '<p class="hm-lead">CCTV VIGI dan Dahua, GPS tracker Teltonika, Lenovo, rak server, display, dan fiber optik dari mitra resmi, ditambah kit Starlink. '
+             'Kami sediakan, pasang, dan rawat di seluruh Kalimantan Timur; perangkat selain kit Starlink juga bisa kami kirim ke luar Kaltim.</p></div>'
              f'<div class="hm-partners">{logos}</div><div class="hm-kc-grid">{tiles}</div>'
              '<div class="hm-foot"><a class="hm-btn hm-btn-ghost" href="/pengadaan">Buka katalog lengkap</a></div>'
              '<p class="hm-fine">CCTV rumahan, smart lock, smart home, dan IT support bulanan juga kami layani di seluruh Kalimantan Timur. '
