@@ -142,7 +142,7 @@ Kami melatih pengguna, lalu memberi dukungan lewat WhatsApp dan akses jarak jauh
   Transkripsi rapat berbahasa Indonesia yang berjalan di server sendiri, untuk catatan rapat dan pencarian informasi kembali.
 - POMPy BATARA: portal one map dan dashboard daerah — Diskominfosandi Kab. Barito Utara (2025): https://altora.id/portofolio/pompy-batara
   Portal peta tematik yang menyatukan data spasial dan tematik dari berbagai perangkat daerah sebagai dasar keputusan berbasis data.
-- Dashboard geospasial DAPODIK — Diskominfosandi Kab. Barito Utara (2024): https://altora.id/portofolio/dashboard-geospasial-dapodik
+- Dashboard geospasial DAPODIK — Diskominfosandi Kab. Barito Utara (2025): https://altora.id/portofolio/dashboard-geospasial-dapodik
   Peta sebaran sekolah dari data DAPODIK, dengan dashboard analitik untuk mendukung keputusan di bidang pendidikan.
 - HRIS mobile: absensi, payroll, dan slip gaji — Bukit Baiduri Energi (2024): https://altora.id/portofolio/hris-mobile-payroll
   Kehadiran, payroll, dan informasi karyawan dalam satu alur, dengan akses karyawan dari HP.

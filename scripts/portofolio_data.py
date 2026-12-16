@@ -163,7 +163,7 @@ PROJECTS = [
          feats=[('Peta tematik', 'Data wilayah dalam lapisan peta.'), ('Data terintegrasi', 'Dari berbagai perangkat daerah.'),
                 ('Akses informasi', 'Terbuka untuk publik.'), ('Dasar keputusan', 'Membaca data dalam konteks wilayah.')],
          tags=['Web', 'GIS', 'One Map'], svc='web', link=('https://pompy.baritoutarakab.go.id', 'Buka situs POMPy BATARA'), pos='left top'),
-    dict(slug='dashboard-geospasial-dapodik', group='software', title='Dashboard geospasial DAPODIK', client='Diskominfosandi Kab. Barito Utara', year='2024', img='dashboard-geospasial-dapodik.webp',
+    dict(slug='dashboard-geospasial-dapodik', group='software', title='Dashboard geospasial DAPODIK', client='Diskominfosandi Kab. Barito Utara', year='2025', img='dashboard-geospasial-dapodik.webp',
          desc='Peta sebaran sekolah dari data DAPODIK, dengan dashboard analitik untuk mendukung keputusan di bidang pendidikan.',
          seo_desc='Peta sebaran sekolah dari data DAPODIK, dengan dashboard analitik untuk mendukung keputusan di bidang pendidikan. Klien: Diskominfosandi Kab. Barito Utara.',
          lead='Pemetaan data pendidikan untuk membaca sebaran informasi dan mendukung pengambilan keputusan.',

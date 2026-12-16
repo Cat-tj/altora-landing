@@ -64,7 +64,9 @@ def build():
     prep = ''.join(f'<li><span class="sp-mini-ico">{ico(i)}</span><div><b>{e(t)}</b><p>{e(d)}</p></div></li>' for i, t, d in PREP)
     flow = ''.join(f'<li><span class="sp-flow-ico">{ico(i)}</span><b>{e(t)}</b><p>{e(d)}</p></li>' for i, t, d in FLOW)
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
-    offices = ''.join(f'<a href="{e(maps_link(o))}" rel="noopener" target="_blank"><b>{e(o["label"])}</b><span>{e(one_line(o))}</span></a>' for o in OFFICES)
+    # kantor yang tidak menerima kunjungan (cabang Bekasi, keputusan pemilik 16 Des 2026): alamat tanpa tautan peta
+    offices = ''.join(f'<a href="{e(maps_link(o))}" rel="noopener" target="_blank"><b>{e(o["label"])}</b><span>{e(one_line(o))}</span></a>'
+                      if o.get('terima_tamu', True) else f'<div class="sp-office"><b>{e(o["label"])}</b><span>{e(one_line(o))}</span></div>' for o in OFFICES)
     body = f'''<main class="ct-page sp-page">
 <section class="sp-hero"><div class="ct-wrap sp-hero-grid">
 <div><p class="eyebrow eyebrow-purple">Support</p><h1>Butuh bantuan? Kami bantu sampai selesai.</h1>

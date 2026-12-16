@@ -63,7 +63,7 @@ main[id] :is(.bl-body,.bl-article .bl-narrow) h2{font-size:var(--h-article)!impo
   .ft-logo,.ft-reach a,.ft-wa,.ft-col a,.ft-base a{display:inline-flex;align-items:center}
   .ft-col{gap:0}.ft-reach{gap:0}.ft-inline{gap:0}.ft-area,.ft-legal{gap:0 14px}
   .ft-inline a{padding-inline:2px}
-  .ft-offices a{align-items:center}
+  .ft-offices a,.ft-offices .ft-office{align-items:center}
   .nf-page .ct-quick{grid-template-columns:1fr 1fr;gap:10px}
   .nf-page .ct-quick a{padding:12px 14px}.nf-page .ct-ico{display:none}
 }

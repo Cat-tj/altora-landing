@@ -367,7 +367,8 @@ def rich_body(c, msg):
 
 
 def branch_html(c):
-    """Blok kantor cabang di luar Kaltim: ringkasan fakta + kartu alamat + peta pin."""
+    """Blok kantor cabang di luar Kaltim: ringkasan fakta + kartu alamat + peta pin. Kantor yang tidak menerima kunjungan
+    (cabang Bekasi, keputusan pemilik 16 Des 2026) tampil tanpa tautan maupun iframe peta, satu kolom penuh."""
     o = c['branch']
     rows = [('Nama', f'Altora Indonesia – {o["label"]}'), ('Alamat', full_addr(o)), ('Kontak', f'{PHONE_DISPLAY} · {EMAIL}'),
             ('Layanan', 'Aplikasi web & HP, software custom, website, SEO, dashboard'),
@@ -375,13 +376,14 @@ def branch_html(c):
             ('Rekam jejak', f'{FACTS["projects"]} proyek, {FACTS["team"]} ahli in-house')]
     dl = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
     upd = c.get('updated', (TODAY, TODAY_ID))   # halaman berisi khas kota (Tahap 2c) membawa tanggalnya sendiri
-    return (f'<section class="svd-sec" id="kantor"><div class="ct-wrap lc-nap"><div><div class="pd-block-head"><h2>Kantor Altora di {e(c["city"])}</h2></div>'
+    tamu = o.get('terima_tamu', True)
+    return (f'<section class="svd-sec" id="kantor"><div class="ct-wrap{" lc-nap" if tamu else ""}"><div><div class="pd-block-head"><h2>Kantor Altora di {e(c["city"])}</h2></div>'
             f'<div class="lc-facts"><dl>{dl}</dl><p class="lc-note">Diperbarui <time datetime="{upd[0]}">{upd[1]}</time>.</p></div>'
             + (f'<p class="lc-nap-contact"><a href="{e(maps_link(o))}" rel="noopener" target="_blank">Buka di Google Maps →</a></p></div>'
-               if o.get('terima_tamu', True) else
+               if tamu else
                # kantor tanpa kunjungan tamu (cabang Bekasi, keputusan pemilik 16 Des 2026): tanpa ajakan datang, dengan keterangan jujur
                '<p class="lc-nap-contact">Kantor ini tidak menerima kunjungan; pertemuan tatap muka kami atur di lokasi Anda.</p></div>')
-            + f'<div class="lc-nap-map">{map_html(o)}</div></div></section>')
+            + (f'<div class="lc-nap-map">{map_html(o)}</div>' if tamu else '') + '</div></section>')
 
 
 def plain_body(c, msg):
@@ -391,7 +393,8 @@ def plain_body(c, msg):
     svcs = ''.join(f'<a class="lc-svc" href="{u}"><b>{e(t)}</b><span>{e(d)}</span></a>' for u, t, d in svc_list)
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c['faq'])
     nearby = ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in c['nearby'])
-    offices = ''.join(f'<p><b>{e(o["label"])}</b><br/><a href="{e(maps_link(o))}" rel="noopener" target="_blank">{e(one_line(o))}</a></p>' for o in OFFICES)
+    # kantor yang tidak menerima kunjungan (cabang Bekasi): alamat tanpa tautan peta (keputusan pemilik 16 Des 2026)
+    offices = ''.join(f'<p><b>{e(o["label"])}</b><br/>' + (f'<a href="{e(maps_link(o))}" rel="noopener" target="_blank">{e(one_line(o))}</a>' if o.get('terima_tamu', True) else e(one_line(o))) + '</p>' for o in OFFICES)
     proof = proof_html(c) if c.get('proof') else ''
     return f'''<main class="ct-page svd-page lc-page">
 <section class="svd-hero"><div class="ct-wrap svd-hero-grid">
@@ -525,9 +528,10 @@ def nasional_base(k, r, near):
 def cabang_area_entry(c, k, r):
     """Kota Jabodetabek tanpa kantor (regions_nasional.DILAYANI_CABANG) yang dilayani cabang Bekasi (keputusan pemilik 16 Des 2026):
     tatap muka di lokasi klien lewat WhatsApp, pengembangan oleh tim inti di Kalimantan Timur, tidak ada kantor di kota itu, dan kantor
-    cabang tidak menerima kunjungan. Title, description, H1, robots (noindex), dan sitemap tidak berubah; hanya isi halaman."""
+    cabang tidak menerima kunjungan. Title, H1, robots (noindex), dan sitemap tidak berubah; description mengikuti keputusan yang sama."""
     n, o = r['name'], OFFICE[DILAYANI_CABANG[k]]
     c.update(chip=f'Dilayani dari {o["city"]}', updated=UPDATED,
+        desc=f'Software house untuk {n}: aplikasi, website, dan dashboard. Dilayani {label_lc(o)}, tatap muka di lokasi Anda, dikembangkan tim inti di Kalimantan Timur.',
         lead=f'Altora Indonesia adalah software house asal Kalimantan Timur dengan kantor pusat di Balikpapan dan cabang di Samarinda dan Bekasi. '
              f'Perusahaan dan instansi di {n} ({r["seat"]}) kami layani dari {label_lc(o)}: diskusi, demo, dan pelatihan bisa tatap muka di lokasi Anda, '
              'sedangkan aplikasi web dan HP, website, dan dashboard dikembangkan tim inti kami di Kalimantan Timur.',
@@ -545,7 +549,7 @@ def branch_entry(k, r, near):
     o = OFFICE[OFFICE_CITIES[k]]
     n = r['name']
     addr = full_addr(o)
-    return dict(slug=f'software-house-{k}', city=n, area=n, office=o['key'], remote=False, indexed=True, branch=o,
+    return dict(slug=f'software-house-{k}', city=n, area=n, office=o['key'], remote=False, indexed=True, branch=o, chip=f'Cabang {n}',
         proof=r.get('proof', []), proof_head='Contoh proyek software kami', proof_note=f'Proyek tim Altora; dikerjakan bersama cabang {n} untuk klien di {n} dan Jabodetabek.',
         title=f'Software House {n} – Aplikasi, Website & SEO | Altora',
         desc=f'Software house {n}: cabang Altora di Kaliabang Tengah, Bekasi Utara. Jasa pembuatan aplikasi, website, dan SEO untuk bisnis dan instansi di {n}.',

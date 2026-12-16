@@ -202,7 +202,9 @@ if __name__ == '__main__':
     update_sitemap(urls)
     sm = root / 'sitemap.xml'
     t = sm.read_text(encoding='utf-8')
+    # halaman yang menampilkan kartu/detail DAPODIK: tahun diubah 2024 -> 2025 (keputusan pemilik 16 Des 2026)
+    dapodik = {URL, f'{URL}/dashboard-geospasial-dapodik'} | {f'{URL}/{p["slug"]}' for p in PROJECTS if f'href="{URL}/dashboard-geospasial-dapodik"' in detail(p)}
     for u in urls:
-        t = re.sub(r'(<loc>' + re.escape(SITE + u) + r'</loc><lastmod>)[^<]*', r'\g<1>2026-11-18', t)
+        t = re.sub(r'(<loc>' + re.escape(SITE + u) + r'</loc><lastmod>)[^<]*', r'\g<1>' + ('2026-12-16' if u in dapodik else '2026-11-18'), t)
     sm.write_text(t, encoding='utf-8')
     print('halaman:', URL, '+', len(PROJECTS), 'detail')
