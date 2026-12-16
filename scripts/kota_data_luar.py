@@ -180,8 +180,9 @@ KOTA = {
                      'Sebagai ibu kota provinsi, Palangka Raya menjadi tempat banyak kantor instansi Kalimantan Tengah. Proyek instansi menuntut '
                      'dokumen yang tertib: penawaran, kontrak, invoice, dan berita acara serah terima kami siapkan sesuai kebutuhan administrasi, '
                      'dan skema pengadaan tertentu kami bahas dulu bersama tim Anda. Contoh pekerjaan kami di provinsi ini ada di Barito Utara: '
-                     '<a href="/portofolio/pompy-batara">POMPy BATARA</a>, portal peta tematik untuk Diskominfosandi, dan '
-                     '<a href="/portofolio/dashboard-geospasial-dapodik">dashboard geospasial DAPODIK</a>. Kliennya ada di Muara Teweh, bukan di Palangka Raya.'),
+                     '<a href="/portofolio/pompy-batara">POMPy BATARA</a> (portal peta tematik) dan '
+                     '<a href="/portofolio/dashboard-geospasial-dapodik">dashboard geospasial DAPODIK</a>, keduanya untuk Diskominfosandi. Kliennya ada di '
+                     'Muara Teweh, bukan di Palangka Raya.'),
                     ('Satu jam lebih lambat dari Balikpapan',
                      'Sejak 1988 Kalimantan Tengah memakai WIB, sementara kantor kami memakai WITA. Rapat pukul 10.00 di Palangka Raya berarti pukul '
                      '11.00 di Balikpapan. Meeting online dengan tim kami bisa dipesan Senin sampai Jumat hingga pukul 22.00 WITA, atau 21.00 WIB, '
@@ -323,7 +324,8 @@ KOTA = {
                 ],
                 faq=[
                     ('Apakah POMPy BATARA dan dashboard DAPODIK Barito Utara dibuat oleh Altora?',
-                     'Ya. Keduanya dikerjakan tim Altora untuk Diskominfosandi Kabupaten Barito Utara. Ringkasan tiap proyek, termasuk sumber berita penghargaannya, ada di halaman portofolio kami.'),
+                     'Ya. Keduanya dikerjakan tim Altora untuk Diskominfosandi Kabupaten Barito Utara. Ringkasan tiap proyek ada di halaman portofolio '
+                     'kami, termasuk tautan pemberitaan ANTARA tentang Digital Innovation Award 2026 yang diraih Kabupaten Barito Utara melalui POMPy BATARA.'),
                     ('Bisakah perangkat daerah lain di Barito Utara bekerja sama dengan cara yang sama?',
                      'Bisa. Skema pengadaan kami bahas dulu bersama tim Anda, lalu penawaran, kontrak, invoice, dan berita acara serah terima kami '
                      'siapkan. Pengerjaan berjalan jarak jauh dengan demo berkala, dan pertemuan langsung di Muara Teweh bisa dijadwalkan bila diperlukan.'),
@@ -675,6 +677,9 @@ KOTA = {
             ('Kota Bekasi terbagi dalam 12 kecamatan; Kaliabang Tengah adalah kelurahan di Kecamatan Bekasi Utara, dan lokasi industri kota ini '
              'ada di kawasan Rawa Lumbu dan Medan Satria.',
              'https://id.wikipedia.org/wiki/Kota_Bekasi'),
+            ('Kota Bekasi berkembang menjadi tempat tinggal kaum urban; ekonominya ditunjang kegiatan perdagangan, perhotelan, dan restoran '
+             '(bagian Ekonomi).',
+             'https://id.wikipedia.org/wiki/Kota_Bekasi'),
             ('Kabupaten Bekasi adalah daerah yang berbeda dengan ibu kota di Kecamatan Cikarang Pusat; sektor industri pengolahan menyerap tenaga '
              'kerja terbanyak di sana.',
              'https://id.wikipedia.org/wiki/Kabupaten_Bekasi'),
@@ -684,18 +689,18 @@ KOTA = {
         halaman={
             'software-house': dict(
                 lead='Software house Bekasi dengan cabang di Kaliabang Tengah, Bekasi Utara. Dari cabang ini kami membahas kebutuhan, menunjukkan demo, '
-                     'dan melatih pengguna untuk klien di Bekasi dan sekitarnya, sementara pengembangan dikerjakan bersama tim inti Altora di Kalimantan Timur.',
+                     'dan melatih pengguna untuk klien di Bekasi dan sekitarnya.',
                 bagian=[
-                    ('Cabang di Bekasi, tim inti di Kalimantan Timur',
+                    ('Pembagian kerja dalam proyek Anda',
                      'Cabang Bekasi menjadi tempat diskusi kebutuhan, demo, dan pelatihan pengguna, baik di cabang maupun di lokasi Anda. Analisis, '
-                     'desain, dan pengembangan ditangani tim inti Altora di Kalimantan Timur. Karena tim inti memakai WITA, meeting online dengan mereka tersedia pukul 08.00–21.00 WIB, Senin sampai '
-                     'Jumat di luar tanggal merah. Pertemuan di cabang Bekasi kami atur lewat WhatsApp.'),
+                     'desain, dan pengembangan ditangani tim inti Altora di Kalimantan Timur. Pertemuan di cabang Bekasi kami atur lewat WhatsApp.'),
                     ('Kota Bekasi dan Kabupaten Bekasi',
                      'Cabang kami berada di Kota Bekasi, kota penyangga di sisi timur Jakarta yang berkembang sebagai tempat tinggal warga urban, dengan '
-                     'ekonomi yang banyak bertumpu pada perdagangan, hotel, dan restoran. Kabupaten Bekasi, dengan ibu kota di Cikarang Pusat, adalah '
-                     'wilayah berbeda tempat industri pengolahan menyerap tenaga kerja terbanyak. Kebutuhannya pun berbeda: di kota, website dan '
-                     'aplikasi pemesanan untuk klinik, sekolah, dan usaha jasa; di kawasan industri, absensi shift, stok, dan laporan produksi. '
-                     'Keduanya kami layani dari cabang yang sama. Lihat juga pilihan untuk <a href="/industri/korporasi">perusahaan</a>.'),
+                     'kawasan industri di Rawa Lumbu dan Medan Satria serta kegiatan perdagangan, perhotelan, dan restoran. Kabupaten Bekasi, dengan ibu '
+                     'kota di Cikarang Pusat, adalah wilayah berbeda tempat industri pengolahan menyerap tenaga kerja terbanyak. Kebutuhannya pun '
+                     'beragam: website dan aplikasi pemesanan untuk klinik, sekolah, dan usaha jasa, serta absensi shift, stok, dan laporan produksi di '
+                     'kawasan industri. Kedua wilayah kami layani dari cabang yang sama. Lihat juga '
+                     '<a href="/industri/korporasi">aplikasi, website, dan SEO untuk perusahaan</a>.'),
                 ],
                 faq=[
                     ('Apakah jadwal meeting online Altora memakai WIB?',
@@ -705,9 +710,9 @@ KOTA = {
                      'Ya, untuk software, aplikasi, website, dan SEO. Cikarang Pusat adalah ibu kota Kabupaten Bekasi, wilayah yang berbeda dari Kota '
                      'Bekasi tempat cabang kami. Diskusi dan pelatihan bisa dijadwalkan di lokasi Anda, tetapi pengadaan dan pemasangan perangkat tidak '
                      'kami layani di luar Kalimantan Timur.'),
-                    ('Kenapa pengembangan aplikasi klien Bekasi dikerjakan bersama tim di Kalimantan Timur?',
-                     'Tim inti Altora yang berjumlah 13 ahli in-house berada di Kalimantan Timur, tempat Altora berdiri pada 2019. Dengan begitu klien di '
-                     'Bekasi ditangani tim yang sama yang mengerjakan proyek kami lainnya, dengan kontrak tertulis, invoice, dan berita acara serah terima yang sama.'),
+                    ('Apakah klien di Bekasi ditangani tim yang sama dengan proyek Altora lainnya?',
+                     'Ya. Klien di Bekasi ditangani tim in-house yang sama yang mengerjakan proyek kami lainnya, dengan kontrak tertulis, invoice, dan '
+                     'berita acara serah terima yang sama.'),
                 ],
             ),
             'aplikasi': dict(
@@ -822,8 +827,8 @@ CATATAN_KLAIM = [
     ('cabang Bekasi di Kaliabang Tengah, Kec. Bekasi Utara; melayani software, aplikasi, website, dan SEO untuk klien di Bekasi dan '
      'sekitarnya; diskusi kebutuhan dan pelatihan pengguna bisa langsung', 'scripts/site_data.py:16-20; scripts/build_area.py:46-47 (di HEAD a804d454)'),
     ('diskusi kebutuhan, demo, dan pelatihan pengguna bisa dijadwalkan di cabang Bekasi atau di lokasi Anda', 'scripts/build_local.py:529 (di HEAD a804d454)'),
-    ('pengembangan bersama tim inti Altora di Kalimantan Timur: 13 ahli in-house, 50+ proyek', 'scripts/build_local.py:524; scripts/site_data.py:31 (di HEAD a804d454)'),
-    ('Altora berdiri pada 2019, asal Kalimantan Timur', 'scripts/site_data.py:31, 120, 122 (di HEAD a804d454)'),
+    ('analisis, desain, dan pengembangan ditangani tim inti Altora di Kalimantan Timur; klien Bekasi ditangani tim in-house yang sama '
+     '(13 ahli in-house)', 'scripts/build_local.py:524; scripts/site_data.py:31 (di HEAD a804d454)'),
     ('pengadaan dan pemasangan perangkat (CCTV, Starlink) khusus Kalimantan Timur; tim lapangan perangkat hanya di Kaltim',
      'scripts/build_local.py:528; scripts/build_area.py:350, 352 (di HEAD a804d454)'),
     ('jenis perangkat yang dipasang Altora (jaringan, CCTV, server rack, GPS tracker, kit Starlink), dipakai hanya untuk menyatakan tidak '

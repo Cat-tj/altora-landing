@@ -395,7 +395,7 @@ def plain_body(c, msg):
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/beranda">Beranda</a><span>/</span><span>{e(c["h1"])}</span></nav>
 <p class="eyebrow eyebrow-purple">Altora Indonesia · {e(c["city"])}</p><h1>{e(c["h1"])}</h1><p class="ct-lead">{e(c["lead"])}</p>
 <div class="svd-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="svd-link" href="#lihat-juga">Lihat juga</a></div></div>
-<figure class="svd-hero-pic"><img alt="{e(HERO_ALT)}" src="{HERO}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">{e(c["city"])}</span><span class="svd-chip svd-chip-1">{"Dikerjakan jarak jauh" if c.get("remote") else "Tim lokal"}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
+<figure class="svd-hero-pic"><img alt="{e(HERO_ALT)}" src="{HERO}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">{e(c["city"])}</span><span class="svd-chip svd-chip-1">{e(c["chip"]) if c.get("chip") else "Dikerjakan jarak jauh" if c.get("remote") else "Tim lokal"}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
 </div></section>
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Kenapa memilih Altora di {e(c["city"])}</h2></div><div class="svd-dos lc-why">{why}</div></div></section>
 <section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid"><div class="pd-block-head"><h2>{"Kebutuhan yang umum di " if c.get("remote") else "Kebutuhan yang sering kami kerjakan di "}{e(c["city"])}</h2></div><ul class="lc-needs">{needs}</ul></div></section>
@@ -468,7 +468,8 @@ def region_entry(k, r):
     near = [n for n in r['near'] if n in AREA_CITIES and _idx(n)][:3]
     if k in OFFICE_CITIES:
         return branch_entry(k, r, near)
-    return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office=r['office'],
+    # chip hero: kantor yang melayani, bukan "Tim lokal" (daerah ini tidak punya kantor Altora; review SEO Tahap 2c, 16 Des 2026)
+    return dict(slug=f'software-house-{k}', city=r['name'], area=r['name'], office=r['office'], chip=f'Dilayani dari {o["city"]}',
         title=fit_title(f'Software House {r["name"]}: Aplikasi & Website | Altora', f'Software House {r["name"]} | Altora'),
         desc=f'Software house untuk {r["name"]}: aplikasi custom, website, dan SEO. Dilayani tim Altora dari {o["city"]}, Kalimantan Timur, sejak 2019.',
         h1=f'Software house {r["name"]}',

@@ -251,12 +251,15 @@ def page(skey, ckey):
              (''.join(t2a_link(u, t) for u, t in L['links']) if L else ''))
     if skey == 'cctv':
         links += ''.join(f'<a href="{u}">{e(t)}</a>' for u, t in CCTV_RELATED.get(ckey, ()))
-    msg = f'Halo Altora, saya di {c["name"]} dan butuh {s["short"].lower()}.'
+    # Nama layanan di tengah kalimat (pesan WhatsApp, alt hero, judul bukti proyek, CTA): huruf kecil, tetapi singkatan seperti SEO tetap
+    # kapital di halaman Tahap 2c ("Butuh jasa SEO di ..."; review SEO Tahap 2c, 16 Des 2026). Halaman lain tetap .lower() (byte-identik).
+    short_lc = ' '.join(w if w.isupper() else w.lower() for w in s['short'].split()) if K else s['short'].lower()
+    msg = f'Halo Altora, saya di {c["name"]} dan butuh {short_lc}.'
     robots = 'index,follow,max-image-preview:large' if is_indexed(ckey) else 'noindex,follow'
     proof = [PF_BY[x] for x in proof_for(skey, ckey) if x in PF_BY]
-    proof_html = ('' if not proof else f'<section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek {e(s["short"].lower())} kami</h2>'
+    proof_html = ('' if not proof else f'<section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek {e(short_lc)} kami</h2>'
                   f'<p>{e(L["proof_note"]) if L else proof_note(proof)}</p></div><div class="pf-grid">' + ''.join(pf_card(p) for p in proof) + '</div></div></section>')
-    hero_alt = f'Ilustrasi layanan {s["short"].lower()} Altora Indonesia untuk {c["name"]}'
+    hero_alt = f'Ilustrasi layanan {short_lc} Altora Indonesia untuk {c["name"]}'
     clients_p = '' if c.get('needs') else f'<p>Di kota ini, klien kami antara lain {e(c["sectors"])}.</p>' if not nas else f'<p>Klien kami di {e(c["name"])} antara lain {e(c["sectors"])}.</p>'
     local_offices = [o for o in OFFICES if o['city'] == c['name']]
     ld = {'@context': 'https://schema.org', '@graph': [org()] + [office_node(o) for o in local_offices] + [
@@ -272,7 +275,15 @@ def page(skey, ckey):
         ld['@graph'].insert(len(ld['@graph']) - 3, {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': title, 'description': desc,
             'inLanguage': 'id-ID', 'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'},
             'dateModified': UPDATED[0]})
-    office_html = f'<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{"Cara kami bekerja untuk klien di " + e(c["name"]) if nas else "Tim lokal dan kunjungan ke lokasi"}</h2><p>{e(c["base"])}</p>{clients_p}</div></div></section>'
+    # Kota Kaltim tanpa kantor (REGIONS, dilayani dari cabang Samarinda atau kantor pusat Balikpapan): chip hero dan judul section kantor
+    # menyebut kantor yang melayani, bukan "Tim lokal" (review SEO Tahap 2c, 16 Des 2026). Samarinda dan Balikpapan (punya kantor) serta
+    # kota di luar Kaltim (nas) tidak berubah.
+    served_from = None if nas or local_offices else office_of(c)
+    chip_1 = ('Dikerjakan jarak jauh' if nas and not local_offices else ('Cabang ' + c['name'] if nas else
+              'Dilayani dari ' + served_from['city'] if served_from else 'Tim lokal'))
+    office_head = ('Cara kami bekerja untuk klien di ' + c['name'] if nas else
+                   'Kunjungan dari ' + label_lc(served_from) if served_from else 'Tim lokal dan kunjungan ke lokasi')
+    office_html = f'<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>{e(office_head)}</h2><p>{e(c["base"])}</p>{clients_p}</div></div></section>'
     # halaman berisi khusus kota: kantor & kunjungan + section lokal (pilihan, proses, serah terima) sesudah bukti proyek
     # (halaman lain tetap byte-identik: local_pre/local_end kosong, local_mid = section kantor seperti sebelumnya)
     local_pre = '' if not L else facts_sec(L['facts_head'], L['facts']) + '\n'
@@ -284,7 +295,7 @@ def page(skey, ckey):
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/area-layanan">Area layanan</a><span>/</span><span>{e(c["name"])}</span></nav>
 <p class="eyebrow eyebrow-purple">Altora Indonesia{" · " + e(c["name"]) + ", " + e(c["seat"]) if nas else ""}</p><h1>{e(h1)}</h1><p class="ct-lead">{e(L["lead"] if L else T2C.lead(K, url) if K else fmt(s["lead"], c))}</p>
 <div class="svd-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="svd-link" href="#lihat-juga">Lihat juga</a></div></div>
-<figure class="svd-hero-pic"><img alt="{e(hero_alt)}" src="{s["hero"]}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">{e(s["short"]) if not nas else e(c["name"])}</span><span class="svd-chip svd-chip-1">{"Dikerjakan jarak jauh" if nas and not local_offices else ("Cabang " + c["name"] if nas else "Tim lokal")}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
+<figure class="svd-hero-pic"><img alt="{e(hero_alt)}" src="{s["hero"]}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">{e(s["short"]) if not nas else e(c["name"])}</span><span class="svd-chip svd-chip-1">{e(chip_1)}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
 </div></section>
 {local_pre}<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2></div><div class="svd-dos">{dos}</div></div></section>
 {local_mid}
@@ -294,7 +305,7 @@ def page(skey, ckey):
 <section class="svd-sec" id="lihat-juga"><div class="ct-wrap">
 <div class="svd-related"><b>Lihat juga</b>{links}</div></div></section>
 <section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>{"Pertanyaan seputar " + e(s["short"].lower()) + " di " + e(c["name"]) if L else e(T2C.faq_head(skey, c["name"])) if K else "Pertanyaan umum"}</h2></div><div>{faq}</div></div></section>
-<section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Butuh {e(s["short"].lower())} di {e(c["name"])}?</h2><p>Ceritakan kebutuhan Anda. Diskusi awal gratis.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
+<section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Butuh {e(short_lc)} di {e(c["name"])}?</h2><p>Ceritakan kebutuhan Anda. Diskusi awal gratis.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
 </main>'''
     extra = '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261209b"/>' if proof else ''
     if L or K:

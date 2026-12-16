@@ -170,7 +170,7 @@ KOTA = {
       ('Wilayahnya terdiri dari lima kecamatan (Laham, Long Apari, Long Bagun, Long Hubung, Long Pahangai) dan 50 kampung; penduduknya sebagian besar Dayak, '
        'antara lain Kenyah, Kayan, Bahau, dan Penihin, dengan tradisi tari Hudoq.',
        'https://id.wikipedia.org/wiki/Kabupaten_Mahakam_Ulu'),
-      ('Sungai Mahakam menjadi penghubung Samarinda dengan kampung-kampung di pedalaman, termasuk Long Bagun; saat air dangkal, kapal hanya bisa menjangkau Long Iram.',
+      ('Sungai Mahakam menjadi penghubung Samarinda dengan kampung-kampung di pedalaman, termasuk Long Bagun; saat air dangkal, perjalanan kapal bisa terhambat.',
        'https://setkab.go.id/taksi-air-urat-nadi-yang-masih-berdenyut-di-mahakam/'),
       ('Pemberitaan memakai singkatan Mahulu untuk Kabupaten Mahakam Ulu.',
        'https://kaltim.antaranews.com/berita/54667/mahulu-terapkan-subsidi-ongkos-angkutan-sungai'),
@@ -187,7 +187,7 @@ KOTA = {
            '<a href="/portofolio/dashboard-geospasial-dapodik">dashboard geospasial DAPODIK</a> untuk Diskominfosandi Kabupaten Barito Utara, '
            'yang memetakan sekolah dan indikatornya per wilayah.'),
           ('Kunjungan yang direncanakan, pekerjaan yang tidak berhenti',
-           'Perjalanan dari Samarinda ke hulu Mahakam banyak memakai jalur sungai, dan saat air dangkal kapal hanya bisa sampai Long Iram. Karena itu '
+           'Dari Samarinda, hulu Mahakam banyak dijangkau lewat jalur sungai, dan saat air dangkal perjalanan kapal bisa terhambat. Karena itu '
            'kunjungan tim kami ke Ujoh Bilang atau kampung lain kami rencanakan untuk hal yang memang perlu tatap muka: menggali kebutuhan di awal '
            'dan melatih pengguna. Di antara kunjungan, pengembangan berjalan dari cabang Samarinda dengan demo per tahap lewat video call, dan '
            'pertanyaan pengguna dijawab lewat WhatsApp.'),
@@ -217,8 +217,9 @@ KOTA = {
           ('Barang dan perjalanan di sepanjang sungai',
            'Sungai Mahakam adalah jalur penghubung antara Samarinda dan kampung di pedalaman, termasuk Long Bagun. Untuk barang yang dikirim ke '
            'kampung, aplikasi bisa mencatat apa yang dimuat, kapan berangkat, dan siapa yang menerima, dengan foto dan tanda tangan penerima di HP. '
-           'Untuk komunikasi kapal, kami pernah memasang radio marine VHF bagi transportasi di <a href="/portofolio/fleet-radio-kapal">perairan Mahakam</a>, '
-           'bersama GPS tracker untuk armada logistik tambang di Kalimantan Timur. Bila armada Anda memakai GPS tracker, posisinya bisa tampil di dashboard yang sama.'),
+           'Untuk komunikasi kapal, contoh pekerjaan kami di Kalimantan Timur adalah <a href="/portofolio/fleet-radio-kapal">radio marine VHF untuk '
+           'transportasi perairan Sungai Mahakam</a>, satu proyek dengan GPS tracker armada logistik tambang. Bila armada Anda memakai GPS tracker, '
+           'posisinya bisa tampil di dashboard yang sama.'),
         ],
         faq=[
           ('Bisakah petugas puskesmas di kampung hulu mengisi laporan tanpa internet?',

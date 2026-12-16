@@ -30,8 +30,8 @@ KOTA = {
            'dulu, lalu bagian yang khas proses Anda dibuat khusus.'),
           ('Tiga kecamatan, satu tim dari Samarinda',
            'Bontang hanya terdiri atas tiga kecamatan: Bontang Utara, Bontang Selatan, dan Bontang Barat. Kota ini kami layani dari '
-           'cabang Samarinda. Diskusi kebutuhan dan pelatihan pengguna dijadwalkan di kantor Anda, sehingga satu kunjungan bisa '
-           'mencakup kantor dan gudang sekaligus. Di antara kunjungan, analisis, demo per tahap, dan dukungan berjalan lewat video call '
+           'cabang Samarinda. Diskusi kebutuhan dan pelatihan pengguna bisa dijadwalkan di kantor atau lokasi kerja Anda. '
+           'Di antara kunjungan, analisis, demo per tahap, dan dukungan berjalan lewat video call '
            'dan WhatsApp, ditangani tim in-house yang sama dari awal sampai serah terima.'),
           ('Software dan perangkat dalam satu pekerjaan',
            'Di lingkungan industri, aplikasi sering perlu tersambung ke kamera, sensor, atau internet cadangan. Tim lapangan Altora '
@@ -207,7 +207,7 @@ KOTA = {
   # ═══════════════════════════════════════════════════════════════════════════════════════════
   'kutai-kartanegara': dict(
     fakta=[
-      ('Kutai Kartanegara beribu kota di Tenggarong. Sungai Mahakam menjadi jalur transportasi utama, dan sebagian besar permukimannya berada di tepi sungai.',
+      ('Kutai Kartanegara beribu kota di Tenggarong. Sungai Mahakam menjadi jalur transportasi utama, dan sebagian besar permukimannya berada di tepi Sungai Mahakam dan anak-anak sungainya.',
        'https://id.wikipedia.org/wiki/Kabupaten_Kutai_Kartanegara'),
       ('Pertambangan dan penggalian, yaitu migas dan batu bara, menjadi sektor terbesar dalam perekonomian Kutai Kartanegara.',
        'https://id.wikipedia.org/wiki/Kabupaten_Kutai_Kartanegara'),
@@ -348,7 +348,7 @@ KOTA = {
              'tambak di Delta Mahakam, serta site tambang dan kebun. Tim dari cabang Samarinda mensurvei, memasang, dan menguji koneksi di lokasi.',
         bagian=[
           ('Tepi sungai dan pepohonan tinggi',
-           'Sebagian besar permukiman Kutai Kartanegara berada di tepi Mahakam, dan pandangan ke langit bisa terhalang pohon atau atap '
+           'Sebagian besar permukiman Kutai Kartanegara berada di tepi Sungai Mahakam dan anak-anak sungainya, dan pandangan ke langit bisa terhalang pohon atau atap '
            'di sekitarnya. Karena itu survei dimulai dari mencari titik dengan pandangan langit paling terbuka, lalu menentukan dudukan: '
            'kickstand di atap, pipe adapter di tiang, atau tiang tambahan bila perlu. Kit Standard membawa kabel 15 meter; bila titik '
            'dengan langit paling terbuka lebih jauh dari ruangan, kami sarankan kit dengan kabel lebih panjang. Tiang dibumikan dengan grounding anti-petir.'),
