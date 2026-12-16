@@ -40,6 +40,8 @@
 .lc-facts dt{color:#6B5BD2;font-weight:700;font-size:.88rem}
 .lc-facts dd{margin:0;color:#2B3352;font-size:.92rem;line-height:1.55}
 .lc-facts-sec{padding-top:0}
+/* paragraf jawaban langsung di atas ringkasan (Starlink Samarinda & Balikpapan, 16 Des 2026) */
+.lc-answer{max-width:68ch;margin:0 0 16px;color:#2B3352;font-size:1rem;line-height:1.65;text-wrap:pretty}
 .lc-steps{counter-reset:s;list-style:none}
 @media(max-width:560px){.lc-page .lc-facts dl div{grid-template-columns:1fr;gap:2px}}
 /* SEO Tahap 2c: bagian isi khas kota (h2 + satu paragraf bacaan) di halaman uang kota */

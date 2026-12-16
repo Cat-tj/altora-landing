@@ -12,7 +12,7 @@ import html, json, pathlib, re, sys
 from urllib.parse import quote
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_area import shell, update_sitemap, CITIES as AREA, SITE, WA, office_of
-from site_data import ORG_ID, org, with_city, label_lc
+from site_data import ORG_ID, NAME, PHONE_DISPLAY, org, with_city, label_lc
 from pengadaan_data import PRODUCTS as PG
 from site_data import OFFICES, office_node, office_id
 from pengadaan_data import IMG_SIZE as PG_SIZE
@@ -141,16 +141,21 @@ def faq_ld(items):
 
 
 def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, sections, faq, links, msg, facts='', modified=TODAY, updated=None,
-           faq_head='Pertanyaan umum'):
+           faq_head='Pertanyaan umum', office=None):
+    # office: kantor yang melayani (site_data.OFFICES). Bila diisi (Starlink Samarinda/Balikpapan, 16 Des 2026), simpul kantornya
+    # (office_node, @id sama dengan beranda dan halaman kota) ikut di graf dan menjadi Service.provider, dengan areaServed kota + Kaltim.
     # dateModified: `updated` (tanggal, label) dari kota_utama_data (Starlink Samarinda/Balikpapan, Tahap 2b) didahulukan;
     # selain itu `modified` (INFRA_DATE untuk CCTV perusahaan, Tahap 2a; bawaan TODAY)
     c = AREA[k]
-    ld = {'@context': 'https://schema.org', '@graph': [org(),
+    area = {'@type': 'City' if k in ('samarinda', 'balikpapan', 'bontang') else 'AdministrativeArea', 'name': c['name']}
+    if office:   # format sama dengan infra_page: Kaltim + kota
+        area = [{'@type': 'AdministrativeArea', 'name': 'Kalimantan Timur'}, area]
+    ld = {'@context': 'https://schema.org', '@graph': [org()] + ([office_node(office)] if office else []) + [
         {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'id-ID',
          'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'}, 'dateModified': updated[0] if updated else modified},
         {'@type': 'Service', '@id': SITE + url + '#layanan', 'name': h1, 'description': desc, 'url': SITE + url, 'serviceType': kind,
-         'areaServed': {'@type': 'City' if k in ('samarinda', 'balikpapan', 'bontang') else 'AdministrativeArea', 'name': c['name']},
-         'provider': {'@id': ORG_ID}},
+         'areaServed': area,
+         'provider': {'@id': office_id(office) if office else ORG_ID}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Beranda', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Pengadaan', 'item': SITE + '/pengadaan'},
@@ -204,7 +209,12 @@ def starlink_page(k):
                   ('Status', 'Bukan mitra resmi Starlink; penawaran tertulis, invoice, dan berita acara'),
                   ('Harga', 'Penawaran tertulis setelah lokasi dan kebutuhan jelas')]
     dl = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in facts_rows)
-    facts = (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts"><h2>Ringkasan: {"jasa pasang " if L else ""}Starlink di {e(name)}</h2><dl>{dl}</dl>'
+    # Paragraf jawaban langsung (16 Des 2026, Samarinda & Balikpapan): 3 kalimat yang bisa dikutip apa adanya oleh mesin pencari/asisten AI;
+    # alamat dan telepon dari site_data, tetap menyebut bahwa Altora bukan mitra resmi Starlink.
+    answer = (f'<p class="lc-answer">Jasa instalasi Starlink di {e(name)}: {e(NAME)}, {e(label_lc(o))} di {e(with_city(o))}, mengirim teknisi pasang Starlink '
+              f'untuk {e(L["answer_work"])}. Hubungi WhatsApp atau telepon {e(PHONE_DISPLAY)} untuk jadwal survei. Altora bukan mitra resmi Starlink; '
+              'kami pemasang dan integrator kit Starlink, khusus Kalimantan Timur.</p>') if L else ''
+    facts = (f'<section class="svd-sec lc-facts-sec" id="ringkasan"><div class="ct-wrap"><div class="lc-facts"><h2>Ringkasan: {"jasa pasang " if L else ""}Starlink di {e(name)}</h2>{answer}<dl>{dl}</dl>'
              f'<p class="lc-note">Diperbarui <time datetime="{upd[0]}">{upd[1]}</time>.</p></div></div></section>')
     steps = [('Chat lokasi & kebutuhan', 'Kirim titik lokasi, jenis bangunan atau kapal, dan jumlah pengguna lewat WhatsApp.'),
              ('Survei & rekomendasi kit', 'Kami cek pandangan langit, jalur kabel, dan sumber daya, lalu menyarankan tipe kit.'),
@@ -237,6 +247,8 @@ def starlink_page(k):
     links = [('/pengadaan#starlink', 'Katalog kit Starlink'), ('/infrastruktur-hardware-kaltim', 'Infrastruktur & hardware Kaltim'),
              (f'/software-house-{k}', f'Software house {name}')] + ([(f'/jasa-pasang-cctv-{k}', f'Jasa pasang CCTV {name}')] if k in CCTV or k == 'samarinda' else []) + \
             [(f'/jual-starlink-{n}', f'Kit Starlink {AREA[n]["name"]}') for n in c.get('near', []) if n in STARLINK][:3]
+    if k != 'samarinda' and not any(u == '/jual-starlink-samarinda' for u, _ in links):   # 16 Des 2026: setiap halaman Starlink kota menaut ke Samarinda
+        links.append(('/jual-starlink-samarinda', 'Jasa instalasi Starlink Samarinda'))
     if L:   # tautan tambahan (4 halaman satu kota, kota pasangan, portofolio, area layanan, tahap 2a); tanpa alamat ganda
         seen = set()
         links = [x for x in links + L['links'] if not (x[0] in seen or seen.add(x[0]))]
@@ -244,7 +256,8 @@ def starlink_page(k):
     return url, common('Pengadaan dan pemasangan kit Starlink', k, url, title, desc, h1, lead, L['eyebrow'] if L else f'Kit Starlink · {name} · Kalimantan Timur',
                        '/assets/img/pengadaan/starlink-v5.webp', f'Kit Starlink untuk pemasangan di {name}', [name, 'Survei & pasang', 'Khusus Kaltim'],
                        sections, faq, links, msg, facts, updated=upd if L or K else None,
-                       faq_head=f'Pertanyaan seputar jasa pasang Starlink di {name}' if L else T2C.faq_head('starlink', name) if K else 'Pertanyaan umum')
+                       faq_head=f'Pertanyaan seputar jasa pasang Starlink di {name}' if L else T2C.faq_head('starlink', name) if K else 'Pertanyaan umum',
+                       office=o if L else None)
 
 
 def cctv_page(k):

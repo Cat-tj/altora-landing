@@ -12,6 +12,10 @@ tautannya menjadi tautan biasa. t2a_wrap() tetap ada (tanpa efek selama T2A koso
 import html
 import re
 
+from site_data import OFFICES, PHONE_DISPLAY, with_city
+
+_OFC = {o['key']: o for o in OFFICES}
+
 e = lambda t: html.escape(str(t), quote=True)
 
 UPDATED = ('2026-12-16', '16 Desember 2026')   # tanggal isi halaman uang terakhir diubah (tampil + schema dateModified + sitemap)
@@ -326,12 +330,15 @@ AREA[('website', 'balikpapan')] = dict(
 STARLINK_LOCAL = {}
 
 STARLINK_LOCAL['samarinda'] = dict(
-    title='Jasa Pasang Starlink Samarinda & Jual Kit | Altora',
-    desc='Jasa pasang Starlink Samarinda: survei titik, mounting, grounding, dan Wi-Fi untuk rumah, kantor, serta kapal di Sungai Mahakam. Jual kit, khusus Kaltim.',
-    h1='Jasa pasang Starlink Samarinda untuk rumah, kantor, dan kapal Mahakam',
+    # 16 Des 2026: kata yang dipakai orang bertanya ke asisten AI ('jasa instalasi Starlink Samarinda', 'teknisi pasang Starlink', 'di mana')
+    title='Jasa Instalasi Starlink Samarinda & Jual Kit | Altora',
+    desc='Jasa instalasi Starlink Samarinda dari cabang Palaran: survei titik, mounting, grounding, dan Wi-Fi untuk rumah, kantor, serta kapal Mahakam. Khusus Kaltim.',
+    h1='Jasa instalasi dan pasang Starlink Samarinda untuk rumah, kantor, dan kapal Mahakam',
     eyebrow='Jasa pasang Starlink · Samarinda · Kalimantan Timur',
-    lead='Tim Altora dari kantor cabang Samarinda di Palaran memasang Starlink untuk rumah dan ruko di pinggiran kota yang belum terjangkau fiber, kantor yang butuh '
-         'internet cadangan, serta kapal dan tongkang di Sungai Mahakam. Kami survei titik, memasang dudukan dan grounding, lalu menyebar Wi-Fi sampai ke titik kerja.',
+    lead='Teknisi Altora dari kantor cabang Samarinda di Palaran mengerjakan instalasi Starlink untuk rumah dan ruko di pinggiran kota yang belum terjangkau fiber, kantor yang butuh '
+         'internet cadangan, serta kapal dan tongkang di Sungai Mahakam. Pemasangan dimulai dari survei titik, lalu dudukan dan grounding, sampai Wi-Fi menyala di titik kerja.',
+    # paragraf jawaban langsung di atas ringkasan (build_kaltim_hw.starlink_page menyusunnya dengan alamat & telepon dari site_data)
+    answer_work='survei titik, pemasangan dudukan dan grounding, serta pengaturan Wi-Fi di rumah, kantor, dan kapal',
     layanan='Jasa pasang Starlink: survei titik, mounting, grounding, Wi-Fi, failover dual-WAN, dan daya surya. Kit Starlink juga bisa dibeli saja, tanpa pemasangan',
     untuk='Rumah dan ruko di pinggiran kota, kantor, serta kapal dan tongkang di Sungai Mahakam',
     sections=[
@@ -346,7 +353,7 @@ STARLINK_LOCAL['samarinda'] = dict(
                        'Untuk armada kapal dan tongkang, lihat juga [Starlink kapal dan tongkang](/starlink-kapal-tongkang).',
                   sec_id='kapal'),
     ],
-    dos_head='Yang termasuk jasa pasang Starlink di Samarinda',
+    dos_head='Yang termasuk jasa instalasi Starlink di Samarinda',
     steps_head='Cara pesan jasa pasang Starlink di Samarinda',
     office_extra='Dari cabang ini tim pemasang juga berangkat ke daerah lain di Kalimantan Timur sesuai jadwal, misalnya Kutai Kartanegara, Bontang, dan Mahakam Ulu.',
     faq=[('Apakah Altora agen atau mitra resmi Starlink di Samarinda?',
@@ -360,8 +367,9 @@ STARLINK_LOCAL['samarinda'] = dict(
          ('Berapa biaya jasa pasang Starlink di Samarinda?',
           'Kami tidak memasang daftar harga karena dudukan, kabel, Wi-Fi, dan kebutuhan daya berbeda di tiap lokasi dan tiap kapal. Kirim titik lokasi, jenis bangunan '
           'atau kapal, dan jumlah pengguna lewat WhatsApp; kami balas dengan penawaran tertulis.'),
-         ('Dari mana tim pemasang Starlink untuk Samarinda berangkat?',
-          'Dari kantor cabang Altora di Jl. Dayak ASB, Bukuan, Kec. Palaran. Tim yang sama juga memasang di daerah lain di Kalimantan Timur sesuai jadwal, '
+         ('Di mana jasa instalasi Starlink di Samarinda?',
+          f"Di kantor cabang Altora Indonesia, {with_city(_OFC['samarinda'])}. Dari cabang ini teknisi pasang Starlink datang ke lokasi Anda untuk survei dan pemasangan; "
+          f'jadwalnya kami sepakati lewat WhatsApp atau telepon {PHONE_DISPLAY}. Tim yang sama juga memasang di daerah lain di Kalimantan Timur sesuai jadwal, '
           'misalnya Kutai Kartanegara, Bontang, dan Mahakam Ulu.'),
          ('Apakah kelurahan atau dinas di Samarinda bisa memesan lewat pengadaan instansi?',
           'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai administrasi instansi. Untuk perangkat lain, Pemerintah Kota Samarinda '
@@ -376,9 +384,10 @@ STARLINK_LOCAL['balikpapan'] = dict(
     desc='Jasa pasang Starlink Balikpapan: internet cadangan kantor dan gudang dengan failover, Wi-Fi, dan grounding, juga di kapal dan tugboat. Jual kit, khusus Kaltim.',
     h1='Jasa pasang Starlink Balikpapan untuk kantor, gudang, dan kapal',
     eyebrow='Jasa pasang Starlink · Balikpapan · Kalimantan Timur',
-    lead='Tim Altora dari kantor pusat di Balikpapan Utara memasang Starlink sebagai jalur internet kedua untuk kantor dan gudang, di kapal pendukung dan tugboat '
+    lead='Tim Altora dari kantor pusat di Balikpapan Utara mengerjakan instalasi Starlink sebagai jalur internet kedua untuk kantor dan gudang, di kapal pendukung dan tugboat '
          'di Teluk Balikpapan, serta di lokasi baru yang belum ada jaringan. Kami survei titik, memasang dudukan dan grounding, menyambungkan Starlink ke router, '
          'lalu menguji koneksinya bersama Anda.',
+    answer_work='survei titik, pemasangan dudukan dan grounding, router failover dual-WAN, serta Wi-Fi di kantor, gudang, dan kapal',
     layanan='Jasa pasang Starlink: survei titik, mounting, grounding, router failover dual-WAN, Wi-Fi, dan daya surya. Kit Starlink juga bisa dibeli saja, tanpa pemasangan',
     untuk='Kantor dan gudang yang butuh internet cadangan, kapal pendukung dan tugboat, serta lokasi baru dan proyek',
     sections=[
@@ -410,6 +419,9 @@ STARLINK_LOCAL['balikpapan'] = dict(
          ('Apa saja yang menentukan biaya pasang Starlink di kantor Balikpapan?',
           'Tipe kit, dudukan, panjang kabel, kebutuhan Wi-Fi dan daya, serta perlu tidaknya router failover dual-WAN. Kami tidak memasang daftar harga; '
           'setelah lokasi dan kebutuhan jelas, penawaran tertulis kami kirim lewat chat.'),
+         ('Di mana jasa instalasi Starlink di Balikpapan?',
+          f"Di kantor pusat Altora Indonesia, {with_city(_OFC['balikpapan-utara'])}. Dari kantor ini teknisi kami datang ke lokasi Anda untuk survei dan pemasangan; "
+          f'jadwalnya kami sepakati lewat WhatsApp atau telepon {PHONE_DISPLAY}.'),
          ('Apakah gudang atau kantor proyek di Penajam Paser Utara dan IKN juga dilayani dari Balikpapan?',
           'Ya. Penajam Paser Utara, IKN Nusantara, dan Paser kami layani dari kantor pusat di Balikpapan Utara. Jadwal survei dan pemasangan kami sepakati lewat WhatsApp.'),
          ('Dokumen apa yang disiapkan untuk pengadaan kantor atau instansi?',

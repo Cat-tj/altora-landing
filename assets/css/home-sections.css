@@ -132,6 +132,7 @@
 .hm-kc-txt b{display:block;color:var(--ink);font-size:.95rem;font-weight:700;line-height:1.25}
 .hm-kc-txt small{display:block;margin-top:2px;color:var(--muted);font-size:.8rem;line-height:1.4}
 .hm-fine{margin:18px auto 0;max-width:70ch;color:var(--muted);font-size:.8rem;line-height:1.55;text-align:center}
+.hm-fine a{color:#5B3FC4;font-weight:700}
 
 @media(max-width:1080px){.hm-track{grid-auto-columns:minmax(240px,calc((100% - 36px) / 3))}}
 @media(max-width:980px){.hm-reach-grid{grid-template-columns:minmax(0,1fr)}.reach{min-height:420px}}

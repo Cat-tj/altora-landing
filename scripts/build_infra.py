@@ -86,6 +86,7 @@ def home_blocks():
              f'<div class="hm-partners">{logos}</div><div class="hm-kc-grid">{tiles}</div>'
              '<div class="hm-foot"><a class="hm-btn hm-btn-ghost" href="/pengadaan">Buka katalog lengkap</a></div>'
              '<p class="hm-fine">CCTV rumahan, smart lock, smart home, dan IT support bulanan juga kami layani di seluruh Kalimantan Timur. '
+             'Untuk Samarinda, lihat <a href="/jual-starlink-samarinda">jasa instalasi Starlink Samarinda</a> dari cabang kami di Palaran. '
              'Altora bukan mitra resmi Starlink; Starlink adalah merek dagang SpaceX.</p></div></section>')
     return f'<!-- infra:start -->{porto}{infra}<!-- infra:end -->'
 

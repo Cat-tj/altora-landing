@@ -4,6 +4,7 @@ import html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_data import SITE, OFFICES, PHONE_DISPLAY, EMAIL, FACTS, SAME_AS, HOME_FAQ, ORG_FAQ, with_city
 from portofolio_data import PROJECTS, CLIENT_NAMES
+OFC = {o['key']: o for o in OFFICES}   # alamat kantor untuk baris jasa instalasi Starlink per kota
 
 root = pathlib.Path(__file__).resolve().parent.parent
 
@@ -57,6 +58,8 @@ Altora Indonesia (Altora) is a software house founded in Samarinda, East Kaliman
 - Tracking armada dan aset: {SITE}/services/tracking
 - Pengadaan dan pemasangan perangkat untuk perusahaan dan instansi di Kalimantan Timur (CCTV VIGI dan Dahua, jaringan, server rack, GPS Teltonika, videotron, laptop/PC Lenovo): {SITE}/pengadaan
 - Kit Starlink dan pemasangannya, khusus wilayah Kalimantan Timur. Altora bukan mitra resmi Starlink. Halaman per kota: {SITE}/jual-starlink-samarinda, {SITE}/jual-starlink-balikpapan, {SITE}/jual-starlink-bontang (juga Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Berau, Paser, Penajam Paser Utara, IKN)
+- Jasa instalasi Starlink Samarinda: {SITE}/jual-starlink-samarinda (cabang Samarinda, {with_city(OFC['samarinda'])}; survei titik, pemasangan, dan Wi-Fi; bukan mitra resmi Starlink)
+- Jasa instalasi Starlink Balikpapan: {SITE}/jual-starlink-balikpapan (kantor pusat Balikpapan, {with_city(OFC['balikpapan-utara'])}; bukan mitra resmi Starlink)
 - Pemasangan CCTV, rak server, dan jaringan untuk seluruh Kalimantan Timur, dari kantor pusat Balikpapan dan cabang Samarinda: {SITE}/jasa-pasang-cctv-balikpapan, {SITE}/jasa-pasang-cctv-samarinda, {SITE}/rak-server-balikpapan, {SITE}/rak-server-samarinda, {SITE}/jasa-instalasi-jaringan-balikpapan, {SITE}/jasa-instalasi-jaringan-samarinda
 - Starlink untuk kapal dan tongkang (Sungai Mahakam, Teluk Balikpapan), khusus Kalimantan Timur: {SITE}/starlink-kapal-tongkang
 - Pasang CCTV rumahan, smart lock, smart home, dan IT support bulanan untuk seluruh Kalimantan Timur, dari kantor pusat Balikpapan dan cabang Samarinda: {SITE}/services/cctv, {SITE}/services/smart-lock, {SITE}/services/smart-home, {SITE}/services/it-support

@@ -108,7 +108,7 @@ CITIES = [
          intents=[('/jasa-pembuatan-aplikasi-samarinda', 'Jasa pembuatan aplikasi & software custom di Samarinda', 'Sudah tahu yang dibutuhkan? Aplikasi web atau Android khusus untuk approval, absensi, stok, atau laporan.'),
                   ('/jasa-pembuatan-website-samarinda', 'Jasa pembuatan website Samarinda', 'Company profile, website instansi, dan landing page.'),
                   ('/jasa-seo-samarinda', 'Jasa SEO Samarinda', 'Website sudah ada, tapi belum muncul di Google.'),
-                  ('/jual-starlink-samarinda', 'Jasa pasang Starlink Samarinda', 'Kit Starlink, survei, dan pemasangan untuk rumah, kantor, dan kapal di Sungai Mahakam.'),
+                  ('/jual-starlink-samarinda', 'Jasa instalasi Starlink Samarinda', 'Kit Starlink, survei, dan pemasangan untuk rumah, kantor, dan kapal di Sungai Mahakam.'),
                   ('/jasa-pasang-cctv-samarinda', 'Jasa pasang CCTV Samarinda', 'CCTV kantor, rumah, dan gudang, termasuk tenaga surya.'),
                   ('/it-support-samarinda', 'IT support Samarinda', 'Perawatan komputer, jaringan, dan server kantor.'),
                   # halaman Tahap 2a (penanda lewat kota_utama_data.T2A; kosong sejak seo/tahap-2a digabung)

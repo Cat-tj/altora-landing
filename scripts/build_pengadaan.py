@@ -63,7 +63,7 @@ CATS = [
      'Kami bantu pengadaan kitnya dan memasang sampai Wi-Fi menyala di titik yang dibutuhkan. Layanan kit Starlink hanya untuk wilayah Kalimantan Timur.', 'starlink-v5.webp',
      ('Instalasi Starlink &amp; off-grid', 'Pemasangan lengkap: mounting, kabel, Wi-Fi, dan panel surya untuk lokasi tanpa PLN.',
       ['Survei titik &amp; mounting', 'Tiang &amp; grounding anti-petir', 'Wi-Fi repeater / mesh', 'Failover dual-WAN', 'Panel surya &amp; baterai']),
-     [('/infrastruktur-hardware-kaltim', 'Starlink untuk lokasi terpencil (Kaltim)'), ('/jual-starlink-samarinda', 'Kit Starlink Samarinda'),
+     [('/infrastruktur-hardware-kaltim', 'Starlink untuk lokasi terpencil (Kaltim)'), ('/jual-starlink-samarinda', 'Jasa instalasi Starlink Samarinda'),
       ('/jual-starlink-balikpapan', 'Kit Starlink Balikpapan'), ('/jual-starlink-berau', 'Kit Starlink Berau'),
       ('/starlink-kapal-tongkang', 'Starlink kapal &amp; tongkang')]),
     ('jaringan', 'Jaringan &amp; infrastruktur', 'Rak server, PDU, data center, fiber optik', 'rack', 'HaganeRack · Indorack · Fasser · mitra resmi',
