@@ -11,6 +11,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_data import (OFFICES, ORG_ID, FACTS, PHONE_DISPLAY, EMAIL, one_line, with_city, label_lc, maps_link, org, office_node, office_id, map_html)
 from portofolio_data import BY as PF, card as pf_card
 from kota_utama_data import UPDATED, list_sec, rich, t2a_wrap
+import kota_tahap2c as T2C   # isi khas kota SEO Tahap 2c (software house x 15 kota)
 
 root = pathlib.Path(__file__).resolve().parent.parent
 CSS_VER = '20261016i'
@@ -373,8 +374,9 @@ def branch_html(c):
             ('Kantor pusat', 'Jl. Soekarno Hatta, Muara Rapak, Balikpapan Utara, Kota Balikpapan, Kalimantan Timur (berdiri di Samarinda sejak ' + FACTS['since'] + ')'),
             ('Rekam jejak', f'{FACTS["projects"]} proyek, {FACTS["team"]} ahli in-house')]
     dl = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
+    upd = c.get('updated', (TODAY, TODAY_ID))   # halaman berisi khas kota (Tahap 2c) membawa tanggalnya sendiri
     return (f'<section class="svd-sec" id="kantor"><div class="ct-wrap lc-nap"><div><div class="pd-block-head"><h2>Kantor Altora di {e(c["city"])}</h2></div>'
-            f'<div class="lc-facts"><dl>{dl}</dl><p class="lc-note">Diperbarui <time datetime="{TODAY}">{TODAY_ID}</time>.</p></div>'
+            f'<div class="lc-facts"><dl>{dl}</dl><p class="lc-note">Diperbarui <time datetime="{upd[0]}">{upd[1]}</time>.</p></div>'
             f'<p class="lc-nap-contact"><a href="{e(maps_link(o))}" rel="noopener" target="_blank">Buka di Google Maps →</a></p></div>'
             f'<div class="lc-nap-map">{map_html(o)}</div></div></section>')
 
@@ -397,11 +399,11 @@ def plain_body(c, msg):
 </div></section>
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Kenapa memilih Altora di {e(c["city"])}</h2></div><div class="svd-dos lc-why">{why}</div></div></section>
 <section class="svd-sec svd-pains"><div class="ct-wrap svd-pains-grid"><div class="pd-block-head"><h2>{"Kebutuhan yang umum di " if c.get("remote") else "Kebutuhan yang sering kami kerjakan di "}{e(c["city"])}</h2></div><ul class="lc-needs">{needs}</ul></div></section>
-{proof}
+{c.get("bagian_html", "")}{proof}
 <section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Layanan software house kami</h2></div><div class="lc-svcs">{svcs}</div></div></section>
 <section class="svd-sec" id="lihat-juga"><div class="ct-wrap">
 <div class="svd-related"><b>Lihat juga</b>{nearby}</div></div></section>
-<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>Pertanyaan umum</h2></div><div>{faq}</div></div></section>
+<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>{e(c.get("faq_head", "Pertanyaan umum"))}</h2></div><div>{faq}</div></div></section>
 {branch_html(c) if c.get("branch") else '<section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>Kantor</h2>' + offices + '<p><a href="tel:+6285190911170">+62 851-9091-1170</a> · <a href="mailto:hello@altora.id">hello@altora.id</a></p></div></div></section>'}
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Butuh software house di {e(c["city"])}?</h2><p>Ceritakan kebutuhan Anda. Diskusi awal gratis.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
 </main>'''
@@ -532,10 +534,23 @@ def branch_entry(k, r, near):
                 ('/software-house-balikpapan', 'Software house Balikpapan (kantor pusat)')] + [(f'/software-house-{x}', f'Software house {AREA_CITIES[x]["name"]}') for x in near])
 
 
+def with_2c(c, k):
+    """Isi khas kota SEO Tahap 2c (kota_tahap2c): lead, bagian (sesudah section kebutuhan, sebelum bukti proyek), FAQ khas kota,
+    dan tanggal isi 16 Des 2026 (WebPage dateModified, "Diperbarui" di blok kantor Bekasi, lastmod sitemap). Templat daerah Kaltim
+    mempertahankan satu FAQ penawaran/kontrak (instansi); templat kota di luar Kaltim dan Bekasi tidak punya FAQ seperti itu."""
+    K = T2C.get('software-house', k)
+    if not K:
+        return c
+    keep = T2C.template_faq('software-house', c['city']) if not c.get('remote') and not c.get('branch') else []
+    c.update(lead=T2C.lead(K, c['slug']), faq=T2C.faq(K, c['slug']) + keep, bagian_html=T2C.bagian_html(K, c['slug']),
+             faq_head=T2C.faq_head('software-house', c['city']), updated=T2C.UPDATED_2C)
+    return c
+
+
 from regions import REGIONS
 from regions_nasional import NASIONAL, OFFICE_CITIES
-CITIES += [region_entry(k, r) for k, r in REGIONS.items()]
-CITIES += [nasional_entry(k, r) for k, r in NASIONAL.items()]
+CITIES += [with_2c(region_entry(k, r), k) for k, r in REGIONS.items()]
+CITIES += [with_2c(nasional_entry(k, r), k) for k, r in NASIONAL.items()]
 
 
 if __name__ == '__main__':

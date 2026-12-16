@@ -108,9 +108,10 @@ KOTA = {
           ('Usaha wisata kami di Bontang ingin menerima pesanan lewat WhatsApp. Apakah website bisa langsung mengarah ke sana?',
            'Bisa. Tombol WhatsApp dipasang di setiap halaman dengan pesan awal yang sudah terisi, misalnya nama layanan atau tanggal '
            'kunjungan. Website juga bisa menampilkan peta lokasi dan galeri foto yang Anda perbarui sendiri.'),
-          ('Bisakah pembuatan website untuk klien di Bontang selesai tanpa bertemu langsung?',
-           'Bisa. Bahan isi dikirim lewat WhatsApp atau email, rancangan dibahas lewat video call, dan pengelola isi dilatih secara '
-           'online. Bila Anda lebih nyaman bertemu, tim kami dari cabang Samarinda bisa datang ke Bontang sesuai jadwal.'),
+          ('Seberapa sering tim Altora perlu datang ke Bontang selama pembuatan website?',
+           'Tidak sering. Bahan isi bisa dikirim lewat WhatsApp atau email, dan rancangan dibahas lewat video call. Pengelola isi kami latih '
+           'di Bontang saat serah terima oleh tim dari cabang Samarinda, dan pertemuan untuk membahas kebutuhan di awal juga bisa dijadwalkan. '
+           'Sesudahnya, dukungan berjalan lewat video call dan WhatsApp.'),
         ],
       ),
       'seo': dict(
@@ -443,7 +444,7 @@ KOTA = {
            'melihat ringkasan semua lokasi di satu dashboard. Laporan bisa diekspor ke Excel atau PDF untuk rapat dan kantor pusat.'),
           ('Apakah ada software jadi untuk kontraktor tambang di Kutai Timur, atau harus dibuat dari awal?',
            'Untuk operasional lapangan tambang dan migas ada Altora FieldOps: izin kerja, JSA, insiden, CAPA, aset berat, serta sertifikasi '
-           'dan MCU kru. Bagian yang tidak tercakup, misalnya format laporan khusus pemberi kerja, kami buat khusus lalu disambungkan.'),
+           'dan MCU kru. Bagian yang tidak tercakup kami buat khusus lalu disambungkan.'),
           ('Seberapa sering tim Altora datang ke Sangatta selama proyek berjalan?',
            'Tidak ada jadwal tetap. Kunjungan untuk diskusi kebutuhan dan pelatihan pengguna kami jadwalkan bersama sesuai tahap proyek. '
            'Di antara kunjungan, demo dan dukungan berjalan lewat video call dan WhatsApp dari cabang Samarinda.'),

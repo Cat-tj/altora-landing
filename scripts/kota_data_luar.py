@@ -180,8 +180,8 @@ KOTA = {
                      'Sebagai ibu kota provinsi, Palangka Raya menjadi tempat banyak kantor instansi Kalimantan Tengah. Proyek instansi menuntut '
                      'dokumen yang tertib: penawaran, kontrak, invoice, dan berita acara serah terima kami siapkan sesuai kebutuhan administrasi, '
                      'dan skema pengadaan tertentu kami bahas dulu bersama tim Anda. Contoh pekerjaan kami di provinsi ini ada di Barito Utara: '
-                     '<a href="/portofolio/pompy-batara">POMPy BATARA</a>, portal peta tematik untuk Diskominfosandi (2025), dan '
-                     '<a href="/portofolio/dashboard-geospasial-dapodik">dashboard geospasial DAPODIK</a> (2024). Kliennya ada di Muara Teweh, bukan di Palangka Raya.'),
+                     '<a href="/portofolio/pompy-batara">POMPy BATARA</a>, portal peta tematik untuk Diskominfosandi, dan '
+                     '<a href="/portofolio/dashboard-geospasial-dapodik">dashboard geospasial DAPODIK</a>. Kliennya ada di Muara Teweh, bukan di Palangka Raya.'),
                     ('Satu jam lebih lambat dari Balikpapan',
                      'Sejak 1988 Kalimantan Tengah memakai WIB, sementara kantor kami memakai WITA. Rapat pukul 10.00 di Palangka Raya berarti pukul '
                      '11.00 di Balikpapan. Meeting online dengan tim kami bisa dipesan Senin sampai Jumat hingga pukul 22.00 WITA, atau 21.00 WIB, '
@@ -190,8 +190,8 @@ KOTA = {
                 ],
                 faq=[
                     ('Apakah Altora pernah mengerjakan proyek untuk pemerintah daerah di Kalimantan Tengah?',
-                     'Pernah, untuk Diskominfosandi Kabupaten Barito Utara: dashboard geospasial yang memetakan sekolah dari data DAPODIK (2024) dan '
-                     'POMPy BATARA (2025). Kliennya berada di Muara Teweh, dan pekerjaannya kami tangani dari kantor kami di Kalimantan Timur.'),
+                     'Pernah, untuk Diskominfosandi Kabupaten Barito Utara: dashboard geospasial yang memetakan sekolah dari data DAPODIK dan '
+                     'POMPy BATARA. Kliennya berada di Muara Teweh, dan pekerjaannya kami tangani dari kantor kami di Kalimantan Timur.'),
                     ('Bagaimana kampus di Palangka Raya bisa menilai hasil kerja Altora tanpa datang ke kantor kami?',
                      'Mulai dari sistem yang bisa dibuka publik, seperti website Fakultas Ekonomi dan Bisnis serta Fakultas Farmasi Universitas '
                      'Mulawarman. Ringkasan proyek lain ada di halaman portofolio kami, dan demo bisa diatur dari sistem yang paling dekat dengan kebutuhan kampus Anda.'),
@@ -241,8 +241,7 @@ KOTA = {
                     ('Website dinas: dokumen dan layanan yang mudah dicari',
                      'Warga membuka website dinas untuk mencari persyaratan layanan, jadwal, atau dokumen, lebih dulu daripada profil pimpinan. Menu '
                      'kami susun berdasarkan layanan, setiap dokumen diberi judul yang jelas, dan halaman dirancang nyaman dibuka dari HP. Website '
-                     'didaftarkan ke Google dengan judul, deskripsi, data terstruktur, dan sitemap yang rapi. Pelatihan pengelola isi dilakukan '
-                     'online, dan pertemuan langsung di Palangka Raya bisa dijadwalkan bila diperlukan.'),
+                     'didaftarkan ke Google dengan judul, deskripsi, data terstruktur, dan sitemap yang rapi.'),
                 ],
                 faq=[
                     ('Bisakah berita dari setiap fakultas ditinjau dulu sebelum tayang di website kampus?',
@@ -305,9 +304,9 @@ KOTA = {
                      'dashboard geospasial DAPODIK dan portal peta tematik POMPy BATARA, dikerjakan dari kantor kami di Kalimantan Timur.',
                 bagian=[
                     ('Dua proyek untuk Diskominfosandi Barito Utara',
-                     'Pada 2024 kami membuat <a href="/portofolio/dashboard-geospasial-dapodik">dashboard geospasial DAPODIK</a> yang memetakan sekolah '
+                     'Kami membuat <a href="/portofolio/dashboard-geospasial-dapodik">dashboard geospasial DAPODIK</a> yang memetakan sekolah '
                      'dari data DAPODIK, sehingga sebaran sekolah, jumlah siswa, dan indikator lain bisa dibaca per wilayah sebagai bahan perencanaan '
-                     'pendidikan. Pada 2025 menyusul <a href="/portofolio/pompy-batara">POMPy BATARA</a>, portal peta tematik yang mengintegrasikan '
+                     'pendidikan. Kami juga membuat <a href="/portofolio/pompy-batara">POMPy BATARA</a>, portal peta tematik yang mengintegrasikan '
                      'data spasial dan tematik dari berbagai perangkat daerah dan terbuka untuk publik. Menurut pemberitaan ANTARA, Kabupaten Barito '
                      'Utara meraih Digital Innovation Award 2026 melalui POMPy BATARA.'),
                     ('Cara kerja dari Kalimantan Timur untuk Muara Teweh',
@@ -324,8 +323,7 @@ KOTA = {
                 ],
                 faq=[
                     ('Apakah POMPy BATARA dan dashboard DAPODIK Barito Utara dibuat oleh Altora?',
-                     'Ya. Keduanya dikerjakan tim Altora untuk Diskominfosandi Kabupaten Barito Utara, yaitu dashboard DAPODIK pada 2024 dan POMPy '
-                     'BATARA pada 2025. Ringkasan tiap proyek, termasuk sumber berita penghargaannya, ada di halaman portofolio kami.'),
+                     'Ya. Keduanya dikerjakan tim Altora untuk Diskominfosandi Kabupaten Barito Utara. Ringkasan tiap proyek, termasuk sumber berita penghargaannya, ada di halaman portofolio kami.'),
                     ('Bisakah perangkat daerah lain di Barito Utara bekerja sama dengan cara yang sama?',
                      'Bisa. Skema pengadaan kami bahas dulu bersama tim Anda, lalu penawaran, kontrak, invoice, dan berita acara serah terima kami '
                      'siapkan. Pengerjaan berjalan jarak jauh dengan demo berkala, dan pertemuan langsung di Muara Teweh bisa dijadwalkan bila diperlukan.'),
@@ -340,7 +338,7 @@ KOTA = {
                 bagian=[
                     ('Data sembilan kecamatan dalam satu peta',
                      'Barito Utara terbagi dalam sembilan kecamatan, dan perencanaan daerah sering perlu membandingkan kondisi antarwilayah. Dashboard '
-                     'geospasial DAPODIK yang kami buat untuk Diskominfosandi pada 2024 membaca sebaran sekolah dan jumlah siswa per wilayah. Data '
+                     'geospasial DAPODIK yang kami buat untuk Diskominfosandi membaca sebaran sekolah dan jumlah siswa per wilayah. Data '
                      'bidang lain, seperti kesehatan atau infrastruktur, bisa disusun dengan cara yang sama lalu ditampilkan sebagai lapisan peta, '
                      'seperti portal <a href="/portofolio/pompy-batara">POMPy BATARA</a> yang menyatukan data dari berbagai perangkat daerah.'),
                     ('Aplikasi lapangan di hulu Barito',
@@ -354,7 +352,7 @@ KOTA = {
                      'Bisa. POMPy BATARA adalah contohnya: portal ini mengintegrasikan data spasial dan tematik dari berbagai perangkat daerah Kabupaten '
                      'Barito Utara. Sebelum digabung, sumber, format, dan pemilik tiap data perlu dipetakan bersama dinas terkait.'),
                     ('Apakah aplikasi untuk sekolah di Barito Utara bisa memakai data DAPODIK yang sudah ada?',
-                     'Dashboard geospasial yang kami buat untuk Diskominfosandi pada 2024 memang dibangun dari data DAPODIK. Untuk kebutuhan baru, kami '
+                     'Dashboard geospasial yang kami buat untuk Diskominfosandi memang dibangun dari data DAPODIK. Untuk kebutuhan baru, kami '
                      'pelajari dulu data yang tersedia, siapa pemakainya, dan laporan apa yang diperlukan sebelum menentukan bentuk aplikasinya.'),
                     ('Bagaimana data kecamatan diperbarui supaya dashboard daerah tidak usang?',
                      'Setiap data perlu pemilik dan jadwal pembaruan yang jelas. Karena setiap perubahan tercatat, dashboard bisa menunjukkan kapan data '
@@ -366,8 +364,8 @@ KOTA = {
                      'publik, dan company profile yang isinya bisa diperbarui sendiri, dikerjakan jarak jauh dengan demo di server uji.',
                 bagian=[
                     ('Informasi pembangunan yang bisa dibuka warga',
-                     '<a href="/portofolio/pompy-batara">POMPy BATARA</a>, portal yang kami kerjakan untuk Diskominfosandi Kabupaten Barito Utara pada '
-                     '2025, membuka informasi pembangunan dan membantu membaca data lapangan dalam konteks wilayah. Website resmi perangkat daerah bisa '
+                     '<a href="/portofolio/pompy-batara">POMPy BATARA</a>, portal yang kami kerjakan untuk Diskominfosandi Kabupaten Barito Utara, '
+                     'membuka informasi pembangunan dan membantu membaca data lapangan dalam konteks wilayah. Website resmi perangkat daerah bisa '
                      'melengkapi portal semacam ini: berita, layanan, dan dokumen ditulis di website, lalu ditautkan ke data di portal. Isi website '
                      'resmi dikelola lewat CMS dan bisa melewati alur tulis, tinjau, lalu terbitkan bila penulisnya banyak.'),
                     ('Website untuk sekolah dan usaha di Muara Teweh',
@@ -439,8 +437,7 @@ KOTA = {
                     ('Jam kerja yang sama, tanpa kantor di kota yang sama',
                      'Kami tidak punya kantor di Kalimantan Selatan, tetapi jam di Banjarmasin dan Balikpapan sama. Slot meeting online tersedia '
                      'Senin–Jumat pukul 09.00–22.00 WITA, 60 menit per sesi, dan bisa dipilih di <a href="/jadwal-meeting">halaman jadwal meeting</a>. '
-                     'Kebutuhan dibahas lewat video call, progres ditunjukkan di server uji setiap tahap, dan keputusan rapat dicatat. Serah terima dan '
-                     'pelatihan berjalan online; pertemuan langsung bisa dijadwalkan bila diperlukan.'),
+                     'Serah terima dan pelatihan berjalan online; pertemuan langsung bisa dijadwalkan bila diperlukan.'),
                     ('Usaha yang hidup dari sungai dan perdagangan',
                      'Di Kota Seribu Sungai, sungai berperan dalam perdagangan dan transportasi. Kebutuhan yang umum di Banjarmasin datang dari usaha '
                      'angkutan sungai dan darat, pedagang dan distributor, serta instansi. Untuk armada, kami bisa membaca data GPS tracker yang sudah '
@@ -691,8 +688,7 @@ KOTA = {
                 bagian=[
                     ('Cabang di Bekasi, tim inti di Kalimantan Timur',
                      'Cabang Bekasi menjadi tempat diskusi kebutuhan, demo, dan pelatihan pengguna, baik di cabang maupun di lokasi Anda. Analisis, '
-                     'desain, dan pengembangan ditangani tim inti Altora di Kalimantan Timur: 13 ahli in-house, dengan lebih dari 50 proyek '
-                     'terselesaikan sejak 2019. Karena tim inti memakai WITA, meeting online dengan mereka tersedia pukul 08.00–21.00 WIB, Senin sampai '
+                     'desain, dan pengembangan ditangani tim inti Altora di Kalimantan Timur. Karena tim inti memakai WITA, meeting online dengan mereka tersedia pukul 08.00–21.00 WIB, Senin sampai '
                      'Jumat di luar tanggal merah. Pertemuan di cabang Bekasi kami atur lewat WhatsApp.'),
                     ('Kota Bekasi dan Kabupaten Bekasi',
                      'Cabang kami berada di Kota Bekasi, kota penyangga di sisi timur Jakarta yang berkembang sebagai tempat tinggal warga urban, dengan '
@@ -763,7 +759,7 @@ KOTA = {
                      'cukup area layanan dan nomor WhatsApp. Beberapa halaman yang ringkas sudah cukup untuk mulai, lalu ditambah sesuai kebutuhan.'),
                     ('Website klinik kami perlu pendaftaran pasien online. Apakah termasuk pembuatan website?',
                      'Website menampilkan informasi, jadwal, dan kontak. Pendaftaran dan antrian yang menyimpan data pasien termasuk aplikasi, karena '
-                     'butuh login, hak akses, dan perlindungan data. Keduanya bisa dikerjakan bersama; sistem antrian buatan kami dipakai klinik swasta di Samarinda.'),
+                     'butuh login, hak akses, dan perlindungan data. Keduanya bisa dikerjakan bersama; contohnya sistem antrian dan pendaftaran yang kami buat untuk klinik dan rumah sakit swasta di Samarinda.'),
                     ('Apakah website untuk usaha di Bekasi sudah termasuk SEO?',
                      'Fondasi SEO sudah termasuk: judul, deskripsi, data terstruktur, sitemap, dan halaman yang menyebut lokasi Anda, lalu website '
                      'didaftarkan ke Google. Riset kata kunci lanjutan, Profil Google Bisnis, dan laporan berkala bisa diteruskan sebagai layanan SEO.'),
@@ -877,10 +873,10 @@ CATATAN_KLAIM = [
      'Bisnis, halaman per area, nama-alamat-telepon), kecepatan (gambar dan skrip dioptimalkan), konten, laporan berkala dengan ringkasan '
      'tindakan berikutnya, prioritas perbaikan, tidak menjanjikan peringkat', 'scripts/build_services.py:90-104; scripts/build_area.py:155-163 (di HEAD a804d454)'),
     ('POMPy BATARA: portal peta tematik yang mengintegrasikan data spasial dan tematik dari berbagai perangkat daerah, terbuka untuk publik, '
-     'membuka informasi pembangunan; Diskominfosandi Kab. Barito Utara, 2025; Kabupaten Barito Utara meraih Digital Innovation Award 2026 '
+     'membuka informasi pembangunan; Diskominfosandi Kab. Barito Utara; Kabupaten Barito Utara meraih Digital Innovation Award 2026 '
      'melalui POMPy BATARA (sumber ANTARA di portofolio)', 'scripts/portofolio_data.py:158-165 (di HEAD a804d454)'),
     ('dashboard geospasial DAPODIK: sebaran sekolah, jumlah siswa, indikator per wilayah/kecamatan untuk perencanaan pendidikan; '
-     'Diskominfosandi Kab. Barito Utara, 2024', 'scripts/portofolio_data.py:166-173 (di HEAD a804d454)'),
+     'Diskominfosandi Kab. Barito Utara', 'scripts/portofolio_data.py:166-173 (di HEAD a804d454)'),
     ('proyek untuk klien di Barito Utara dikerjakan dari kantor kami di Kalimantan Timur (Balikpapan dan Samarinda)',
      'scripts/build_local.py:495 (di HEAD a804d454)'),
     ('HRIS mobile untuk Bukit Baiduri Energi (2024): absensi, cuti, payroll, slip gaji; jadwal dan pengumuman di HP; gaji dari data kehadiran',

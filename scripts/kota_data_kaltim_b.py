@@ -31,14 +31,15 @@ KOTA = {
           ('Dikerjakan dari Samarinda, bertemu di Sendawar sesuai jadwal',
            'Kutai Barat kami layani dari cabang Samarinda di Palaran. Sebagian besar pekerjaan berjalan jarak jauh: '
            'rapat kebutuhan dan demo per tahap lewat video call, pertanyaan harian lewat WhatsApp. Untuk menggali alur kerja di awal dan melatih '
-           'pengguna menjelang aplikasi dipakai, tim kami datang ke Sendawar atau ke lokasi Anda sesuai jadwal yang disepakati. Pengguna di '
-           'kampung atau site yang tidak bisa hadir saat kunjungan dilatih lewat video call. Pertimbangan memilih vendor kami tulis di '
+           'pengguna menjelang aplikasi dipakai, tim kami datang ke Sendawar atau ke lokasi Anda sesuai jadwal yang disepakati. '
+           'Pertimbangan memilih vendor kami tulis di '
            '<a href="/blog/vendor-aplikasi-lokal-atau-luar-kaltim">artikel tentang vendor lokal dan vendor dari luar daerah</a>.'),
         ],
         faq=[
           ('Pengguna kami tersebar di Sendawar dan beberapa kampung. Bagaimana pelatihannya?',
-           'Pelatihan tatap muka kami jadwalkan saat tim datang ke Sendawar atau ke lokasi Anda. Pengguna di kampung yang tidak bisa hadir '
-           'dilatih lewat video call, dan dokumentasi aplikasi kami serahkan supaya bisa dibuka lagi saat ada pengguna baru.'),
+           'Pelatihan kami adakan di lokasi saat tim datang ke Sendawar atau ke tempat yang Anda tentukan, sesuai jadwal yang disepakati. '
+           'Dokumentasi aplikasi kami serahkan supaya bisa dibuka lagi saat ada pengguna baru, dan pertanyaan pengguna sesudahnya dijawab '
+           'lewat video call dan WhatsApp.'),
           ('Kami bukan perusahaan tambang. Apakah Altora juga membuat sistem untuk kebun, dinas, atau usaha di Kutai Barat?',
            'Ya. Selain untuk tambang, kami membuat aplikasi dan website untuk perkebunan, instansi pemerintah, pendidikan, dan usaha. '
            'Pemerintahan kampung juga bisa kami layani. Caranya sama di semua proyek: alur kerja dipetakan dulu bersama calon pengguna, baru '
@@ -89,8 +90,8 @@ KOTA = {
           ('Dibuka dari HP di kampung, diperbarui dari kantor',
            'Bila pengunjung membuka website dari HP dengan sinyal terbatas, halaman yang berat bisa gagal termuat. Karena itu gambar dan skrip '
            'kami optimalkan supaya halaman tetap cepat di HP. Isi website dikelola lewat CMS, sehingga staf di Sendawar atau di kantor kampung '
-           'bisa menambah berita dan foto kegiatan tanpa menunggu developer. Pelatihan pengelolaan konten kami berikan saat serah terima, '
-           'di lokasi Anda atau lewat video call.'),
+           'bisa menambah berita dan foto kegiatan tanpa menunggu developer. Pelatihan pengelolaan konten kami berikan di lokasi Anda '
+           'saat serah terima, sesuai jadwal yang disepakati.'),
         ],
         faq=[
           ('Bisakah perangkat kampung di Kutai Barat mengisi website kampung sendiri?',
@@ -199,7 +200,8 @@ KOTA = {
            'Biasanya dari satu jenis data yang paling sering diminta pimpinan, misalnya rekap per kampung. Format datanya disepakati dulu, lalu '
            'dinas lain menyusul dengan format yang sama. Urutan pekerjaan dan jadwal tiap tahap kami tulis di penawaran.'),
           ('Bagaimana kalau pegawai yang sudah dilatih dimutasi ke kecamatan lain di Mahakam Ulu?',
-           'Dokumentasi aplikasi kami serahkan, dan pengguna pengganti bisa dilatih lewat video call sesuai kesepakatan dukungan. Kepemilikan kode '
+           'Dokumentasi aplikasi kami serahkan sebagai bahan belajar pengguna pengganti, pertanyaannya dijawab lewat video call dan WhatsApp '
+           'sesuai kesepakatan dukungan, dan pelatihan ulang di lokasi bisa dijadwalkan bila diperlukan. Kepemilikan kode '
            'sumber, data, dan akses server ditulis di kontrak, jadi aplikasi tetap bisa dirawat walau ada pergantian orang di dinas.'),
         ],
       ),
@@ -505,10 +507,9 @@ KOTA = {
            'sebelum datang.'),
         ],
         faq=[
-          ('Kebun kami ada di Paser dan Kalimantan Selatan. Apakah perangkat di sisi Kalsel juga bisa dipasang Altora?',
-           'Aplikasi web dan HP bisa dipakai di kebun mana pun, termasuk di Kalimantan Selatan. Pengadaan dan pemasangan perangkat oleh tim '
-           'kami saat ini khusus Kalimantan Timur, jadi lokasi di Paser bisa kami pasang. Kit Starlink tidak kami layani di luar Kaltim; '
-           'untuk perangkat lain di sisi Kalsel, pengiriman bisa dibahas, sedangkan pemasangannya kami bahas per proyek.'),
+          ('Sebagian kebun kami ada di Kalimantan Selatan. Apakah aplikasinya bisa dipakai juga di sana?',
+           'Bisa. Aplikasi web dan HP bisa dipakai di kebun mana pun, termasuk yang berada di Kalimantan Selatan, dan datanya masuk ke sistem '
+           'yang sama dengan kebun di Paser. Kit Starlink hanya kami layani di Kalimantan Timur.'),
           ('Apakah aplikasi bisa memakai istilah kerja kebun kami di Paser, seperti afdeling, blok, dan TPH?',
            'Bisa. Nama menu, isian, dan laporan memakai istilah yang sudah dipakai tim Anda. Istilah ini kami catat saat menggali kebutuhan, '
            'supaya mandor dan krani tidak perlu belajar sebutan baru dan laporan tetap mudah dibaca kantor.'),
@@ -658,7 +659,6 @@ CATATAN_KLAIM = [
   ('Kutai Barat, Mahakam Ulu, dan Berau dilayani dari cabang Samarinda; Paser dari kantor pusat Balikpapan Utara', 'scripts/regions.py:25, 31, 37, 43 (di HEAD a804d454)'),
   ('Cabang Samarinda di Palaran; kantor pusat di Balikpapan Utara', 'scripts/site_data.py:12, 15; scripts/build_about.py:62 (di HEAD a804d454)'),
   ('Tim datang ke lokasi sesuai jadwal untuk diskusi kebutuhan dan pelatihan pengguna; pengerjaan dan dukungan lanjutan lewat video call dan WhatsApp', 'scripts/build_area.py:36 (di HEAD a804d454)'),
-  ('Pengguna yang tidak bisa hadir dilatih lewat video call; pelatihan dan dukungan secara online', 'scripts/build_area.py:43 (di HEAD a804d454)'),
   ('Kabari kami lewat WhatsApp sebelum datang ke kantor pusat', 'scripts/build_local.py:197 (di HEAD a804d454)'),
   ('Tim in-house 13 ahli: analisis, desain, pengembangan, pelatihan, dan dukungan dalam satu tim', 'scripts/build_about.py:64 (di HEAD a804d454)'),
   ('Satu penanggung jawab dari awal sampai serah terima', 'scripts/build_about.py:34 (di HEAD a804d454)'),
@@ -686,7 +686,7 @@ CATATAN_KLAIM = [
   ('Aktivasi dan pilihan langganan dibahas saat konsultasi; bukan mitra resmi Starlink (catatan sudah ada di template)', 'scripts/build_kaltim_hw.py:224 (di HEAD a804d454)'),
   ('Kit: V4 Standard (Router 3 atau Router Mini, kabel 15 m); Mini (Wi-Fi terintegrasi, daya DC dari aki/power bank); Mini X (Router Mini tambahan, pipe adapter, flat mount, kabel DC 15 m); Enterprise (kabel 50 m, router sendiri); Performance Gen 3 (area terpencil, angin kencang, panas, getaran); Performance Gen 2 (permanen, wedge mount, kabel 25 m + ethernet 5 m)', 'scripts/pengadaan_data.py:111-146 (di HEAD a804d454)'),
   ('Tim lapangan survei, memasang, dan merawat perangkat di seluruh Kalimantan Timur (termasuk pulau di Berau, keputusan pemilik 16 Des 2026)', 'scripts/build_local.py:317; scripts/build_kaltim_hw.py:227 (di HEAD a804d454)'),
-  ('Pengadaan dan pemasangan perangkat (CCTV, Starlink) saat ini khusus Kalimantan Timur; kit Starlink tidak dikirim ke luar Kaltim; perangkat lain di luar Kaltim bisa dikirim, pemasangan dibahas per proyek', 'scripts/build_local.py:528; scripts/build_pengadaan.py:127, 261 (di HEAD a804d454)'),
+  ('Kit Starlink hanya dilayani di Kalimantan Timur (Paser: tanpa klaim perangkat lain di luar Kaltim, karena build_local.py:528 dan build_pengadaan.py:261 bertentangan)', 'scripts/build_pengadaan.py:127; scripts/build_kaltim_hw.py:2 (di HEAD a804d454)'),
   ('Altora menyediakan pengadaan dan pemasangan CCTV, jaringan, dan kit Starlink', 'scripts/build_about.py:100 (di HEAD a804d454)'),
   ('Contoh: radio marine VHF untuk transportasi perairan Mahakam dan GPS tracker armada logistik tambang di Kalimantan Timur', 'scripts/portofolio_data.py:58-63 (di HEAD a804d454)'),
   ('Contoh: pemantau cuaca dan kelembapan lahan untuk perkebunan sawit di Kaltim, sensor lewat LoRa tanpa sinyal seluler, tampil di HP petugas', 'scripts/portofolio_data.py:102-108 (di HEAD a804d454)'),

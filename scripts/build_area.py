@@ -10,6 +10,7 @@ from regions import REGIONS
 from regions_nasional import NASIONAL, is_indexed, OFFICE_CITIES
 from portofolio_data import BY as PF_BY, card as pf_card
 from kota_utama_data import AREA as LOCAL, UPDATED, facts_sec, text_sec, link as t2a_link
+import kota_tahap2c as T2C   # isi khas kota SEO Tahap 2c (aplikasi/website/SEO x 15 kota)
 
 root = pathlib.Path(__file__).resolve().parent.parent
 CSS_VER = '20261016i'
@@ -220,6 +221,7 @@ def city_services_html(skey, ckey):
 def page(skey, ckey):
     s = SERVICES[skey]; c = dict(CITIES[ckey], key=ckey)
     L = LOCAL.get((skey, ckey))   # isi khusus kota (kota_utama_data.AREA): aplikasi/website x Samarinda/Balikpapan
+    K = None if L else T2C.get(skey, ckey)   # isi khas kota Tahap 2c (kota_tahap2c): lead, bagian, FAQ
     url = '/' + fmt(s['slug'], c)
     h1 = fmt(s['h1'], c); title = fmt(s['title'], c); desc = fmt(s['desc'], c)
     label = h1                    # label tautan di hub /area-layanan tetap h1 bawaan
@@ -239,6 +241,8 @@ def page(skey, ckey):
     faq_items = [(fmt(q, c), fmt(a, c)) for q, a in s['faq']] + [(last_q, c['base'])]
     if L:
         faq_items = L['faq']
+    if K:   # FAQ khas kota + satu FAQ templat berkebijakan kontrak (aplikasi); kalimat base tetap tampil sekali di section kantor
+        faq_items = T2C.faq(K, url) + T2C.template_faq(skey, c['name'])
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq_items)
     near = near_of(ckey)
     same_city = ''.join(f'<a href="/{fmt(SERVICES[k]["slug"], dict(CITIES[ckey], key=ckey))}">{e(SERVICES[k]["short"])} {e(c["name"])}</a>' for k in services_for(ckey) if k != skey)
@@ -264,7 +268,7 @@ def page(skey, ckey):
             {'@type': 'ListItem', 'position': 2, 'name': 'Area layanan', 'item': SITE + '/area-layanan'},
             {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': SITE + url}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq_items]}]}
-    if L:   # halaman berisi khusus kota: simpul WebPage dengan tanggal isi terakhir diubah
+    if L or K:   # halaman berisi khusus kota: simpul WebPage dengan tanggal isi terakhir diubah
         ld['@graph'].insert(len(ld['@graph']) - 3, {'@type': 'WebPage', '@id': SITE + url + '#halaman', 'url': SITE + url, 'name': title, 'description': desc,
             'inLanguage': 'id-ID', 'isPartOf': {'@id': SITE + '/#website'}, 'publisher': {'@id': ORG_ID}, 'about': {'@id': SITE + url + '#layanan'},
             'dateModified': UPDATED[0]})
@@ -274,25 +278,26 @@ def page(skey, ckey):
     local_pre = '' if not L else facts_sec(L['facts_head'], L['facts']) + '\n'
     local_mid = office_html if not L else ''
     local_end = '' if not L else '\n' + '\n'.join(L['sections'] + [text_sec(L['office_head'], L['office'])])
+    k_bagian = T2C.bagian_html(K, url) if K else ''   # Tahap 2c: sesudah "Kebutuhan yang sering muncul", sebelum bukti proyek
     body = f'''<main class="ct-page svd-page lc-page">
 <section class="svd-hero"><div class="ct-wrap svd-hero-grid">
 <div class="svd-hero-copy"><nav aria-label="Breadcrumb" class="bl-crumb"><a href="/area-layanan">Area layanan</a><span>/</span><span>{e(c["name"])}</span></nav>
-<p class="eyebrow eyebrow-purple">Altora Indonesia{" · " + e(c["name"]) + ", " + e(c["seat"]) if nas else ""}</p><h1>{e(h1)}</h1><p class="ct-lead">{e(L["lead"] if L else fmt(s["lead"], c))}</p>
+<p class="eyebrow eyebrow-purple">Altora Indonesia{" · " + e(c["name"]) + ", " + e(c["seat"]) if nas else ""}</p><h1>{e(h1)}</h1><p class="ct-lead">{e(L["lead"] if L else T2C.lead(K, url) if K else fmt(s["lead"], c))}</p>
 <div class="svd-actions"><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Konsultasi gratis</a><a class="svd-link" href="#lihat-juga">Lihat juga</a></div></div>
 <figure class="svd-hero-pic"><img alt="{e(hero_alt)}" src="{s["hero"]}" style="object-position:50% 45%"/><span class="svd-chip svd-chip-0">{e(s["short"]) if not nas else e(c["name"])}</span><span class="svd-chip svd-chip-1">{"Dikerjakan jarak jauh" if nas and not local_offices else ("Cabang " + c["name"] if nas else "Tim lokal")}</span><span class="svd-chip svd-chip-2">Konsultasi gratis</span></figure>
 </div></section>
 {local_pre}<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2></div><div class="svd-dos">{dos}</div></div></section>
 {local_mid}
 {needs_html(c)}
-{proof_html}{local_end}
+{k_bagian}{proof_html}{local_end}
 {city_services_html(skey, ckey)}
 <section class="svd-sec" id="lihat-juga"><div class="ct-wrap">
 <div class="svd-related"><b>Lihat juga</b>{links}</div></div></section>
-<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>{"Pertanyaan seputar " + e(s["short"].lower()) + " di " + e(c["name"]) if L else "Pertanyaan umum"}</h2></div><div>{faq}</div></div></section>
+<section class="svd-sec"><div class="ct-wrap svd-faq"><div class="pd-block-head"><h2>{"Pertanyaan seputar " + e(s["short"].lower()) + " di " + e(c["name"]) if L else e(T2C.faq_head(skey, c["name"])) if K else "Pertanyaan umum"}</h2></div><div>{faq}</div></div></section>
 <section class="pd-cta"><div class="ct-wrap pd-cta-inner"><div><h2>Butuh {e(s["short"].lower())} di {e(c["name"])}?</h2><p>Ceritakan kebutuhan Anda. Diskusi awal gratis.</p></div><a class="btn btn-purple" href="{WA}{quote(msg)}" rel="noopener" target="_blank">Chat WhatsApp</a></div></section>
 </main>'''
     extra = '<link rel="stylesheet" href="/assets/css/portofolio.css?v=20261209b"/>' if proof else ''
-    if L:
+    if L or K:
         extra += '<link rel="stylesheet" href="/assets/css/local-seo.css?v=20261120b"/>'
     return url, label, shell(title, desc, url, SITE + s['hero'], ld, body, robots=robots, extra_head=extra)
 
@@ -390,4 +395,6 @@ if __name__ == '__main__':
     update_sitemap(['/area-layanan'], lastmod='2026-12-16')   # 15 Des 2026 (Tahap 2a) + 16 Des 2026 (wilayah layanan perangkat: seluruh Kaltim)
     update_sitemap([u for ck, u in short_note if is_indexed(ck)], lastmod=PROOF_NOTE_DATE)   # keterangan bukti proyek tanpa "Nama klien tertera"
     update_sitemap(['/' + fmt(SERVICES[sk]['slug'], dict(CITIES[ck], key=ck)) for sk, ck in LOCAL], lastmod=UPDATED[0])   # isi khusus kota
+    update_sitemap([u for ck, u, _ in built if any(u == '/' + fmt(SERVICES[sk]['slug'], dict(CITIES[ck], key=ck)) and T2C.get(sk, ck)
+                                                   for sk in REMOTE_SERVICES)], lastmod=T2C.UPDATED_2C[0])   # isi khas kota Tahap 2c
     print('area:', len(built), 'halaman +', '/area-layanan')

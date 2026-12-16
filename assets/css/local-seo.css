@@ -42,3 +42,7 @@
 .lc-facts-sec{padding-top:0}
 .lc-steps{counter-reset:s;list-style:none}
 @media(max-width:560px){.lc-page .lc-facts dl div{grid-template-columns:1fr;gap:2px}}
+/* SEO Tahap 2c: bagian isi khas kota (h2 + satu paragraf bacaan) di halaman uang kota */
+.lc-kota .pd-block-head{margin-bottom:12px}
+.lc-kota p{max-width:68ch;margin:0;color:#3B4366;line-height:1.7;text-wrap:pretty}
+.lc-kota p a{color:#5B3FC4;font-weight:700}

@@ -19,6 +19,7 @@ from pengadaan_data import IMG_SIZE as PG_SIZE
 from infra_kota_data import PAGES as INFRA, OLD_SLUGS as INFRA_OLD
 from portofolio_data import BY as PF, card as pf_card
 from kota_utama_data import STARLINK_LOCAL, STARLINK_STEP_HANDOVER, UPDATED, link as t2a_link
+import kota_tahap2c as T2C   # isi khas kota SEO Tahap 2c (kit Starlink 9 kota Kaltim, CCTV Bontang/Kutai Kartanegara/IKN)
 
 root = pathlib.Path(__file__).resolve().parent.parent
 e = lambda t: html.escape(str(t), quote=True)
@@ -179,6 +180,7 @@ def common(kind, k, url, title, desc, h1, lead, eyebrow, hero, hero_alt, chips, 
 def starlink_page(k):
     c, d = AREA[k], STARLINK[k]
     L = STARLINK_LOCAL.get(k)   # isi khusus kota "jasa pasang Starlink" (kota_utama_data.STARLINK_LOCAL): Samarinda & Balikpapan
+    K = None if L else T2C.get('starlink', k)   # isi khas kota Tahap 2c: lead, bagian, FAQ
     o = office_of(c)
     url = f'/jual-starlink-{k}'
     name = c['name']
@@ -192,6 +194,8 @@ def starlink_page(k):
     upd = (TODAY, TODAY_ID)
     if L:
         title, desc, h1, lead, upd = L['title'], L['desc'], L['h1'], L['lead'], UPDATED
+    if K:
+        lead, upd = T2C.lead(K, url), T2C.UPDATED_2C
     facts_rows = [('Layanan', L['layanan'] if L else 'Pengadaan kit Starlink, survei lokasi, mounting, grounding, Wi-Fi, failover dual-WAN, dan daya surya')] + \
                  ([('Untuk', L['untuk'])] if L else []) + [
                   ('Wilayah', f'{name} dan seluruh Kalimantan Timur (khusus Kaltim)'),
@@ -210,7 +214,7 @@ def starlink_page(k):
     cases = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(x)}</p></article>' for t, x in d['cases'])
     kits = ''.join(kit_card(x, name) for x in d['kits'])
     dos = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(x)}</p></article>' for t, x in STARLINK_DOS)
-    local = ''.join(x + '\n' for x in L['sections']) if L else ''
+    local = ''.join(x + '\n' for x in L['sections']) if L else T2C.bagian_html(K, url) if K else ''   # sesudah "Siapa yang memakai"
     dos_head = L['dos_head'] if L else 'Pemasangan sampai Wi-Fi menyala'
     steps_head = L['steps_head'] if L else f'Cara pesan Starlink di {name}'
     office_extra = f'<p>{e(L["office_extra"])}</p>\n' if L else ''
@@ -222,7 +226,7 @@ def starlink_page(k):
 <section class="svd-sec">{office_open}<h2>Dilayani dari {e(label_lc(o))}</h2><p>{e(c["base"])}</p>
 <p>Kantor terdekat: {e(o["label"])}, {e(with_city(o))}. Telepon/WhatsApp +62 851-9091-1170.</p>
 {office_extra}<p class="lc-note">Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit Starlink dan pemasangannya, khusus wilayah Kalimantan Timur. Aktivasi dan langganan kami bahas saat konsultasi. Starlink adalah merek dagang SpaceX.</p></div></div></section>'''
-    faq = [d['q']] + L['faq'] if L else [d['q'],
+    faq = [d['q']] + L['faq'] if L else (T2C.faq(K, url) + T2C.template_faq('starlink', name)) if K else [d['q'],
            ('Apakah Altora mitra resmi Starlink?', 'Tidak. Altora bukan mitra resmi Starlink. Kami membantu pengadaan kit, survei lokasi, pemasangan, grounding, dan integrasi ke jaringan Anda. Starlink adalah merek dagang SpaceX.'),
            ('Wilayah mana yang dilayani untuk kit Starlink?', 'Hanya Kalimantan Timur: Samarinda, Balikpapan, Bontang, Berau, Kutai Kartanegara, Kutai Timur, Kutai Barat, Mahakam Ulu, Paser, Penajam Paser Utara, dan IKN.'),
            (f'Berapa harga kit Starlink dan pemasangan di {name}?', 'Kami tidak memasang daftar harga karena kebutuhan dudukan, kabel, Wi-Fi, dan daya berbeda di tiap lokasi. Kirim lokasi dan kebutuhan Anda lewat WhatsApp; kami balas dengan penawaran tertulis.'),
@@ -239,8 +243,8 @@ def starlink_page(k):
     msg = f'Halo Altora, saya di {name} dan ingin konsultasi kit Starlink beserta pemasangannya.'
     return url, common('Pengadaan dan pemasangan kit Starlink', k, url, title, desc, h1, lead, L['eyebrow'] if L else f'Kit Starlink · {name} · Kalimantan Timur',
                        '/assets/img/pengadaan/starlink-v5.webp', f'Kit Starlink untuk pemasangan di {name}', [name, 'Survei & pasang', 'Khusus Kaltim'],
-                       sections, faq, links, msg, facts, updated=upd if L else None,
-                       faq_head=f'Pertanyaan seputar jasa pasang Starlink di {name}' if L else 'Pertanyaan umum')
+                       sections, faq, links, msg, facts, updated=upd if L or K else None,
+                       faq_head=f'Pertanyaan seputar jasa pasang Starlink di {name}' if L else T2C.faq_head('starlink', name) if K else 'Pertanyaan umum')
 
 
 def cctv_page(k):
@@ -249,17 +253,21 @@ def cctv_page(k):
     c, d = AREA[k], CCTV[k]
     o = office_of(c)
     url = f'/jasa-pasang-cctv-{k}'
+    K = T2C.get('cctv', k)   # isi khas kota Tahap 2c: lead, bagian, FAQ
     name = c['name']
     title = f'Jasa Pasang CCTV {name} untuk Perusahaan | Altora'
     desc = f'Jasa pasang CCTV di {name} untuk perusahaan, site proyek, dan instansi: kamera IP & NVR resmi, analitik AI, tenaga surya & 4G, dan perawatan.'
     h1 = f'Jasa pasang CCTV di {name} untuk perusahaan dan instansi'
     lead = (f'CCTV untuk {d["where"]} di {name}. Dari survei titik kamera, pemasangan kamera IP dan NVR, sampai analitik AI '
             f'dan perawatan berkala, dikerjakan tim Altora dari {label_lc(o)}.')
+    if K:
+        lead = T2C.lead(K, url)
+    k_bagian = T2C.bagian_html(K, url) if K else ''   # sesudah "Kebutuhan CCTV", sebelum "Yang kami kerjakan" dan bukti proyek
     cases = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(x)}</p></article>' for t, x in d['cases'])
     dos = ''.join(f'<article class="svd-do"><h3>{e(t)}</h3><p>{e(x)}</p></article>' for t, x in CCTV_DOS)
     proof = ''.join(pf_card(PF[s]) for s in ('deteksi-apd-ai', 'cctv-ai-farmasi-unmul', 'iot-monitoring-gudang') if s in PF)
     sections = f'''<section class="svd-sec"><div class="ct-wrap"><div class="pd-block-head"><h2>Kebutuhan CCTV di {e(name)}</h2></div><div class="svd-dos">{cases}</div></div></section>
-<section class="svd-sec" id="layanan"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2><p>Perangkat lengkap ada di <a href="/pengadaan#cctv">katalog pengadaan CCTV</a>.</p></div><div class="svd-dos">{dos}</div></div></section>
+{k_bagian}<section class="svd-sec" id="layanan"><div class="ct-wrap"><div class="pd-block-head"><h2>Yang kami kerjakan</h2><p>Perangkat lengkap ada di <a href="/pengadaan#cctv">katalog pengadaan CCTV</a>.</p></div><div class="svd-dos">{dos}</div></div></section>
 <section class="svd-sec" id="proyek"><div class="ct-wrap"><div class="pd-block-head"><h2>Contoh proyek CCTV dan pemantauan kami</h2><p>Proyek nyata tim Altora.</p></div><div class="pf-grid">{proof}</div></div></section>
 <section class="svd-sec"><div class="ct-wrap lc-office"><div><h2>Dilayani dari {e(label_lc(o))}</h2><p>{e(c["base"])}</p>
 <p class="lc-note">Halaman ini membahas CCTV untuk perusahaan, site proyek, dan instansi. Tim pemasangan CCTV, rak server, dan jaringan melayani seluruh Kalimantan Timur dari kantor pusat Balikpapan dan cabang Samarinda.</p></div></div></section>'''
@@ -270,6 +278,8 @@ def cctv_page(k):
            ('Bagaimana untuk lokasi tanpa listrik dan internet?', 'Kami pasang CCTV tenaga surya dengan modem 4G, atau digabung dengan kit Starlink untuk lokasi tanpa sinyal seluler.'),
            ('Berapa biaya pemasangan CCTV?', 'Bergantung jumlah titik, jarak kabel, dan perangkat pendukung. Kami tentukan setelah survei, lalu kirim penawaran tertulis lewat chat.'),
            ('Apakah bisa untuk pengadaan instansi?', 'Bisa. Kami menyiapkan penawaran, kontrak, invoice, dan berita acara serah terima sesuai kebutuhan administrasi instansi. Untuk skema pengadaan tertentu, kami bahas dulu persyaratannya bersama tim Anda.')]
+    if K:   # FAQ khas kota + FAQ biaya (kebijakan harga: penawaran tertulis setelah survei)
+        faq = T2C.faq(K, url) + T2C.template_faq('cctv', name)
     links = [('/pengadaan#cctv', 'Katalog CCTV'), ('/infrastruktur-hardware-kaltim', 'CCTV AI untuk perusahaan (Kaltim)'), (f'/jual-starlink-{k}', f'Kit Starlink {name}'),
              (f'/software-house-{k}', f'Software house {name}'), (f'/jasa-pembuatan-aplikasi-{k}', f'Jasa pembuatan aplikasi {name}')]
     hub = 'samarinda' if o['key'] == 'samarinda' else 'balikpapan'   # halaman rak & jaringan kota kantor yang melayani daerah ini
@@ -278,7 +288,8 @@ def cctv_page(k):
     msg = f'Halo Altora, saya di {name} dan butuh pemasangan CCTV untuk perusahaan/proyek.'
     return url, common('Pemasangan CCTV untuk perusahaan dan instansi', k, url, title, desc, h1, lead, f'CCTV perusahaan & proyek · {name}',
                        '/assets/img/services/cctv.webp', f'Kamera CCTV terpasang untuk pemantauan area kerja di {name}', [name, 'Analitik AI', 'Tenaga surya & 4G'],
-                       sections, faq, links, msg, modified=CCTV_DATE)
+                       sections, faq, links, msg, modified=CCTV_DATE, updated=T2C.UPDATED_2C if K else None,
+                       faq_head=T2C.faq_head('cctv', name) if K else 'Pertanyaan umum')
 
 
 # ── Halaman perangkat yang ditulis tangan (SEO Tahap 2a): rak server, instalasi jaringan, CCTV Balikpapan, Starlink kapal ──
@@ -424,6 +435,7 @@ if __name__ == '__main__':
         url, page = starlink_page(k); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); urls.append(url)
     update_sitemap(urls, lastmod=TODAY)
     update_sitemap([f'/jual-starlink-{k}' for k in STARLINK_LOCAL], lastmod=UPDATED[0])   # isi khusus kota (kota_utama_data)
+    update_sitemap([f'/jual-starlink-{k}' for k in STARLINK if k not in STARLINK_LOCAL and T2C.get('starlink', k)], lastmod=T2C.UPDATED_2C[0])   # Tahap 2c
     infra = []   # CCTV perusahaan per kota + halaman infra_kota_data (isi diubah 15 Des 2026)
     for k in CCTV:
         url, page = cctv_page(k); (root / f'{url[1:]}.html').write_text(page, encoding='utf-8'); infra.append(url)
